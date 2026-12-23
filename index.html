@@ -1437,6 +1437,20 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .rw .rwi{background:#16161a;font-size:15px}.rw:not([disabled]) .rwi{animation:rwi 2.400s ease-in-out infinite}@keyframes rwi{0%,80%,100%{transform:none}90%{transform:scale(1.14)}}
 .rushb{display:flex;align-items:center;gap:10px;margin:10px 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,#c2350c,#e8790c);color:#fff;font-weight:700;font-size:14px}.rushb span{font-size:24px;animation:hpw 1.600s infinite}
 @media (max-height:620px){.chb{height:150px}.chs{width:140px}.hlc{min-height:180px}}
+/* обновление */
+#load.upd .lab,#load.upd #ldAd{display:none}#load.upd .lbox{gap:18px}
+.upc{background:#fdf8ee;color:#2a1c12;border-radius:18px;padding:18px 18px 14px;display:grid;justify-items:center;gap:8px;text-align:center;box-shadow:0 14px 30px #3a200033;transform:rotate(-.6deg)}
+.upc h2{font:900 21px/1.15 var(--disp);margin:0}.upc p{margin:0;font-size:13px;color:#6a5340}
+.upi{display:inline-grid;place-items:center}.upc .upi{font-size:34px;animation:upR 2.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes upR{0%,30%{transform:rotate(0)}80%,100%{transform:rotate(360deg)}}
+.upl{list-style:none;margin:4px 0;padding:0;display:grid;gap:7px;text-align:left;font-size:15px;line-height:1.3;width:100%}
+.upl li{animation:fu .4s both}.upl li:nth-child(2){animation-delay:.06s}.upl li:nth-child(3){animation-delay:.12s}.upl li:nth-child(4){animation-delay:.18s}.upl li:nth-child(5){animation-delay:.24s}.upl li:nth-child(n+6){animation-delay:.3s}
+.ann .upl li,.upw .upl li{background:#f3f3f6;border-radius:12px;padding:9px 12px}.nt .ann .upl li,.nt .upw .upl li{background:#232733}
+.upg{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:38px;background:linear-gradient(150deg,#7b3fe4,#ff5a50);box-shadow:0 10px 22px #7b3fe455;justify-self:center;animation:fu .5s cubic-bezier(.2,1.5,.4,1) both}
+.ann .btn,.upb{width:100%}.upb{margin:10px 0 4px}
+#load.upd{overflow:hidden auto}
+@media (max-height:700px){#load.upd{padding:12px 14px}#load.upd .lbox{gap:10px}#load.upd .logo{font-size:26px}#load.upd .disc{display:none}.upc{padding:12px 14px 10px;gap:4px}.upc h2{font-size:18px}.upc .upi{font-size:24px}.upl{font-size:13.5px;gap:5px}.ann .upl li,.upw .upl li{padding:6px 10px}.upg{width:52px;height:52px;font-size:28px;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.upc .upi,.upl li{animation:none}}
 </style>
 </head>
 <body>
@@ -2110,9 +2124,12 @@ const dOf=d=>new Date(2026,11,d);
 const dstr=d=>{const x=dOf(d);return x.getDate()+' '+MON[x.getMonth()]};
 const hhmm=t=>String(Math.floor(t%DAY/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const KEY='resseling_save_v1';
+// ВЕРСИЯ ИГРЫ. Чтобы игроки увидели кнопку «Обновить»: увеличь VER на 1, поменяй VERN и NEWS — и то же самое впиши в version.json
+const VER=2,VERN='2.0';
+const NEWS=['🔓 Все приложения открыты сразу','🎮 4 мини-игры на деньги','🧰 Сундуки и бесплатные подарки','🎫 Сезонный пропуск: 20 подарков','📦 Распаковка посылок и дрон с деньгами','✨ Живые обои и новые анимации'];
 
 function newState(email,nick){
- const s={v:1,seed:(R()*1e9)|0,email,nick,t:9*60,money:15000,dep:0,xp:0,lvl:1,inv:[],orders:[],lst:[],ac:[],sc:{},loans:[],tx:[],adv:{},advN:0,advAt:0,advNt:0,nc:[],adT:{},ch:0,chS:{sold:0,profit:0,hype:0},apps:{},newA:{},evq:[],ev:{},req:[],tax:{on:false,due:0,since:0,paidN:0,paid:0,late:0},taxDl:0,dump:0,brand:'',brandM:1.1,sv:2,tut:0,lvS:1,chW:0,hs:{},pack:0,ph:{cam:0,mem:0,cpu:0,body:'def',own:{def:1}},pvz:[],camp:null,niche:[],nicheCh:0,fav:{},mail:[],rev:[],cpn:[],free:0,boostC:0,bought:{},gf:{},born:Date.now(),fr:null,dq:null,lr:{last:'',n:0},au:null,hist:[],prof:{},mkc:{},s2:null,cas:{jp:25000,rh:[],kh:[],wd:0},newsAt:0,evAt:0,promo:{},s1f:0,slN:0,slD:0,tours:{},ct:null,room:{own:{},cs:'none',sp:0},box:{n:0,h:[]},cny:{},annAt:0,dealAt:0,lotAt:0,chest:{b:1,s:0,g:0,l:0},giftAt:0,giftN:0,cmb:{n:0,at:0,best:0},arc:{d:'',n:0,ex:0,best:{}},ps:null,ub:[],ubF:0,seen:0,rush:0,
+ const s={v:1,ver:VER,seed:(R()*1e9)|0,email,nick,t:9*60,money:15000,dep:0,xp:0,lvl:1,inv:[],orders:[],lst:[],ac:[],sc:{},loans:[],tx:[],adv:{},advN:0,advAt:0,advNt:0,nc:[],adT:{},ch:0,chS:{sold:0,profit:0,hype:0},apps:{},newA:{},evq:[],ev:{},req:[],tax:{on:false,due:0,since:0,paidN:0,paid:0,late:0},taxDl:0,dump:0,brand:'',brandM:1.1,sv:2,tut:0,lvS:1,chW:0,hs:{},pack:0,ph:{cam:0,mem:0,cpu:0,body:'def',own:{def:1}},pvz:[],camp:null,niche:[],nicheCh:0,fav:{},mail:[],rev:[],cpn:[],free:0,boostC:0,bought:{},gf:{},born:Date.now(),fr:null,dq:null,lr:{last:'',n:0},au:null,hist:[],prof:{},mkc:{},s2:null,cas:{jp:25000,rh:[],kh:[],wd:0},newsAt:0,evAt:0,promo:{},s1f:0,slN:0,slD:0,tours:{},ct:null,room:{own:{},cs:'none',sp:0},box:{n:0,h:[]},cny:{},annAt:0,dealAt:0,lotAt:0,chest:{b:1,s:0,g:0,l:0},giftAt:0,giftN:0,cmb:{n:0,at:0,best:0},arc:{d:'',n:0,ex:0,best:{}},ps:null,ub:[],ubF:0,seen:0,rush:0,
   trend:{'Куртки':1.3,'Свитеры':1.2,'Футболки':.8},rate:12.5,pump:null,bro:null,won:false,momH:15,lastMomLoan:-9,
   tg:{m:{},u:{},q:{}},st:{buys:0,hag:0,sold:0,rev:0,profit:0,rep:0,scammed:0,cry:0,repaid:0,opt:0,casW:0,casL:0,mfo:0,big:0,maxQ:0,hype:0,own:0,fac:0,req:0,chat:0,disp:0,dispW:0,ins:0,lost:0,pvz:0,blog:0,blogS:0,listed:0,shipped:0,r5:0,s2sold:0,aucW:0,lcW:0,retN:0},
   set:{snd:true,spd:1,dark:false,ai:true,wp:'night',ains:false,mus:true},qc:{},cr:{p:{},h:{},o:{},hold:{},cost:{},pm:{}}};
@@ -2120,7 +2137,7 @@ function newState(email,nick){
  return s;
 }
 function fixState(o){const b=newState(o.email,o.nick);const s=Object.assign(b,o);for(const k of['st','set','tg','cr','ph'])s[k]=Object.assign(newState('','')[k],o[k]||{});
- s.set.spd=s.set.spd?1:0;// ускорения времени больше нет
+ s.ver=+o.ver||1;s.set.spd=s.set.spd?1:0;// ускорения времени больше нет
  if(o.advN==null){s.advN=Object.keys(s.adv||{}).length;s.advAt=0;s.advNt=0}
  if(!Array.isArray(s.nc))s.nc=[];if(!s.adT)s.adT={};
  if(o.ch==null){s.mig=1;for(const id of['m1688','jd','weidian','poizon','crypto','casino','loans'])s.apps[id]=1}// очень старое сохранение: все прежние приложения уже открыты
@@ -2861,6 +2878,7 @@ function setRender(){const ai=aiSt==='on'?(S.set.ai!==false?'Включены: �
  ${IS_APK?'<div class="sec"><h3>Версия для телефона</h3><p class="mut">Это офлайн-версия: друзья, промокоды и события от автора работают в онлайн-версии по ссылке. Прогресс можно перенести кодом сохранения ниже.</p></div>':promoSec()}${saveSec()}
  <div class="sec"><h3>Уведомления</h3><p class="mut">Нажмите на строку состояния вверху экрана или потяните её вниз — откроется центр уведомлений. Уведомления и чаты можно смахивать в сторону.</p><button class="btn w g" data-a="nc">Открыть уведомления</button></div>
  <div class="sec shbtns"><button class="btn w g" data-a="reset">Начать игру заново</button></div>
+ <div class="sec"><h3>Версия игры ${VERN}</h3><div class="shbtns">${updNet?`<button class="btn w" data-a="${UPD?'updask':'updchk'}">${UPD?'Обновить до '+esc(UPD.n):'Проверить обновление'}</button>`:''}<button class="btn w g" data-a="news">Что нового</button></div></div>
  <p class="fine">«Рессейлинг» — игра-пародия. Все магазины, продавцы, покупатели, банки и цены вымышлены; совпадения названий — шутка. Деньги в игре ненастоящие. Сохранение хранится только в этом браузере. Пока игра открыта, разработчик и ваши друзья в игре могут видеть ваш ник, уровень и баланс; разработчик может присылать деньги в подарок.</p>`}}
 ACT.ains=()=>{S.set.ains=!S.set.ains;toast(S.set.ains?'Посылки будут страховаться по умолчанию':'Страховка по умолчанию выключена');renderApp(true);save()};
 ACT.ait=()=>{if(aiSt!=='on')return;S.set.ai=S.set.ai===false;renderApp(true);save()};
@@ -3359,7 +3377,7 @@ function unlock(id){S.apps[id]=1}// приложения открыты сраз
 const sheetOn=()=>$('#sheetL').classList.contains('on');
 function storyCheck(){if(!S||ui.busy||sheetOn()||ui.adOn||ui.arc)return;
  if(!S.ev.intro){if(S.tut!==0||ui.howSeen)introBro();return}
- if(ubCheck()||tutCheck()||lvCheck()||extraCheck()||S.ch>=CH.length)return;
+ if(verCheck()||updAsk()||ubCheck()||tutCheck()||lvCheck()||extraCheck()||S.ch>=CH.length)return;
  const C=CH[S.ch];
  if(S.chW){if(S.lvl>=C.lv&&!chGate()){startChapter(S.ch);notify('quests','Новая глава: «'+C.n+'»',C.d);snd('win');updClock()}return}
  if(!C.g.every(g=>g[1]()))return;
@@ -4816,10 +4834,10 @@ function drawScene(){
 
 // ================= ЭКРАНЫ: ЗАГРУЗКА И РЕГИСТРАЦИЯ =================
 function showScr(id){for(const s of['load','reg','phoneWrap'])$('#'+s).hidden=s!==id;ui.scr=id==='phoneWrap'?'phone':id}
-function runLoad(){showScr('load');$('#ldAd').innerHTML=adSlot('load');const msgs=['Распаковываем коробки…','Будим продавцов в Гуанчжоу…','Считаем юани…','Прогреваем Авито…','Заряжаем телефон…','Проверяем, не скам ли…','Готово!'];
+function runLoad(){showScr('load');ui.ldR=0;updCheck(1);$('#ldAd').innerHTML=adSlot('load');const msgs=['Распаковываем коробки…','Будим продавцов в Гуанчжоу…','Считаем юани…','Прогреваем Авито…','Заряжаем телефон…','Проверяем, не скам ли…','Готово!'];
  const bar=$('#lbar'),m=$('#lmsg'),pc=$('#lpc');let p=0,i=0;
  const tick=()=>{p=Math.min(100,p+rint(9,17));bar.style.width=p+'%';pc.textContent=p+'%';if(p>=(i+1)*15&&i<msgs.length-1){i++}m.textContent=msgs[p>=100?msgs.length-1:i];
-  if(p<100)setTimeout(tick,70+R()*90);else{const sv=loadSave();$('#lbtns').innerHTML=sv&&sv.email?`<button class="big" data-a="cont">Продолжить · ${esc(sv.nick)}</button><button class="big alt" data-a="newg">Новая игра</button>`:`<button class="big" data-a="play">Играть</button><button class="lnk" data-a="newacc">Придумать ник и создать аккаунт</button>`;$('#lbtns').classList.add('on')}};
+  if(p<100)setTimeout(tick,70+R()*90);else{ui.ldR=1;ldBtns()}};
  setTimeout(tick,300)}
 ACT.play=()=>{snd('pop');quickStart()};// сразу в игру, без анкеты
 ACT.newacc=()=>{snd('pop');showScr('reg');regStep(1)};
@@ -5570,6 +5588,7 @@ const HG=[['Закупка и склад',['taobao','pdd','m1688','poizon','auct
 // полоска быстрых наград под виджетами
 function hPills(f){const w=$('#hFun');if(!w||!S)return;const g=giftLeft(),c=chN(),u=(S.ub||[]).length,p=psReady(),a=arcLeft(),
  L=[['gift','🎁','Подарок',g?`<i data-gl="1">${mmss(g)}</i>`:'<i>забери!</i>',!g]];
+ if(UPD&&!tutOn())L.unshift(['updask','🔄','Обновить','<i>версия '+esc(UPD.n)+'</i>',1]);
  if(u)L.push(['unb','📦','Распаковать','<i>'+u+' '+pl(u,['посылка','посылки','посылок'])+'</i>',1]);
  if(c)L.push(['chopen','🧰','Сундуки','<i>'+c+' шт.</i>',1]);
  if(p)L.push(['open','🎫','Пропуск','<i>'+p+' '+pl(p,['подарок','подарка','подарков'])+'</i>',1,'pass']);
@@ -5650,6 +5669,50 @@ ACT.nick=()=>sheet(`<h3>Твой ник</h3><p>Так тебя видят пок
 ACT.nickrnd=()=>{const i=$('#nkI');if(i)i.value=nickRnd()};
 ACT.nickset=()=>{const i=$('#nkI'),n=i?i.value.trim():'';if(n.length<3||n.length>16)return toast('Ник — от 3 до 16 символов');S.nick=n;NET.pres='';try{presTick()}catch(e){}shclose();toast('Теперь ты — '+n);if(ui.app)renderApp(true);save()};
 {const old=startPhone;startPhone=function(){ui.off=S.seen?Date.now()-S.seen:0;ui.urg=null;ui.hpK=ui.hG='';for(const k of['arcade','pass'])if(!S.hs[k])S.newA[k]=1;psInit();old();todSet();hPills(1);hAd()}}
+
+// ================= ОБНОВЛЕНИЯ =================
+// version.json лежит рядом с игрой. Если номер в нём больше VER — у игрока открыта старая версия, показываем «Обновить».
+let UPD=null,updT=0,updBusy=0;
+const updNet=/^https?:$/.test(location.protocol);
+const updOk=()=>{try{return+sessionStorage.getItem('rs_upd')===VER}catch(e){return false}};// только что обновились кнопкой
+async function updCheck(f){if(!updNet||updBusy||(!f&&Date.now()-updT<6e4))return false;updT=Date.now();
+ try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return false;const j=await r.json(),was=UPD&&UPD.v;
+  UPD=+j.v>VER?{v:+j.v,n:String(j.n||j.v).slice(0,12),t:(Array.isArray(j.t)?j.t:[]).slice(0,8).map(x=>String(x).slice(0,90))}:null;
+  if((UPD&&UPD.v)!==was&&!updBusy){if(ui.scr==='load'&&ui.ldR)ldBtns();else if(S&&!ui.app)hPills(1)}
+  return!!UPD}catch(e){return null}}
+const updList=t=>t&&t.length?`<ul class="upl">${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+function ldBtns(){const sv=loadSave(),has=!!(sv&&sv.email),w=$('#lbtns'),up=has&&!ui.updNo&&(UPD||((+sv.ver||1)<VER&&!updOk()&&{n:VERN,t:NEWS}));
+ $('#load').classList.toggle('upd',!!up);if(!up&&has&&updOk()&&(+sv.ver||1)<VER)$('#lmsg').textContent='Обновление '+VERN+' установлено!';
+ w.innerHTML=up?`<div class="upc"><span class="upi">🔄</span><h2>Вышло обновление&nbsp;${esc(up.n)}</h2>${updList(up.t)}<p>Деньги, вещи и уровень сохранятся</p></div><button class="big" data-a="upd">Обновить</button>${UPD?'<button class="lnk" data-a="updno">Играть без обновления</button>':''}`
+  :has?`<button class="big" data-a="cont">Продолжить · ${esc(sv.nick)}</button><button class="big alt" data-a="newg">Новая игра</button>`
+  :`<button class="big" data-a="play">Играть</button><button class="lnk" data-a="newacc">Придумать ник и создать аккаунт</button>`;w.classList.add('on')}
+ACT.updno=()=>{ui.updNo=1;if(UPD)ui.updS=UPD.v;ldBtns()};
+// скачивает свежую копию игры мимо кэша, возвращает номер её версии
+async function updGet(onP){const c=new AbortController(),t=setTimeout(()=>c.abort(),9e4);
+ try{const r=await fetch(location.href.split('#')[0],{cache:'reload',signal:c.signal});if(!r.ok)throw new Error(r.status);let x='',n=0;
+  if(r.body&&r.body.getReader){const rd=r.body.getReader(),d=new TextDecoder();for(;;){const k=await rd.read();if(k.done)break;n+=k.value.length;x+=d.decode(k.value,{stream:true});onP(Math.min(96,n/9e3))}}else x=await r.text();
+  const m=x.match(/\nconst VER=(\d+),/);return m?+m[1]:0}finally{clearTimeout(t)}}
+ACT.upd=async()=>{if(updBusy)return;updBusy=1;snd('pop');const L=ui.scr==='load',U=UPD,MS=['Скачиваем обновление…','Разгружаем новинки…','Раскладываем по полкам…','Почти готово…'];let real=0,p=0,v=null;
+ if(L){$('#load').classList.remove('upd');$('#lbtns').innerHTML='';$('#lbtns').classList.remove('on');$('#load .lab h2').textContent='Обновление '+(U?U.n:VERN)}
+ else sheet(`<div class="ann"><div class="upg">🔄</div><h3>Обновление ${esc(U?U.n:VERN)}</h3><div class="bar upb"><i id="upB"></i></div><small class="mut" id="upM"></small></div>`);
+ const draw=()=>{const b=$(L?'#lbar':'#upB'),m=$(L?'#lmsg':'#upM');if(!b)return false;b.style.width=p+'%';if(L)$('#lpc').textContent=Math.round(p)+'%';if(m)m.textContent=p>=100?'Готово!':MS[Math.min(3,p/25|0)];return true};
+ const get=updNet?updGet(x=>{real=x}).then(x=>{v=x;real=100},()=>{real=100}):Promise.resolve().then(()=>{real=100});
+ draw();while(p<100){await new Promise(r=>setTimeout(r,60));p=Math.min(real,p+4.5);if(!draw()){updBusy=0;return}}// окно закрыли — отменяем
+ await get;await new Promise(r=>setTimeout(r,350));updBusy=0;
+ if(v>VER){try{sessionStorage.setItem('rs_upd',String(v))}catch(e){}if(S)save();location.reload();return}
+ if(L){if(U){ui.updNo=1;ldBtns();$('#lmsg').textContent=v===null?'Нет связи. Обновимся в другой раз':'Обновление ещё загружается на сервер. Попробуй через пару минут'}else ACT.cont();return}
+ shclose();toast(v===null?'Нет связи — попробуй ещё раз':'Обновление ещё загружается на сервер. Попробуй через пару минут')};
+// в игре: предложить обновиться (один раз за запуск, на главном экране)
+function updAsk(f){if(!UPD||(!f&&(ui.app||ui.updS===UPD.v||tutOn())))return false;ui.updS=UPD.v;snd('msg');
+ sheet(`<div class="ann"><div class="upg">🔄</div><h3>Вышло обновление ${esc(UPD.n)}</h3>${updList(UPD.t)}<small class="mut">Деньги, вещи и уровень сохранятся</small><button class="btn w gold" data-a="upd">Обновить</button><button class="btn w g" data-a="shclose">Позже</button></div>`);return true}
+ACT.updask=()=>{updAsk(1)};
+ACT.updchk=async()=>{toast('Проверяем…');const r=await updCheck(1);if(r)updAsk(1);else toast(r===null?'Нет связи — попробуй позже':'У тебя последняя версия — '+VERN)};
+ACT.news=()=>{sheet(`<div class="ann"><div class="upg">✨</div><h3>Что нового в ${VERN}</h3>${updList(NEWS)}<button class="btn w" data-a="shclose">Понятно</button></div>`)};
+// первый вход после обновления: что нового и подарок
+function verCheck(){if((+S.ver||1)>=VER||tutOn())return false;S.ver=VER;giveP({k:'chest',c:'s',v:1});save();snd('win');
+ sheet(`<div class="win upw"><div class="upg">🎉</div><h3>Обновление ${VERN} установлено!</h3>${updList(NEWS)}<button class="btn w gold" data-a="chopen" data-c="s">🎁 Забрать подарок</button><button class="btn w g" data-a="shclose">Играть, открою потом</button></div>`);return true}
+setInterval(()=>{if(!document.hidden)updCheck()},10*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
 
 // ================= СТАРТ =================
 drawScene();
