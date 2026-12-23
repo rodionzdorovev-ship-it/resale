@@ -887,7 +887,7 @@ div.aub.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.aub .own{font-size:13p
 /* рейтинг друзей */
 .frr>div{display:flex;align-items:center;gap:10px;padding:7px 4px;border-radius:12px}.frr>div.me{background:#e2412f14}.frr em{font-style:normal;width:28px;text-align:center;font-weight:900}.frr small{display:block;color:#8a8a92;font-size:12px}
 /* админка */
-.devtabs{position:sticky;top:0;z-index:3;padding:8px 12px;background:#0e1015;margin:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.devtabs .chip{padding:8px 2px;font-size:12px;justify-content:center;text-align:center;white-space:nowrap}
+.devtabs{position:sticky;top:0;z-index:3;padding:8px 12px;background:#0e1015;margin:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.devtabs .chip{padding:8px 2px;font-size:12px;justify-content:center;text-align:center;white-space:nowrap}.devtabs .chip.on{background:#2fd08a!important;color:#06140d!important}
 .devev{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.devev button{display:grid;gap:2px;text-align:left;padding:10px;border-radius:14px;background:#ffffff0f;box-shadow:inset 0 0 0 1.5px #ffffff1f}.devev button span{font-size:22px}.devev button b{font-size:13px}.devev button small{font-size:11px;opacity:.7;line-height:1.25}
 .devev button.on{background:#2fcf8a22;box-shadow:inset 0 0 0 2px #2fcf8a}
 .rl2{display:grid;gap:8px}.dark select.fi{appearance:auto}
@@ -1586,7 +1586,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
    <div class="fld"><label for="lPass">Пароль</label><div class="inp"><input id="lPass" type="password" autocomplete="current-password" placeholder="Твой пароль в игре"><button type="button" data-a="peye">Показать</button></div></div>
    <div class="err" id="lErr" role="alert"></div>
    <button class="big" type="submit" id="lBtn">Войти</button>
-   <div class="rlk"><button type="button" class="lnk" data-a="rgo" data-v="F">Забыли пароль?</button><button type="button" class="lnk" data-a="rgo" data-v="1">Зарегистрироваться</button></div>
+   <div class="rlk"><button type="button" class="lnk" data-a="rgsw" data-v="F">Забыли пароль?</button><button type="button" class="lnk" data-a="rgsw" data-v="1">Зарегистрироваться</button></div>
   </form>
   <form id="rs1" data-a="reg1" novalidate hidden>
    <h3>Создай аккаунт</h3>
@@ -1597,7 +1597,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
    <label class="chk"><input id="rAgree" type="checkbox"><span>Обещаю не продавать брак без пометки</span></label>
    <div class="err" id="rErr" role="alert"></div>
    <button class="big" type="submit" id="rBtn1">Получить код на почту</button>
-   <div class="rlk"><button type="button" class="lnk" data-a="rgo" data-v="L">Уже есть аккаунт? Войти</button></div>
+   <div class="rlk"><button type="button" class="lnk" data-a="rgsw" data-v="L">Уже есть аккаунт? Войти</button></div>
    <p class="hint">Почта нужна только для входа и кода. Пароль придумай новый — не тот, что от почты.</p>
   </form>
   <form id="rs2" data-a="reg2" hidden novalidate>
@@ -6818,7 +6818,7 @@ function regShow(k){for(const x in RST){const f=$('#rs'+x);if(f)f.hidden=x!==Str
 async function regOpen(k){snd('pop');ui.regFrom=ui.scr==='phone'?'phone':'load';if(ui.scr==='phone'){shclose();ncClose();save()}showScr('reg');await Promise.race([srvP,new Promise(r=>setTimeout(r,4000))]);if(ui.scr!=='reg')return;
  if(!SRV.url){$('#oNick').value=S?S.nick:'';$('#rsO .ofn').hidden=!!S;$('#oBtn').textContent=S?'Вернуться в игру':'Играть с этим ником';return regShow('O')}
  $('#rInv').hidden=!lsJ(REFK);regShow(k)}
-ACT.logacc=()=>regOpen('L');ACT.newacc=()=>regOpen('1');ACT.rgo=d=>{if(d.v==='F'&&$('#lEmail').value)$('#fEmail').value=$('#lEmail').value;if(d.v==='L'&&$('#rEmail').value)$('#lEmail').value=$('#rEmail').value;regShow(d.v)};
+ACT.logacc=()=>regOpen('L');ACT.newacc=()=>regOpen('1');ACT.rgsw=d=>{if(d.v==='F'&&$('#lEmail').value)$('#fEmail').value=$('#lEmail').value;if(d.v==='L'&&$('#rEmail').value)$('#lEmail').value=$('#rEmail').value;regShow(d.v)};
 function regExit(){ui.reg=null;clearInterval(cdT);if(ui.regFrom==='phone'&&S){showScr('phoneWrap');if(ui.app)renderApp(true)}else{showScr('load');ldBtns()}}
 ACT.regx=()=>{snd('pop');if(ui.regV==='2')return regShow(ui.reg&&ui.reg.k==='rst'?'F':'1');if(ui.regV==='F')return regShow('L');regExit()};
 ACT.offgo=()=>{if(S)return regExit();const n=nickLoc($('#oNick').value);if(!n)return $('#oErr').textContent=APE.nick_form;quickStart(n)};
