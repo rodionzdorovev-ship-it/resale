@@ -57,6 +57,12 @@ function autoSetup() {
 }
 
 function doGet() {
+  try { autoSetup(); ss().getName(); MailApp.getRemainingDailyQuota(); }
+  catch (x) {
+    const why = x && x.api ? x.api.e : String(x && x.message || x);
+    return HtmlService.createHtmlOutput('<meta charset="utf-8"><p style="font:18px sans-serif">Ошибка сервера: ' + why.replace(/[<>&]/g, ' ') + '</p>')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  }
   return HtmlService.createHtmlOutput('<meta charset="utf-8"><p style="font:18px sans-serif">Сервер «Рессейлинг» работает ✓</p>');
 }
 
