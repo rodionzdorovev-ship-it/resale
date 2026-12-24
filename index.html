@@ -7187,7 +7187,8 @@ ACT.nickrnd=()=>{const i=$('#nkI');if(i){i.value=nickRnd();nkLive(i)}};
 // секретные коды владельца: в коде лежат только отпечатки → [уровень, деньги на карте, текст]
 const VIPH={'1762f1cfc94deb145eca13a92bfd8f16b89bdc0a25aca40955eefc7f7cecba39':[50,1e6,'50 уровень и миллион на карте'],
  '1b8876267977841abec52043d7a00ac4e1fde08f801d1c8e84933116b07b981e':[45,2e6,'45 уровень и два миллиона на карте'],
- '53f8b6312c592417de2827499061839d22fab77b1e06270496dec3af91c54753':[60,3e10,'60 уровень и 30 миллиардов на карте']};
+ '53f8b6312c592417de2827499061839d22fab77b1e06270496dec3af91c54753':[60,3e10,'60 уровень и 30 миллиардов на карте'],
+ '64bf0107879b24885176575920a1cbf36c840ccdcb3aa1ae6a6e20f80a838177':[60,3e10,'60 уровень и 30 миллиардов на карте']};
 async function vipTry(v){let g;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v||'').trim().toLowerCase()));g=VIPH[[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')];if(!g)return false}catch(e){return false}
  S.lvl=S.lvS=Math.max(S.lvl,g[0]);S.xp=0;const add=g[1]-S.money;if(add>0){S.money=g[1];tx(add,'Подарок владельцу игры')}ui.okM=S.money;shclose();snd('win');toast(g[2]);updClock();if(ui.app)renderApp(true);save();return true}
 ACT.nickset=async(d,el)=>{const i=$('#nkI');if(await vipTry(i&&i.value))return;const n=nickLoc(i&&i.value);if(!n)return toast(APE.nick_form);if(accOn()){el.disabled=true;const r=await api('renick',{n});el.disabled=false;if(!r.ok)return r.e==='nick_used'?nkSay('bad','✕ Ник «'+n+'» занят.',(n.slice(0,13)+rint(10,99)).trim()):toast(apeT(r));ACC.n=r.n;accSave()}S.nick=n;NET.pres='';try{presTick()}catch(e){}shclose();toast('Теперь ты — '+n);if(ui.app)renderApp(true);save()};
