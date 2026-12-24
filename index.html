@@ -4797,7 +4797,8 @@ const APPS={
 // Приложение «Разработчик» видит только владелец игры (user.isOwner()).
 // Онлайн — через комнату: каждый открытый телефон сообщает ник, уровень и баланс. Платформа пускает в комнату только владельца и приглашённых по почте.
 // Подарки лежат в общей базе gifts/*: писать может только владелец (правило в объявлении db), читать — все вошедшие в Claude игроки.
-const NET={db:null,room:null,own:false,gifts:[],peers:[],rOk:null,pres:'',promos:[],live:{},ev:null,fon:{}};
+// own — владелец по данным сервера (_o) или игра, открытая секретным кодом (S.god)
+const NET={db:null,room:null,_o:false,get own(){return this._o||!!(S&&S.god)},set own(v){this._o=!!v},gifts:[],peers:[],rOk:null,pres:'',promos:[],live:{},ev:null,fon:{}};
 const GKEY='resseling_gifts';// полученные подарки помним отдельно от сохранения: «Начать заново» не даст получить их второй раз
 const nkey=s=>String(s||'').trim().toLowerCase();
 function gGot(){try{return JSON.parse(localStorage.getItem(GKEY)||'{}')||{}}catch(e){return{}}}
@@ -4805,7 +4806,7 @@ function gMark(id){S.gf[id]=1;try{const g=gGot();g[id]=1;localStorage.setItem(GK
 // подарок зачисляется один раз; «*» — всем, кто начал играть до отправки
 function giftCheck(){if(!S||ui.scr!=='phone'||!NET.gifts.length)return;if(!S.gf)S.gf={};const got=gGot(),me=nkey(S.nick);let n=0;
  for(const g of NET.gifts){const sum=Math.round(+g.sum||0),git=IT[g.it];if(S.gf[g.id]||got[g.id]||!(sum>=0&&sum<=1e9)||(!sum&&!git))continue;
-  if(g.to==='*'?(+g.at||0)<(S.born||0):nkey(g.to)!==me&&!(SRV.url&&accOn()&&!NET.own))continue;
+  if(g.to==='*'?(+g.at||0)<(S.born||0):nkey(g.to)!==me&&!(SRV.url&&accOn()&&!NET._o))continue;
   gMark(g.id);if(sum)addMoney(sum,'Подарок от разработчика');if(git)giftItem(g);n++;
   notify(git?'stock':'bank','Подарок'+(sum?' +'+rub(sum):'')+(git?' · '+git.n:''),String(g.note||'').slice(0,80)||'Разработчик игры перевёл деньги на карту')}
  if(n){snd('win');updClock();refreshOpen();save()}}
@@ -6773,9 +6774,19 @@ function quickStart(n,e){ui.reg=null;newGame(n||(ACC?ACC.n:nickRnd()),e||'igrok'
 ACT.nick=()=>sheet(`<h3>Твой ник</h3><p>Так тебя видят покупатели и друзья.</p><input id="nkI" class="fi" maxlength="16" value="${esc(S.nick)}" autocomplete="off" aria-label="Ник"><div class="nks" id="nkS" role="status"></div><div class="shbtns" style="margin-top:12px"><button class="btn w" data-a="nickset">Сохранить</button><button class="btn w g" data-a="nickrnd">Случайный</button></div>`);
 ACT.nickrnd=()=>{const i=$('#nkI');if(i){i.value=nickRnd();nkLive(i)}};
 // секретный код владельца: в коде лежит только отпечаток
-const VIPH='1762f1cfc94deb145eca13a92bfd8f16b89bdc0a25aca40955eefc7f7cecba39';
-async function vipTry(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v||'').trim().toLowerCase()));if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!==VIPH)return false}catch(e){return false}
- S.lvl=S.lvS=Math.max(S.lvl,50);S.xp=0;const add=1e6-S.money;if(add>0){S.money=1e6;tx(add,'Подарок владельцу игры')}ui.okM=S.money;shclose();snd('win');toast('50 уровень и миллион на карте');updClock();if(ui.app)renderApp(true);save();return true}
+const VIPH=['1762f1cfc94deb145eca13a92bfd8f16b89bdc0a25aca40955eefc7f7cecba39','8bf7243ffdc52e68baac24fa56c116eda18a3727bec5eb2e0c067be64e64bf46'];
+async function vipTry(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v||'').trim().toLowerCase()));if(!VIPH.includes([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))return false}catch(e){return false}
+ S.god=1;S.lvl=S.lvS=Math.max(S.lvl,GODL);S.xp=0;S.tut=99;ui.tour=null;ui.howSeen=1;ui.devT='me';for(const id in APL)S.apps[id]=1;
+ tx(GODM,'Подарок владельцу игры');godTick();shclose();snd('win');toast('Режим владельца включён');updClock();if(ui.app)renderApp(true);else renderHome();save();return true}
+// игра владельца: карта сама пополняется до GODM. Пока сервер не подключён, события, промокоды и подарки из панели живут только на этом телефоне
+const GODM=999999999,GODL=60,LDK='resseling_owner';
+const ldAll=()=>{const o=lsJ(LDK)||{};return{gifts:o.gifts||{},promos:o.promos||{},live:o.live||{}}};
+function ldShow(){const o=ldAll(),L=k=>Object.entries(o[k]).map(([id,v])=>({...v,id}));NET.gifts=L('gifts');NET.promos=L('promos');NET.live=o.live;const e=o.live.event;NET.ev=e&&GEV[e.k]?e:null;giftCheck();liveCheck();devLive();if(S&&ui.scr==='phone'&&!ui.app&&!ui.busy)renderHome()}
+const ldPut=(n,id,v)=>{const o=ldAll();if(v)o[n][id]=v;else delete o[n][id];lsS(LDK,o);ldShow()};
+const LDB={collection:n=>({doc:id=>({set:async v=>ldPut(n,id,v),delete:async()=>ldPut(n,id)})})};
+function godTick(){const g=!!(S&&S.god);if(NET.db===LDB&&(!g||SRV.url)){NET.db=null;NET.gifts=[];NET.promos=[];NET.live={};NET.ev=null}
+ if(!g)return;if(!okN(S.money)||S.money<GODM){S.money=GODM;ui.okM=GODM}if(!NET.db&&!SRV.url&&ui.scr==='phone'){NET.db=LDB;ldShow()}}
+setInterval(godTick,300);
 ACT.nickset=async(d,el)=>{const i=$('#nkI');if(await vipTry(i&&i.value))return;const n=nickLoc(i&&i.value);if(!n)return toast(APE.nick_form);if(accOn()){el.disabled=true;const r=await api('renick',{n});el.disabled=false;if(!r.ok)return r.e==='nick_used'?nkSay('bad','✕ Ник «'+n+'» занят.',(n.slice(0,13)+rint(10,99)).trim()):toast(apeT(r));ACC.n=r.n;accSave()}S.nick=n;NET.pres='';try{presTick()}catch(e){}shclose();toast('Теперь ты — '+n);if(ui.app)renderApp(true);save()};
 {const old=startPhone;startPhone=function(){SRV.next=Date.now()+1200;SRV.svN=Date.now()+12e3;SRV.sig='';SRV.cf=0;ui.off=S.seen?Date.now()-S.seen:0;ui.urg=null;ui.hpK=ui.hG='';for(const k of['arcade','pass'])if(!S.hs[k]&&appOn(k))S.newA[k]=1;psInit();old();todSet();hPills(1);hAd()}}
 
@@ -6911,7 +6922,7 @@ function netDocs(r){if(r.lv==null)return;SRV.lv=r.lv;NET.gifts=Array.isArray(r.g
 const SDB={collection:n=>({doc:id=>({set:v=>sdb('dset',n,id,v),delete:()=>sdb('ddel',n,id)})})};
 async function sdb(a,n,id,v){const r=await api(a,{n,id,v});if(!r.ok)throw new Error(r.e);SRV.lv='';SRV.next=0}
 function netApply(r,ack){const F=frInit();let ch=false,mon=false;F.code=ACC.id;if(ack.length)F.ack=F.ack.filter(x=>!ack.includes(x));F.txAt=+r.tx||0;F.refN=r.ref|0;if(r.n&&r.n!==S.nick){S.nick=ACC.n=r.n;accSave()}
- const own=!!r.own;if(own!==NET.own){NET.own=own;NET.db=own?SDB:null;if(!ui.app)renderHome()}
+ const own=!!r.own;if(own!==NET._o){NET.own=own;NET.db=own?SDB:null;if(!ui.app)renderHome()}
  // отправленное: сервер принял — отмечаем, отказал — деньги возвращаются на карту
  for(const i in r.res||{}){const x=F.out.find(o=>o.i===i),v=r.res[i];if(!x)continue;F.out=F.out.filter(o=>o!==x);ch=true;const m=(F.msg[x.to]||[]).find(q=>q.id===i);
   if(v==='ok'){if(m)m.dl=1}else{if(m)m.no=1;if(x.k==='t'){mon=true;addMoney(x.s,'Перевод не прошёл — деньги вернулись',1);notify('bank','Перевод вернулся: '+rub(x.s),apeT(v))}else toast(apeT(v))}}
