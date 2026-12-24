@@ -980,16 +980,13 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .cres .pos{color:#56e39a;font-size:18px;text-shadow:0 0 12px rgba(86,227,154,.5);animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
 /* слот-машина */
 @keyframes rwon{50%{filter:brightness(1.3);transform:scale(1.12)}}
-/* рулетка */
 .rb button{transition:transform .15s,box-shadow .2s;box-shadow:0 3px 0 rgba(0,0,0,.4)}
 .rb button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
-/* ракета */
 .rcloud{position:absolute;left:0;right:0;bottom:-8px;height:40px;transition:transform 1.5s ease-in,opacity 1.5s}
 .rcloud i{position:absolute;bottom:0;width:90px;height:40px;border-radius:40px;background:rgba(255,255,255,.12)}
 .rcloud i:nth-child(1){left:-10px}.rcloud i:nth-child(2){left:30%;width:120px;height:34px}.rcloud i:nth-child(3){right:-20px}
 @keyframes boom{from{transform:scale(.4)}to{transform:scale(1.6);opacity:.2}}
 .shake2{animation:sh .4s}
-/* блэкджек */
 .shoe{position:absolute;right:10px;top:10px;width:34px;height:46px;border-radius:6px;background:repeating-linear-gradient(45deg,#7a0f1c 0 5px,#a01525 5px 10px);box-shadow:inset 0 0 0 2px #fff,2px 2px 0 #fff,4px 4px 0 #e8e8e8,0 6px 10px rgba(0,0,0,.4)}
 .pc{position:relative;grid-template-rows:auto 1fr auto;transform-style:preserve-3d}
 .pc.new{animation:deal .5s cubic-bezier(.2,.9,.3,1.1) calc(var(--i,0)*.15s) both}
@@ -999,7 +996,6 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .chips3{position:absolute;left:14px;bottom:12px;display:flex;flex-direction:column-reverse}
 .chips3 i{width:26px;height:7px;margin-top:-2px;border-radius:50%;background:#c8202a;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3),0 0 0 1px #fff8;animation:fu .3s both}
 .chips3 i:nth-child(even){background:#3a8bff}
-/* колесо фортуны */
 /* ===================== ФОТОСТУДИЯ ===================== */
 .phg{display:grid;gap:10px}
 .phtop{display:grid;gap:2px}.phtop small{font-weight:800;color:var(--red);text-transform:uppercase;font-size:12px;letter-spacing:.06em}.phtop b{font:800 18px/1.2 var(--disp)}.phtop span{font-size:13px;color:#77777f}
@@ -1317,12 +1313,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 
 .cgr button.lk{filter:grayscale(.5);opacity:.78}.cgr button.lk em{color:#fff}
 .sys{width:78%;height:auto;max-height:92%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-/* рулетка */
 #rgoB{display:grid;gap:8px}
-/* ракета */
-/* блэкджек */
-/* колесо */
-/* монета */
 @keyframes cup{40%{transform:translateY(-46px) scale(1.12)}80%{transform:translateY(4px)}}
 .cobt{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 12px 4px}.cobt button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;border-radius:18px;background:#2a2a31;color:#fff;font:800 17px/1 var(--disp);box-shadow:0 4px 0 #0008,inset 0 0 0 1.500px #ffd34d55}.cobt button:active{transform:translateY(3px);box-shadow:none}.cobt span{width:38px;height:38px}.bjb button{text-align:center}
 /* скретч */
@@ -3140,8 +3131,8 @@ const dstr=d=>{const x=dOf(d);return x.getDate()+' '+MON[x.getMonth()]};
 const hhmm=t=>String(Math.floor(t%DAY/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const KEY='resseling_save_v1';
 // ВЕРСИЯ ИГРЫ. Чтобы игроки увидели кнопку «Обновить»: увеличь VER на 1, поменяй VERN и NEWS — и то же самое впиши в version.json
-const VER=4,VERN='4.0';
-const NEWS=['🎁 Телеграм: профиль с подарками, свой канал и маркет «Гифторг»', '🐮 Мини-игра «МУ-Орбита»: апгрейдер, капсулы, сплав, корова Муня', '🧍 Свой персонаж в комнате: одевай, прокачивай, меняй внешность', '🤖 Автопродажа: робот сам выставит, поторгуется и отправит', '👟 Больше обуви и брендов: B22, фейдед- и флеш-треки', '💬 Живые ответы включены у всех сразу', '🎰 В казино — любая ставка в пределах баланса', '🗑 Склад: сортировка по цене и удаление вещей', '✨ Новая графика и анимации по всей игре'];
+const VER=5,VERN='1.5';
+const NEWS=['🎁 «Орбита подарков»: 36 кейсов, 73 новых подарка, апгрейд с доплатой', '🎄 Новый год: ёлка и подарок каждый день с 25 декабря по 7 января', '🛍 Свой шоурум: витрина, гости и репутация', '🔴 Стрим-распродажи: 5 вещей, ставки в чате, секунды на решение', '♥ 12 постоянных клиентов: у каждого свой вкус и история', '⚔️ Дуэли: кто больше заработает за три дня', '🎮 12 новых мини-игр, всего их теперь 24', '🧸 Казино убрано, игра стала добрее'];
 
 function newState(email,nick){
  const s={v:1,ver:VER,seed:(R()*1e9)|0,email,nick,t:9*60,money:15000,dep:0,xp:0,lvl:1,inv:[],orders:[],lst:[],ac:[],sc:{},loans:[],tx:[],adv:{},advN:0,advAt:0,advNt:0,nc:[],adT:{},ch:0,chS:{sold:0,profit:0,hype:0},apps:{},apV:1,newA:{},evq:[],ev:{},req:[],tax:{on:false,due:0,since:0,paidN:0,paid:0,late:0},taxDl:0,dump:0,brand:'',brandM:1.1,sv:2,tut:0,lvS:1,chW:0,hs:{},pack:0,ph:{cam:0,mem:0,cpu:0,body:'def',own:{def:1}},pvz:[],camp:null,niche:[],nicheCh:0,fav:{},mail:[],rev:[],cpn:[],boostC:0,bought:{},gf:{},born:Date.now(),fr:null,dq:null,lr:{last:'',n:0},au:null,hist:[],prof:{},mkc:{},s2:null,newsAt:0,evAt:0,promo:{},s1f:0,slN:0,slD:0,tours:{},ct:null,room:{own:{},cs:'none',sp:0},box:{n:0,h:[]},cny:{},annAt:0,dealAt:0,lotAt:0,chest:{b:1,s:0,g:0,l:0},giftAt:0,giftN:0,cmb:{n:0,at:0,best:0},arc:{d:'',n:0,ex:0,best:{}},ps:null,ub:[],ubF:0,seen:0,rush:0,
@@ -3274,7 +3265,7 @@ function renderApp(keep){
  if(S&&S.set.dark){if(c[0]==='#'&&lum(c)>.74){c='#1b1e25';ct='#f1f1f4';sb='light'}if(ac[0]==='#'&&lum(ac)<.16){ac='#e4e5ea';at='#16161a'}}
  L.innerHTML=brand(`<div class="app ${a.cls||''} ${r.cls||''} ${same?'':'fresh'+(ui.nav?' nav'+ui.nav:'')}" style="--c:${c};--ct:${ct};--a:${ac};--at:${at}"><header class="ah"><button class="bk" data-a="back" aria-label="Назад">${ICO.back}</button><div class="at">${r.head||`<b>${esc(r.t||a.n)}</b>`}</div>${r.right||(HELP[ui.app]?'<button class="hbtn hq" data-a="help" aria-label="Для чего это приложение">?</button>':'')}</header>${r.sub||''}<main class="ab">${tutIn(ui.app,top.v)}${r.body||''}</main>${r.foot||''}${r.tabs?`<nav class="tabs">${r.tabs}</nav>`:''}</div>`);
  ui.nav='';
- if(same){for(const id in vals){const i=document.getElementById(id);if(i&&i.type!=='checkbox')i.value=vals[id]}}
+ if(same){for(const id in vals){const i=document.getElementById(id);if(i&&i.type!=='checkbox'&&!i.dataset.nk)i.value=vals[id]}}
  const nb=L.querySelector('.ab');
  if(nb){if(r.chat&&(atB||!same))nb.scrollTop=nb.scrollHeight;else if(same&&keep)nb.scrollTop=st}
  if(fid&&same){const f=document.getElementById(fid);if(f){f.focus({preventScroll:true})}}
@@ -3618,15 +3609,17 @@ function avNew2(id){const e=S.inv.find(x=>x.id===id);if(!e)return{head:avHead,bo
  const v=r10(mval({...e,def:e.def&&f.disc})*(1+.03*(f.phId===e.id?f.ph|0:0)));const it=IT[e.it];
  const body=`<div class="sec row"><span class="th">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}</b><span class="mut">${esc(e.br)} · ${e.col} · на складе ${e.q} шт.</span></span></div>
  <div class="sec"><h3>Сколько штук выставить</h3><div class="stp"><button data-a="aq" data-d="-5">−5</button><button data-a="aq" data-d="-1">−</button><button class="qv" data-a="aqown" data-id="${id}" aria-label="Своё количество">${f.q}<small>✎ своё</small></button><button data-a="aq" data-d="1">+</button><button data-a="aq" data-d="5">+5</button></div></div>
- <div class="sec"><h3>Цена за штуку</h3><div class="inr"><input id="avp" class="fi" type="number" inputmode="numeric" min="10" value="${v}" aria-label="Цена"><span>₽</span></div>
+ <div class="sec"><h3>Цена за штуку</h3><div class="inr"><input id="avp" class="fi" type="number" inputmode="numeric" min="10" value="${f.pr??v}" data-nk="1" aria-label="Цена"><span>₽</span></div>
  <div class="chips np"><button class="chip" data-a="setp" data-v="${r10(v*.8)}">−20%</button><button class="chip" data-a="setp" data-v="${r10(v*.9)}">−10%</button><button class="chip" data-a="setp" data-v="${v}">Рынок</button><button class="chip" data-a="setp" data-v="${r10(v*1.15)}">+15%</button></div>
  <p class="mut">Средняя цена на Авито: ${rub(v)}. Себестоимость: ${rub(e.cost)}. Чем ниже цена — тем быстрее купят.</p></div>
  ${tutOn()?'':photoSec(e)}${e.def?`<div class="sec"><button class="opt ${f.disc?'on':''}" data-a="adisc"><span class="ck"></span><span class="sp"><b>Честно указать брак</b><small>${f.disc?'Цена ниже, но без возвратов и плохих отзывов':'Рискованно: покупатель может вернуть вещь и поставить 1 ★'}</small></span></button></div>`:''}
  <div class="sec"><button class="opt ${f.boost?'on':''}" data-a="aboost"><span class="ck"></span><span class="sp"><b>Продвижение ×2 на 2 дня</b><small>${S.boostC?'Есть бесплатный купон':'299 ₽ — вдвое больше покупателей'}</small></span></button></div>`;
  return{head:avHead,body,foot:`<div class="buyb"><button class="btn w" data-a="publish" data-id="${id}">Опубликовать</button></div>`}}
 ACT.aq=d=>{ui.f.q=(ui.f.q||1)+(+d.d);renderApp(true)};
-ACT.setp=d=>{const i=$('#avp')||$('#lp');if(i)i.value=d.v};
-ACT.adisc=()=>{ui.f.disc=!ui.f.disc;const i=$('#avp');if(i)i.value='';renderApp(true)};
+ACT.setp=d=>{const i=$('#avp')||$('#lp');ui.f.pr=d.v;if(i)i.value=d.v};
+// своя цена живёт, только пока открыта эта вещь: у новой вещи всегда её собственная рыночная цена
+document.addEventListener('input',e=>{if(e.target.id==='avp'||e.target.id==='lp')ui.f.pr=e.target.value});
+ACT.adisc=()=>{ui.f.disc=!ui.f.disc;delete ui.f.pr;renderApp(true)};
 ACT.aboost=()=>{ui.f.boost=!ui.f.boost;renderApp(true)};
 ACT.publish=d=>{const e=S.inv.find(x=>x.id===d.id);if(!e)return;const f=ui.f;const pr=Math.round(+$('#avp').value||0);
  if(pr<10)return toast('Укажите цену');if(S.lst.filter(l=>l.st==='on').length>=maxL())return toast('Лимит объявлений: '+maxL()+'. Повышайте уровень');
@@ -3638,11 +3631,11 @@ function avLst(id){const l=lById(id);if(!l)return{head:avHead,body:empty('Объ
  const chats=S.ac.filter(c=>c.lid===id);
  const body=`<div class="hero sm" style="--tile:#f3f6f9">${isvg(IT[l.it].s,l.ch)}</div>
  <div class="sec"><div class="lp lpb">${rub(l.pr)}</div><h2 class="ttl">${esc(lname(l))}</h2><div class="kv"><span>Бренд</span><b>${esc(l.br)}</b><span>Цвет</span><b>${l.col}</b><span>В продаже</span><b>${l.q} шт.</b><span>Ждут отправки</span><b>${l.res} шт.</b><span>Продано</span><b>${l.sold} шт.</b><span>Просмотры</span><b>${l.v}</b><span>Рынок</span><b>${rub(v)}</b><span>Себестоимость</span><b>${rub(l.cost)}</b></div></div>
- ${l.st==='on'?`<div class="sec"><h3>Изменить цену</h3><div class="inr"><input id="lp" class="fi" type="number" inputmode="numeric" value="${l.pr}" aria-label="Новая цена"><span>₽</span><button class="btn s" data-a="lprice" data-id="${id}">Сохранить</button></div><div class="chips np"><button class="chip" data-a="setp" data-v="${r10(v*.85)}">−15%</button><button class="chip" data-a="setp" data-v="${v}">Рынок</button><button class="chip" data-a="setp" data-v="${r10(v*1.1)}">+10%</button></div></div>
+ ${l.st==='on'?`<div class="sec"><h3>Изменить цену</h3><div class="inr"><input id="lp" class="fi" type="number" inputmode="numeric" value="${ui.f.pr??l.pr}" data-nk="1" aria-label="Новая цена"><span>₽</span><button class="btn s" data-a="lprice" data-id="${id}">Сохранить</button></div><div class="chips np"><button class="chip" data-a="setp" data-v="${r10(v*.85)}">−15%</button><button class="chip" data-a="setp" data-v="${v}">Рынок</button><button class="chip" data-a="setp" data-v="${r10(v*1.1)}">+10%</button></div></div>
  <div class="sec shbtns"><button class="btn w g" data-a="lboost" data-id="${id}" ${l.boost>S.t?'disabled':''}>${l.boost>S.t?'Продвижение активно':'Продвинуть ×2 · '+(S.boostC?'купон':'299 ₽')}</button><button class="btn w g" data-a="loff" data-id="${id}">Снять с продажи</button></div>${l.boost>S.t?'':rwA('lboost','Продвинуть бесплатно','×2 покупателей на 2 дня — за короткий ролик',id)}`:''}
  ${chats.length?`<h4 class="hl">Чаты по объявлению</h4>${chats.map(chatLi).join('')}`:''}`;
  return{head:avHead,body}}
-ACT.lprice=d=>{const l=lById(d.id);const p=Math.round(+$('#lp').value||0);if(p<10)return toast('Цена слишком маленькая');l.pr=p;toast('Цена обновлена');renderApp(true);save()};
+ACT.lprice=d=>{const l=lById(d.id);const p=Math.round(+$('#lp').value||0);if(p<10)return toast('Цена слишком маленькая');l.pr=p;delete ui.f.pr;toast('Цена обновлена');renderApp(true);save()};
 ACT.lboost=d=>{const l=lById(d.id);if(S.boostC)S.boostC--;else if(S.money>=299){S.money-=299;tx(-299,'Авито: продвижение')}else return toast('Не хватает денег');l.boost=S.t+2*DAY;snd('coin');renderApp(true);save()};
 ACT.loff=d=>{const l=lById(d.id);if(l.q>0)addInv({it:l.it,br:l.br,bm:l.bm,col:l.col,ch:l.ch,cm:l.cm,cost:l.cost,q:l.q,def:l.def,own:l.own,src:l.src,lc:l.lc});l.q=0;l.st=l.res?'on':'off';if(!l.res)l.st='off';toast('Снято. Товар вернулся на склад');renderApp(true);save()};
 
@@ -5721,7 +5714,7 @@ function devMe(){const sp=ui.devSp||1,act=S.orders.filter(o=>oAct(o)&&o.st!=='lo
  <h4 class="hl">Быстрые действия</h4><div class="sec rl2">
  <button class="btn w g" data-a="devdeliv" ${act?'':'disabled'}>📦 Доставить все посылки сейчас (${act})</button>
  <button class="btn w g" data-a="devapps">🔓 Открыть все приложения</button>
- <button class="btn w g" data-a="devdaily">🔄 Сбросить ежедневное: колесо, задания, аукцион, награда за вход</button>
+ <button class="btn w g" data-a="devdaily">🔄 Сбросить ежедневное: задания, аукцион, награда за вход</button>
  <button class="btn w g" data-a="devbuyers">👥 Позвать покупателей на все объявления</button>
  <button class="btn w g" data-a="devheal">❤️ Репутация 5,0 и убрать долги</button></div>
  <h4 class="hl">Вещь себе на склад</h4><div class="sec"><div class="inr"><select id="devMi" class="fi" aria-label="Вещь">${itemOpts()}</select></div><div class="inr"><select id="devMb" class="fi" aria-label="Бренд">${HYPE.concat(BR).map(b=>`<option>${esc(b.n)}</option>`).join('')}</select><input id="devMq" class="fi" type="number" inputmode="numeric" value="1" aria-label="Количество" style="max-width:90px"></div><button class="btn w" data-a="devitem">Положить на склад</button></div>`}
@@ -7992,7 +7985,7 @@ ACT.hpoke=()=>{heroDo(pick(['jump','dance','wave','spin']));snd('pop');const s=$
 // Если игра открыта там, где доступен Claude, отвечает он. Иначе работает этот движок: он знает, что происходит у игрока,
 // помнит, о чём шла речь, не повторяется, шлёт несколько сообщений подряд, переспрашивает и сам пишет первым.
 const lvOn=()=>S.set.ai!==false,lvS=id=>{const L=S.tg.lv||(S.tg.lv={});return L[id]||(L[id]={u:[],tp:'',n:0,at:-99999})};
-const LVI=[['gift',/(нфт|nft|гифт|подар(ок|ки|ил)|маркет|орбит|коров|муня)/],['fit',/(оде(л|т|ж)|образ|лук(?![а-яё])|стил|нос(ишь|ит)|наряд|выгля)/],['cash',/(сколько (у меня|у тебя)|баланс|капитал|на карте|мои деньги)/],['stock',/(склад|что продать|что выставить|вещ(ь|и|ей))/],['compl',/(красав|молодец|умн(ый|ая|ица)|топ(?![а-яё])|класс|лучш(ий|ая)|крут)/],['bad',/(дурак|тупо|идиот|отстань|бесишь|надоел|заткн|лох|фигн|отвали)/],['lol',/(аха|хах|ахах|лол|ржу|кек|😂|🤣|\)\)\))/],['music',/(музык|песн|трек|слуша|альбом)/],['game',/(игр(а|ы|ать|аю)|дот|кс(?![а-яё])|майнкрафт|роблокс|катк)/],['school',/(школ|учеб|учус|универ|экзамен|егэ|урок|работ)/],['love2',/(девушк|парень|отношен|свидан|влюб|любовь)/],['car',/(машин|тачк|порш|бмв|мерс|права)/],['sleep',/(спать|сон(?![а-яё])|сплю|выспал|ночь)/],['plan',/(план|мечта|цел(ь|и)|будущ|хочу)/],['trend',/(тренд|мод(а|н|е)|что брать|что купить|популярн|хайп|лимитк|кросс|джордан|найк|nike|диор|balenc)/],['when',/(когда|во сколько|который час|время|какое число|дата)/],['price',/(цен(а|у|ы)|наценк|торг|скидк|дорого|дешев)/]];
+const LVI=[['gift',/(нфт|nft|гифт|подар(ок|ки|ил)|маркет|орбит|кейс)/],['fit',/(оде(л|т|ж)|образ|лук(?![а-яё])|стил|нос(ишь|ит)|наряд|выгля)/],['cash',/(сколько (у меня|у тебя)|баланс|капитал|на карте|мои деньги)/],['stock',/(склад|что продать|что выставить|вещ(ь|и|ей))/],['compl',/(красав|молодец|умн(ый|ая|ица)|топ(?![а-яё])|класс|лучш(ий|ая)|крут)/],['bad',/(дурак|тупо|идиот|отстань|бесишь|надоел|заткн|лох|фигн|отвали)/],['lol',/(аха|хах|ахах|лол|ржу|кек|😂|🤣|\)\)\))/],['music',/(музык|песн|трек|слуша|альбом)/],['game',/(игр(а|ы|ать|аю)|дот|кс(?![а-яё])|майнкрафт|роблокс|катк)/],['school',/(школ|учеб|учус|универ|экзамен|егэ|урок|работ)/],['love2',/(девушк|парень|отношен|свидан|влюб|любовь)/],['car',/(машин|тачк|порш|бмв|мерс|права)/],['sleep',/(спать|сон(?![а-яё])|сплю|выспал|ночь)/],['plan',/(план|мечта|цел(ь|и)|будущ|хочу)/],['trend',/(тренд|мод(а|н|е)|что брать|что купить|популярн|хайп|лимитк|кросс|джордан|найк|nike|диор|balenc)/],['when',/(когда|во сколько|который час|время|какое число|дата)/],['price',/(цен(а|у|ы)|наценк|торг|скидк|дорого|дешев)/]];
 const lvTopics=t=>{const s=' '+t.toLowerCase().replace(/ё/g,'е'),r=LVI.filter(x=>x[1].test(s)).map(x=>x[0]);const k=intent(t);if(!['q','any'].includes(k)&&!r.includes(k))(['hi','bye','thanks','sorry','love','how'].includes(k)?r.unshift(k):r.push(k));if(/как (ты|дела|жизнь|сам)|ч[её] как/i.test(t)&&!r.includes('how'))r.push('how');if(r.some(x=>LVI.some(y=>y[0]===x)))return r.filter(x=>!['biz','ny','advice','money','weather','good'].includes(x)||x==='good'&&r.length<2);return r};
 // что персонажи «видят» у игрока прямо сейчас
 function lvFacts(){const m=S.me&&S.me.w||{},w=['outer','top','shoes','hat','bag','bottom'].map(k=>m[k]).filter(Boolean).sort((a,b)=>mval(b)-mval(a))[0],T=S.tgp,g=T&&(T.g.find(x=>x.id===T.worn)||gfTop(T.g)),inv=S.inv.filter(e=>e.q>0&&!e.def).sort((a,b)=>mval(b)-mval(a))[0],n=S.inv.reduce((a,e)=>a+(e.q>0?e.q:0),0),d=day();return{
@@ -8000,7 +7993,7 @@ function lvFacts(){const m=S.me&&S.me.w||{},w=['outer','top','shoes','hat','bag'
 const gfTop=L=>L.slice().sort((a,b)=>gfVal(b)-gfVal(a))[0];
 // реплики: если в строке есть {факт}, а факта нет — строка не используется
 const LV={
- mom:{gift:['Видела в Телеграме твой подарок {gift}! Красивый какой 🥰','Тётя Люда говорит, эти подарки больших денег стоят. Правда {giftv}?','А корова эта космическая смешная 😄 Папа тоже играет, только никому не говорит','Я в этих подарках ничего не понимаю, но открытки люблю ❤️'],fit:['Это {wear} на тебе? Тебе очень идёт, солнышко!','Главное, чтобы тепло было. А красота приложится 😄','Свяжу тебе свитер! С оленем, как в детстве 🦌'],cash:['{cash} на карте? Ого! Отложи половину, солнышко','С долгом {debt} не шути, закрой скорее, я ночами не сплю 😔'],stock:['{n} вещей дома лежит? Где же ты спишь, солнышко? 😄','Продай {item}, что ей пылиться'],compl:['Ой, засмущал(а) маму 🥰','Это ты у меня золото!'],bad:['Не груби маме 😔 Устал(а), наверное? Поешь и ляг поспать','Я обиделась. На пять минут ⏱'],lol:['Смеёшься — значит, всё хорошо 😄','Папа тоже смеётся, хотя я ему не показывала'],music:['Я «Ретро FM» слушаю, пока готовлю 🎶 А ты?','Папа опять гитару достал. Соседи в курсе 😄'],game:['Опять в игры? Глаза побереги, солнышко','А папа в «косынку» рекорд поставил 😄'],school:['Работай, но и отдыхай. Всех денег не заработаешь','Учёба — это важно, а бизнес не убежит'],love2:['Ой! А познакомишь? Я пирог испеку 🥧','Не торопись, солнышко. Хороший человек сам найдётся ❤️'],car:['Какая машина?! Там гололёд! 😨','Папа просит масло поменять. В своей, не в твоей 😄'],sleep:['Ложись пораньше, уже {time}!','Окно на ночь приоткрой, но не сильно 😄'],plan:['Мечтай, солнышко, всё получится ❤️','Хорошо, когда есть цель. Я вот грядки планирую 😄'],trend:['Сейчас все в дутых куртках ходят, как космонавты 😄','Мне нравится, когда просто и чисто. А у вас всё с дырками'],when:['Сейчас {time}, солнышко. А до Нового года {ny}!'],price:['Не проси дорого, людям тоже надо 😊','Я бы и {itemv} отдала, если вещь хорошая'],ask:['А ты сегодня горячее ел(а)?','Когда в гости приедешь?','Тебе не холодно там?','Как спалось?']},
+ mom:{gift:['Видела в Телеграме твой подарок {gift}! Красивый какой 🥰','Тётя Люда говорит, эти подарки больших денег стоят. Правда {giftv}?','А кейсы эти смешно открываются 😄 Папа тоже попробовал, только никому не говорит','Я в этих подарках ничего не понимаю, но открытки люблю ❤️'],fit:['Это {wear} на тебе? Тебе очень идёт, солнышко!','Главное, чтобы тепло было. А красота приложится 😄','Свяжу тебе свитер! С оленем, как в детстве 🦌'],cash:['{cash} на карте? Ого! Отложи половину, солнышко','С долгом {debt} не шути, закрой скорее, я ночами не сплю 😔'],stock:['{n} вещей дома лежит? Где же ты спишь, солнышко? 😄','Продай {item}, что ей пылиться'],compl:['Ой, засмущал(а) маму 🥰','Это ты у меня золото!'],bad:['Не груби маме 😔 Устал(а), наверное? Поешь и ляг поспать','Я обиделась. На пять минут ⏱'],lol:['Смеёшься — значит, всё хорошо 😄','Папа тоже смеётся, хотя я ему не показывала'],music:['Я «Ретро FM» слушаю, пока готовлю 🎶 А ты?','Папа опять гитару достал. Соседи в курсе 😄'],game:['Опять в игры? Глаза побереги, солнышко','А папа в «косынку» рекорд поставил 😄'],school:['Работай, но и отдыхай. Всех денег не заработаешь','Учёба — это важно, а бизнес не убежит'],love2:['Ой! А познакомишь? Я пирог испеку 🥧','Не торопись, солнышко. Хороший человек сам найдётся ❤️'],car:['Какая машина?! Там гололёд! 😨','Папа просит масло поменять. В своей, не в твоей 😄'],sleep:['Ложись пораньше, уже {time}!','Окно на ночь приоткрой, но не сильно 😄'],plan:['Мечтай, солнышко, всё получится ❤️','Хорошо, когда есть цель. Я вот грядки планирую 😄'],trend:['Сейчас все в дутых куртках ходят, как космонавты 😄','Мне нравится, когда просто и чисто. А у вас всё с дырками'],when:['Сейчас {time}, солнышко. А до Нового года {ny}!'],price:['Не проси дорого, людям тоже надо 😊','Я бы и {itemv} отдала, если вещь хорошая'],ask:['А ты сегодня горячее ел(а)?','Когда в гости приедешь?','Тебе не холодно там?','Как спалось?']},
  bro:{gift:['Видел у тебя {gift} в профиле — жёстко, бро 🔥','{giftv} за картинку, ахах. А я бы тоже взял 😅','Я вчера на апгрейде ×10 спалил три подарка. Бери цель поближе по цене 😭','Лайфхак: бери гифты на просадке, продавай на хайпе. Больше потолка в день всё равно не вывести'],fit:['Ты в {wear}? Имба, бро 😎','Одень персонажа подороже — покупатели это чувствуют, отвечаю','Главное — чистые кроссы. Остальное детали 👟'],cash:['{cash}?! Бро, ты богач. С тебя шаурма 🌯','Долг {debt} закрой первым делом, проценты жрут всё'],stock:['У тебя {n} вещей лежит. Врубай автопродажу и спи спокойно 😴','{item} выставляй, уйдёт за {itemv} изи','Не держи склад забитым — деньги должны крутиться'],compl:['Да ладно, это ты красава 🤝','Ахах, продолжай, мне нравится 😂'],bad:['Э, бро, полегче 😅','Кто тебя укусил? Покупатель со скидкой 90%? 😂'],lol:['Ахахах, вот и я ору 😂','Жиза просто 😂'],music:['Фонк на репите, под него хорошо коробки клеить 🎧','Скинь, что слушаешь. У меня один фонк'],game:['Го в доту? Я на пятой позиции, как в жизни 😂','Вчера 3 катки слил, пошёл продавать худи. Там хоть винрейт есть'],school:['Я на паре сижу и отвечаю покупателям. Мультизадачность 😎','Диплом хочу написать про ресейл. Препод в шоке'],love2:['Моя сказала: «Или я, или коробки в коридоре». Теперь коробки на балконе 😂','Чел, сначала оборот, потом любовь. Шучу. Или нет'],car:['Мечта — «Порш». Реальность — самокат и пакет с худи 😂','Продадим ещё сотню курток — и поедем за тачкой 🏎'],sleep:['Какой спать, {time} же! Китай уже проснулся','Сплю по 5 часов, снятся китайцы и трек-номера'],plan:['Цель простая: лям на карте и отпуск в Гуанчжоу 😎','План: купить дёшево, продать дорого, не влезть в долги'],trend:['Сейчас рвут объёмные кроссы: фейдед-подошва, флеш-треки. И B22 вечная классика 🔥','Бери дутики и ушанки, пока мороз. К весне — кеды','Лимитки только с Poizon, на остальных площадках паль попадается'],when:['Сейчас {time}. С 18 до 22 — золотое время на Авито','До НГ {ny}, шевелимся 🎄'],price:['Ставь процентов на 5 ниже рынка — забирают мгновенно','Покупатель просит скидку? Дай 5%, но с лицом страдальца 😂'],ask:['Чё по продажам сегодня?','Ты уже врубал автопродажу?','Какой самый дорогой лот у тебя?','Го вечером созвон?']},
  val:{gift:['{gift}? Мелковато. У меня покруче 😏','Гифты? Я ими долги забираю 😤'],fit:['{wear}? Ну… сойдёт для начинающих 😏','Шмот норм. Но мой лучше'],cash:['{cash}? Ахах, у меня столько за утро 😤','Долг {debt}? И ты со мной тягаться собрался(ась)? 😏'],stock:['{n} вещей? Это не склад, это антресоль 😏','{item} отдай мне за полцены, не позорься'],compl:['Наконец-то признал(а) 😎','Знаю.'],bad:['Полегче, конкурент 😤','Ого, зубы показываем. Уважаю 😏'],lol:['Чё смешного? 😤','Смейся, пока можешь 😏'],trend:['Чего захотел(а). Тренды сам(а) ищи 😏','Ладно, намекну: дутое и массивное. Больше ничего не скажу'],car:['Девятку продал, беру «Камри». Рост 😎'],love2:['Моя любовь — оборот 💸'],price:['Я на 5% ниже тебя поставлю. Всегда 😏'],game:['Мои игры — на Авито 😤'],sleep:['Пока ты спишь, я продаю 😏'],plan:['Мой план — первый в топе. Твой — второй 😏'],ask:['Чё, много сегодня продал(а)? 😏','Кого в этот раз обманули — тебя или ты? Шучу 😤']},
  liza:{gift:['Ой, {gift} — какая прелесть! 💫 Сочетается с твоей аватаркой','Гифты — это тоже стиль! Подбирай фон под образ 😉'],fit:['{wear} — отличный выбор! Добавь аксессуар, и будет вау 💫','Правило трёх цветов: не больше трёх в одном образе 😉','Массивные кроссовки + широкие штаны = всегда работает'],cash:['{cash}! Пора собирать капсулу лимиток 😍'],stock:['Из твоего склада я бы первой показала {item} — фотогеничная!','{n} вещей… Устроим разбор гардероба? 😄'],compl:['Ты прелесть! 💫','Спасибо-о-о, краснею 😊'],bad:['Ого, кто-то без кофе сегодня ☕️','Обниму на расстоянии 🤗'],lol:['Ахаха, обожаю 😂'],trend:['Сейчас в топе: B22, состаренные «фейдед»-кроссы, флеш-треки и лоферы 😍','Из одежды ищи Miu Miu, Jacquemus, Acne и укороченные куртки ✨','Винтажный трикотаж и ушанки — всё, что нужно этой зимой'],price:['За лимитку можно просить больше рынка, если показать бирки 😉','Красивое фото добавляет к цене. Проверено 📸'],music:['На съёмках у нас всегда хаус 🎶'],love2:['Главная любовь — удобные ботинки 😄'],plan:['Мечтаю о своём шоуруме! А ты? 💫'],ask:['Какой образ соберём сегодня? 😍','Что сейчас надето на твоём персонаже?','Какой цвет твой любимый?']},
@@ -8200,9 +8193,9 @@ const klOrd=()=>KL.filter(k=>klS()[k.id]&&klS()[k.id].o&&klS()[k.id].o.till>S.t)
 const klFace=(k,c='')=>`<span class="klf ${c}" style="--k:${avc(k.n)}">${heroSvg({m:k.m,w:k.w,vb:'17 -62 66 66',cls:'klh'})}</span>`;
 const klHe=(n,c='')=>`<span class="klhe ${c}" aria-label="Дружба ${n} из 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}">♥</i>`).join('')}</span>`;
 // кто из знакомых придёт на объявление: сначала те, с кем уже дружим; новые появляются постепенно
-function klPick(l){if(!S||tutOn()||S.st.sold<1||l.def||R()>.34)return null;const it=IT[l.it],kn=klKnown().length,cap=3+Math.floor(S.lvl/2);
+function klPick(l){if(!S||tutOn()||S.st.sold<1||l.def||R()>.42)return null;const it=IT[l.it],kn=klKnown().length,cap=3+Math.floor(S.lvl/2);
  const L=KL.filter(k=>{const s=klS()[k.id];if(!k.t(it))return false;if(!s||!s.d)return kn<cap&&!S.ac.some(c=>c.kl===k.id&&S.t-c.lt<2*DAY);return s.mad<=S.t&&S.t-s.at>DAY*.7&&!S.ac.some(c=>c.kl===k.id&&['ask','hag','q','agr','shp','ret'].includes(c.st))});
- if(!L.length)return null;return pick(L.concat(L.filter(k=>klH(k.id)>0),L.filter(k=>klH(k.id)>1)))}
+ if(!L.length)return null;return pick(L.concat(L.filter(k=>klH(k.id)>0),L.filter(k=>klH(k.id)>0),L.filter(k=>klH(k.id)>1)))}
 const klMx=k=>k.k*(1+.04*klH(k.id));
 const klR=k=>R()<k.hg?.5:[.1,.3,.8][Math.floor(R()*3)];
 const KLHI=[[],['Снова я! ','Это опять я 🙂 ','Привет, помните меня? '],['Привет, это снова я! ','О, моё любимое объявление! ','Как дела? Я опять к тебе. '],['Привет, дружище! ','Захожу первым делом к тебе. ','Свои люди пришли! ']];
@@ -8251,11 +8244,10 @@ function klPage(id){const k=KLI[id];if(!k)return klList();const s=klG(id),h=klH(
   return r}}
 {const old=chatLi;chatLi=function(c){const h=old(c),k=KLI[c.kl];return k?h.replace(/<span class="ava"[^>]*>.*?<\/span>/,klFace(k)).replace(esc(c.b)+'<',esc(c.b)+' <em class="klr">♥</em><'):h}}
 {const old=badges;badges=function(){const b=old();if(S&&S.kl&&!tutOn()){const n=klOrd().filter(k=>klCnt(klG(k.id).o)>=klG(k.id).o.q).length;if(n)b.avito+=n}return b}}
-
 // ================= 1.5: МОЙ ШОУРУМ =================
 // S.sr={pl:помещение, rep:очки репутации, sl:[вещи на витрине с ценой p], dc:{улучшения}, st:{v,s,m}, td:{v,s,m}, log:[], shw:до какого времени показ, shn:когда можно следующий}
 const SRP=[{n:'Уголок в торговом центре',s:'4 места, около 9 гостей в день',sl:4,dep:120000,rent:2500,fl:1,w:5000,bg:'#d9c3a0,#a9855a',fc:'#8a6238'},
- {n:'Лофт на старой фабрике',s:'8 мест, около 13 гостей в день',sl:8,dep:650000,rent:9000,fl:1.3,w:9000,bg:'#c9785a,#7a3a2a',fc:'#5a4636'},
+ {n:'Лофт на старой фабрике',s:'8 мест, около 13 гостей в день',sl:8,dep:650000,rent:9000,fl:1.3,w:10000,bg:'#c9785a,#7a3a2a',fc:'#5a4636'},
  {n:'Бутик на главной улице',s:'12 мест, около 18 гостей в день',sl:12,dep:3000000,rent:28000,fl:1.7,w:19000,bg:'#5a6ab8,#2a2f6a',fc:'#c9b08a'},
  {n:'Флагман с колоннами',s:'16 мест, около 25 гостей в день',sl:16,dep:12000000,rent:80000,fl:2.2,w:42000,bg:'#3a2a5a,#160f2a',fc:'#d9c9a8'}];
 const SRD=[['mir','🪞','Большое зеркало','Гости согласны на цену чуть выше',25000],['lig','💡','Тёплый свет','Гостей на 10% больше',45000],['mus','🎵','Музыка','Гостей на 10% больше',70000],['sof','🛋️','Диван для примерки','Гости ждут дольше',90000],['cof','☕','Кофе гостям','Репутация растёт в полтора раза быстрее',160000],['pho','📸','Фотозона','Гостей на 20% больше, канал в Телеграме растёт',300000],['hlp','🧑‍💼','Продавец-консультант','Сам подсказывает гостям, когда тебя нет',600000]];
@@ -8263,6 +8255,8 @@ const SRR=[[0,'Никто не знает'],[20,'Знают соседи'],[70,'
 const srS=()=>{const d={pl:-1,rep:0,sl:[],dc:{},st:{v:0,s:0,m:0},td:{v:0,s:0,m:0},log:[],shw:0,shn:0,off:0};if(!S.sr||typeof S.sr!=='object')S.sr=d;else for(const k in d)if(S.sr[k]==null)S.sr[k]=d[k];return S.sr};
 const srOn=()=>!!S&&!!S.sr&&S.sr.pl>=0,srP=()=>SRP[S.sr.pl],srSt=()=>{const r=srS().rep;let i=0;while(SRR[i+1]&&r>=SRR[i+1][0])i++;return i};
 const srMk=e=>r10(mval(e)*1.15);
+// цена на витрине следует за рынком вещи; своя цена (k=0) не меняется
+const srRe=()=>{for(const e of srS().sl)if(e.k)e.p=r10(mval(e)*e.k)};
 const srShow=()=>srS().shw>S.t;
 const srRep=n=>{const s=srS();if(n>0&&s.dc.cof)n*=1.5;s.rep=Math.max(0,Math.round((s.rep+n)*10)/10)};
 const srFl=()=>{const s=srS(),f=s.sl.length/srP().sl;return srP().fl*(.7+.16*srSt())*(1+(s.dc.lig?.1:0)+(s.dc.mus?.1:0)+(s.dc.pho?.2:0))*(.35+.65*f)*(S.biz&&S.biz.pt&&S.biz.pt.show?1.1:1)*(srShow()?3:1)};
@@ -8276,12 +8270,12 @@ function srSell(e,v,k){const s=srS(),i=s.sl.indexOf(e);if(i<0)return;const pr=r1
  s.log.unshift({t:S.t,x:'Купили: '+IT[e.it].n,m:r.sum});if(s.log.length>30)s.log.length=30;return r}
 // решение гостя без подсказки
 function srAuto(v){const s=srS();if(!s.sl.length){srRep(-1);s.log.unshift({t:S.t,x:'Гость ушёл: витрина пустая'});return null}
- const F=s.sl.filter(e=>IT[e.it].c===v.c),e=pick(F.length?F:s.sl),r=e.p/mval(e),T=srTol(e)+(R()-.45)*.4+(s.dc.hlp&&F.length?.12:0);
+ const F0=s.sl.filter(e=>IT[e.it].c===v.c),F1=F0.filter(e=>e.p<=v.mx*1.15),F=F1.length?F1:F0,A=s.sl.filter(e=>e.p<=v.mx*.8),e=pick(F.length?F:A.length?A:s.sl),r=e.p/mval(e),T=srTol(e)+(R()-.45)*.4+(s.dc.hlp&&F.length?.12:0);
  if(e.p<=v.mx*(F.length?1.15:.8)&&r<=T&&(F.length||R()<.45))return srSell(e,v,1);
  if(r>T+.3){srRep(-.4);s.log.unshift({t:S.t,x:'Гость ушёл: дорого ('+IT[e.it].n+')'})}else s.log.unshift({t:S.t,x:e.p>v.mx?'Гость ушёл: не хватило денег':'Гость посмотрел и ушёл'});if(s.log.length>30)s.log.length=30;return null}
 const srLive=()=>srOn()&&viewing('showr','main')&&!ui.busy&&!document.hidden;
 function srCome(){const s=srS(),v=srGuest();s.st.v++;s.td.v++;ui.srV=(ui.srV||[]).filter(x=>x.st==='in');if(srLive()&&s.sl.length&&ui.srV.length<3){v.till=Date.now()+(s.dc.sof?26e3:17e3);ui.srV.push(v);snd('msg');renderApp(true)}else srAuto(v)}
-function srHour(h){if(!srOn())return;const s=srS();if(h===9){if(s.td.v)notify('showr','Шоурум: итоги дня',s.td.s?`Гостей ${s.td.v}, продано ${s.td.s} на ${rub(s.td.m)}`:`Гостей ${s.td.v}, но никто ничего не купил`);s.td={v:0,s:0,m:0};
+function srHour(h){if(!srOn())return;const s=srS();srRe();if(h===9){if(s.td.s)notify('showr','Шоурум: итоги дня',`Гостей ${s.td.v}, продано ${s.td.s} на ${rub(s.td.m)}`);s.td={v:0,s:0,m:0};
   const c=srP().rent;if(S.money>=c){S.money-=c;tx(-c,'Аренда шоурума');s.off=0}else{s.off=1;srRep(-5);notify('showr','Шоурум сегодня закрыт','Нечем платить аренду: нужно '+rub(c))}}
  if(h<10||h>21||s.off)return;let n=srFl();while(n>0){if(R()<n)srCome();n--}
  if(!s.sl.length&&h===12)notify('showr','Витрина пустая','Гости приходят и уходят. Выставь вещи со склада!')}
@@ -8297,15 +8291,16 @@ ACT.sredit=d=>{const e=srS().sl.find(x=>x.id===d.id);if(e)srEdit(e)};
 function srEdit(e){const m=mval(e),t=e.p/m;sheet(`<div class="sre"><span class="srei">${isvg(IT[e.it].s,e.ch)}</span><h3>${esc(IT[e.it].n)}</h3><p class="mut">${esc(e.br)} · ${e.col} · ${e.q} шт. · рынок ${rub(m)}</p><div class="srpp"><b>${rub(e.p)}</b><em class="${t<=srTol(e)?'g':t<=srTol(e)+.25?'':'b'}">${t<=srTol(e)?'Купят охотно':t<=srTol(e)+.25?'Купят не все':'Слишком дорого'}</em></div>
  <div class="chips np">${[.95,1.05,1.15,1.3,1.5].map(k=>`<button class="chip ${Math.abs(t-k)<.02?'on':''}" data-a="srpr" data-id="${e.id}" data-v="${r10(m*k)}">${k<1?'−5%':'+'+Math.round((k-1)*100)+'%'}</button>`).join('')}<button class="chip" data-a="srown" data-id="${e.id}">Своя цена</button></div>
  <div class="shbtns"><button class="btn w" data-a="shclose">Готово</button><button class="btn w g" data-a="srback" data-id="${e.id}">Убрать на склад</button></div></div>`)}
-ACT.srpr=d=>{const e=srS().sl.find(x=>x.id===d.id);if(!e)return;e.p=Math.max(10,Math.round(+d.v));snd('tick');srEdit(e);renderApp(true);save()};
-ACT.srown=d=>{const e=srS().sl.find(x=>x.id===d.id);if(!e)return;const m=mval(e);numAsk({t:'Цена на витрине',s:'Рынок: '+rub(m),v:e.p,min:10,max:Math.max(100,r10(m*3)),chips:[[r10(m),'Рынок'],[r10(m*1.15),'+15%'],[r10(m*1.3),'+30%']]},v=>{e.p=v;renderApp(true);save()})};
-const srTo=(e,q)=>{const s=srS(),{id,q:_,p,...x}=e;const n={id:uid(),...x,q,p:srMk(e)};e.q-=q;if(e.q<=0)S.inv.splice(S.inv.indexOf(e),1);s.sl.push(n);return n};
-const srBack=e=>{const s=srS(),i=s.sl.indexOf(e);if(i<0)return;s.sl.splice(i,1);const{id,p,...x}=e;addInv(x)};
+ACT.srpr=d=>{const e=srS().sl.find(x=>x.id===d.id);if(!e)return;e.p=Math.max(10,Math.round(+d.v));e.k=Math.round(e.p/mval(e)*20)/20;snd('tick');srEdit(e);renderApp(true);save()};
+ACT.srown=d=>{const e=srS().sl.find(x=>x.id===d.id);if(!e)return;const m=mval(e);numAsk({t:'Цена на витрине',s:'Рынок: '+rub(m),v:e.p,min:10,max:Math.max(100,r10(m*3)),chips:[[r10(m),'Рынок'],[r10(m*1.15),'+15%'],[r10(m*1.3),'+30%']]},v=>{e.p=v;e.k=0;renderApp(true);save()})};
+const srTo=(e,q)=>{const s=srS(),{id,q:_,p,k,...x}=e;const n={id:uid(),...x,q,p:srMk(e),k:1.15};e.q-=q;if(e.q<=0)S.inv.splice(S.inv.indexOf(e),1);s.sl.push(n);return n};
+const srBack=e=>{const s=srS(),i=s.sl.indexOf(e);if(i<0)return;s.sl.splice(i,1);const{id,p,k,...x}=e;addInv(x)};
 ACT.srback=d=>{const e=srS().sl.find(x=>x.id===d.id);if(e)srBack(e);shclose();renderApp(true);save()};
 const srInv=()=>S.inv.filter(e=>e.q>0&&!e.def).sort((a,b)=>(b.own?1:0)-(a.own?1:0)||mval(b)-mval(a));
-ACT.sradd=()=>{const L=srInv();if(!L.length)return toast('На складе нет целых вещей. Закупи товар или сшей на фабрике');sheet(`<h3>Что поставить на витрину?</h3><p class="mut">До 5 штук на одно место. Цену можно поменять потом.</p><div class="srl">${L.slice(0,60).map(e=>`<button class="li" data-a="srput" data-id="${e.id}"><span class="th">${isvg(IT[e.it].s,e.ch)}</span><span class="sp"><b>${esc(IT[e.it].n)}${e.own?' ⭐':''}</b><span class="mut">${esc(e.br)} · ${e.q} шт. · себест. ${rub(e.cost)}</span></span><span class="lp">${rub(srMk(e))}</span></button>`).join('')}</div>`)};
+ACT.sradd=()=>{const L=srInv();if(!L.length)return toast('На складе нет целых вещей. Закупи товар или сшей на фабрике');sheet(`<h3>Что поставить на витрину?</h3><p class="mut">До 5 штук на одно место. Обычный гость здесь тратит до ${rub(srP().w)}. Цену можно поменять потом.</p><div class="srl">${L.slice(0,60).map(e=>`<button class="li" data-a="srput" data-id="${e.id}"><span class="th">${isvg(IT[e.it].s,e.ch)}</span><span class="sp"><b>${esc(IT[e.it].n)}${e.own?' ⭐':''}</b><span class="mut">${esc(e.br)} · ${e.q} шт. · себест. ${rub(e.cost)}</span></span><span class="lp">${rub(srMk(e))}</span></button>`).join('')}</div>`)};
 ACT.srput=d=>{const s=srS(),e=S.inv.find(x=>x.id===d.id);shclose();if(!e||!srOn())return;if(s.sl.length>=srP().sl)return toast('Все места заняты');srTo(e,Math.min(5,e.q));snd('pop');renderApp(true);save()};
-ACT.srfill=()=>{const s=srS();let n=0;const cap=srP().w*1.6;for(const e of srInv().sort((a,b)=>(srMk(a)>cap)-(srMk(b)>cap)||mval(b)-mval(a))){if(s.sl.length>=srP().sl)break;srTo(e,Math.min(5,e.q));n++}if(!n)return toast(s.sl.length>=srP().sl?'Витрина уже полная':'На складе нет целых вещей');snd('win');toast('Поставлено вещей: '+n+'. Цена: рынок +15%');renderApp(true);save()};
+ACT.srfill=()=>{const s=srS();let n=0;const cap=srP().w*1.25,cn={},L=srInv().sort((a,b)=>(srMk(a)>cap)-(srMk(b)>cap)||mval(b)-mval(a)).map(e=>{const c=IT[e.it].c;cn[c]=(cn[c]|0)+1;return[e,(srMk(e)>cap?100:0)+cn[c]]}).sort((a,b)=>a[1]-b[1]);// сначала по карману гостям и из разных разделов
+ for(const[e]of L){if(s.sl.length>=srP().sl)break;srTo(e,Math.min(5,e.q));n++}if(!n)return toast(s.sl.length>=srP().sl?'Витрина уже полная':'На складе нет целых вещей');snd('win');toast('Поставлено вещей: '+n+'. Цена: рынок +15%');renderApp(true);save()};
 ACT.srrent=d=>{const i=+d.i,s=srS(),p=SRP[i];if(!p||i<=s.pl)return;const back=s.pl>=0?SRP[s.pl].dep*.5:0,c=p.dep-back;if(S.money<c)return toast('Не хватает '+rub(c-S.money));S.money-=c;tx(-c,'Шоурум: '+p.n);const first=s.pl<0;s.pl=i;s.off=0;addXP(200);snd('win');fxConfetti(80);if(first)notify('showr','Шоурум открыт!','Поставь вещи на витрину — гости приходят с 10 до 21');ui.srT='main';toast('🎉 '+p.n+' — твой!');renderApp();save()};
 ACT.srclose=()=>sheet(`<h3>Закрыть шоурум?</h3><p>Вещи вернутся на склад, вернётся половина залога: ${rub(srP().dep*.5)}. Репутация и улучшения сохранятся.</p><div class="shbtns"><button class="btn w" data-a="shclose">Оставить</button><button class="btn w g" data-a="srcloseok">Закрыть шоурум</button></div>`);
 ACT.srcloseok=()=>{const s=srS();if(s.pl<0)return;addMoney(srP().dep*.5,'Возврат залога за шоурум');for(const e of s.sl.slice())srBack(e);s.pl=-1;ui.srV=[];ui.srT='main';shclose();renderApp();save()};
@@ -8339,7 +8334,6 @@ HELP.showr={t:'Мой шоурум',b:['Сними помещение: внес�
 APL.showr=8;HG[2][1].splice(2,0,'showr');
 {const old=badges;badges=function(){const b=old();if(srOn()&&!S.sr.sl.length)b.showr=1;return b}}
 {const old=startPhone;startPhone=function(){if(S&&!S.hs.showr&&appOn('showr'))S.newA.showr=1;ui.srV=[];ui.srT='main';old()}}
-
 // ================= 1.5: СТРИМ-РАСПРОДАЖА В ТЕЛЕГРАМЕ =================
 // S.lvs={d:день последнего стрима, n:всего, m:заработано, best}. Сам эфир живёт в ui.lv и не сохраняется: непроданные вещи остаются на складе.
 const lvsS=()=>{if(!S.lvs||typeof S.lvs!=='object')S.lvs={d:0,n:0,m:0,best:0};return S.lvs};
