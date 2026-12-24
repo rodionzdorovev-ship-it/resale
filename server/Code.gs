@@ -47,6 +47,15 @@ function setup() {
   console.log('Готово! Письмо-проверка отправлено на ' + me);
 }
 
+// база создаётся сама при первом обращении, вручную запускать setup не нужно
+function autoSetup() {
+  const P = PropertiesService.getScriptProperties();
+  if (P.getProperty('DB')) return;
+  const L = LockService.getScriptLock();
+  if (!L.tryLock(20000)) return;
+  try { if (!P.getProperty('DB')) setup(); } finally { L.releaseLock(); }
+}
+
 function doGet() {
   return HtmlService.createHtmlOutput('<meta charset="utf-8"><p style="font:18px sans-serif">Сервер «Рессейлинг» работает ✓</p>');
 }
@@ -54,6 +63,7 @@ function doGet() {
 function doPost(e) {
   let r;
   try {
+    autoSetup();
     const q = JSON.parse(e.postData.contents);
     const f = Object.prototype.hasOwnProperty.call(API, q.a) ? API[q.a] : null;
     r = f ? f(q) : err('no_action');
