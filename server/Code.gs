@@ -60,7 +60,12 @@ function doGet() {
   try { autoSetup(); ss().getName(); MailApp.getRemainingDailyQuota(); }
   catch (x) {
     const why = x && x.api ? x.api.e : String(x && x.message || x);
-    return HtmlService.createHtmlOutput('<meta charset="utf-8"><p style="font:18px sans-serif">Ошибка сервера: ' + why.replace(/[<>&]/g, ' ') + '</p>')
+    let btn = '';
+    try {
+      const u = ScriptApp.getAuthorizationInfo(ScriptApp.AuthMode.FULL).getAuthorizationUrl();
+      if (u) btn = '<p><a href="' + u + '" target="_blank" style="display:inline-block;padding:18px 26px;background:#cd2b1f;color:#fff;border-radius:14px;font:bold 20px sans-serif;text-decoration:none">Выдать разрешения</a></p><p style="font:18px sans-serif">На странице Google отметь «Выбрать все».</p>';
+    } catch (y) { console.error(y); }
+    return HtmlService.createHtmlOutput('<meta charset="utf-8">' + btn + '<p style="font:18px sans-serif">Ошибка сервера: ' + why.replace(/[<>&]/g, ' ') + '</p>')
       .addMetaTag('viewport', 'width=device-width, initial-scale=1');
   }
   return HtmlService.createHtmlOutput('<meta charset="utf-8"><p style="font:18px sans-serif">Сервер «Рессейлинг» работает ✓</p>');
