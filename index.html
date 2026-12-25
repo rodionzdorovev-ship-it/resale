@@ -1825,6 +1825,26 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .tmpin{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;color:#16161a;box-shadow:0 1px 0 #0000000f,0 8px 16px -14px #0008;position:relative;z-index:3}.tmpin .sp{flex:1;display:grid}.tmpin b{font-size:14.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.tmpin small{font-size:13px;color:#5f6573}.tmpin s{opacity:.6}.tmpin>em{font-style:normal;font-size:12px;font-weight:800;padding:4px 9px;border-radius:9px;background:#dff5e8;color:#0d7a48;white-space:nowrap}.tmpin>em.bk{background:#fff0c9;color:#8a5a00}.tmpin>em.wy{background:#dcebff;color:#1f5fc4}.tmpin>em.no{background:#eceef3;color:#6a7080}.tmpt{width:46px;height:46px;border-radius:13px;background:#eef0f6;flex:none;padding:3px}.tmpt svg{width:100%;height:100%;display:block}.tmrd{padding:8px 0 0;background:inherit}.tmd .hbtn{font-size:17px}
 .nt .app:not(.dark) .tmr,.nt .app:not(.dark) .tmp,.nt .app:not(.dark) .tmpin,.dark .tmr,.dark .tmp,.dark .tmpin{background:#1a1d24;color:#eceef2}.nt .app:not(.dark) .tmp>p,.dark .tmp>p{color:#b9bdc9}.nt .app:not(.dark) .tmre>*,.nt .app:not(.dark) .tmcm p,.dark .tmre>*,.dark .tmcm p,.nt .tmwho,.dark .tmwho{background:#262a34;color:#d5d8e0}.nt .app:not(.dark) .tmpt,.dark .tmpt{background:#2a2e39}.nt .app:not(.dark) .tmpin small,.dark .tmpin small,.nt .app:not(.dark) .tmpr small,.dark .tmpr small{color:#a4a9b6}
 @media (prefers-reduced-motion:reduce){.tmhs i,.tmwb em,.tmp.nw,.tmso,.tmcm p,.dt3 u,.tmbl.on{animation:none}}
+/* прогресс заданий */
+.pgh{display:flex;align-items:center;gap:12px}.pgh .sp{display:grid;gap:3px;min-width:0}.pgh h3,.pgh h2{margin:0}.pgh small{font-size:12.5px;opacity:.75}
+.rng{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center;font-style:normal}.rng svg{position:absolute;inset:0;transform:rotate(-90deg)}.rng circle{fill:none;stroke:#8885;stroke-width:5}.rng .v{stroke:#ffb020;stroke-linecap:round;stroke-dasharray:138.23;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s;animation:rgin 1s cubic-bezier(.2,.8,.2,1)}@keyframes rgin{from{stroke-dashoffset:138.23}}.rng.ok .v{stroke:#2fc46f}.rng.ok,.pgr.ok,.isr.ok,.rdn.ok,.isl.ok{color:inherit}.isl.ok{color:#fff}.rng b{font:900 15px/1 var(--disp);letter-spacing:-.02em}.rng b small{font-size:10px;opacity:.8}
+.pgl{display:grid;gap:7px}.pgr{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:15px;background:#f3f3f7}.pgr .sp{display:grid;gap:4px;min-width:0;flex:1}.pgr .sp>b{font-size:14px;line-height:1.25;font-weight:700}.pgr small{font-size:12.5px;color:#6d6d78}.pgr .pgb{margin:1px 0 0;height:8px}.pgr.ok{background:#e6f7ec}.pgr.ok small{color:#14783c;font-weight:700}
+.chap .pgr,.s2 .pgr{background:#ffffff17}.chap .pgr small,.s2 .pgr small{color:inherit;opacity:.82;text-transform:none;letter-spacing:0;font-weight:600}.chap .pgr.ok,.s2 .pgr.ok{background:#2fc46f2e}.chap .pgr .pgb,.s2 .pgr .pgb{background:#ffffff26}.nt .app:not(.dark) .pgr,.nt .sh .pgr{background:#232733}.nt .app:not(.dark) .pgr small,.nt .sh .pgr small{color:#aab0bd}.nt .app:not(.dark) .pgr.ok,.nt .sh .pgr.ok{background:#173225}.nt .app:not(.dark) .chap .pgr,.nt .app:not(.dark) .s2 .pgr{background:#ffffff17}
+.pgr .pgb u,.isr .pgb u,.pgq .pgb u,.pgt .pgb u{background:linear-gradient(90deg,#ff8a1a,#ffcf3d);position:relative;overflow:hidden;animation:pgin .9s cubic-bezier(.2,.8,.2,1)}@keyframes pgin{from{width:0}}.pgr .pgb u::after,.isr .pgb u::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff8c,transparent);transform:translateX(-100%);animation:bshine 2.6s ease-in-out infinite}
+.pgi{position:relative;width:36px;height:36px;flex:none}.pgi .ti{width:100%;height:100%;border-radius:11px;display:grid;place-items:center;overflow:hidden;color:#fff;box-shadow:0 4px 8px -3px #0007,inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0002}.pgi .ti svg{width:68%;height:68%}.pgi.ok .ti{filter:saturate(.6) brightness(.8)}
+.pgk{fill:none;stroke:currentColor;stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;animation:pgck .5s .15s both ease-out}@keyframes pgck{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}.pgi .pgk{position:absolute;right:-6px;bottom:-6px;width:21px;height:21px;padding:3px;border-radius:50%;background:#2fc46f;color:#fff;box-shadow:0 0 0 2px #fff;box-sizing:border-box}.chap .pgi .pgk,.s2 .pgi .pgk,.isl .pgi .pgk{box-shadow:none}
+.chg .pgr .pgi{flex:none}.chg .pgr .ti{flex:none}.chg.pgl .pgr{background:#fff}.nt .sh .chg.pgl .pgr{background:#2c313e}.pgq{display:grid;gap:4px;margin-top:9px}.pgq small{font-size:12.5px;color:#6d6d78}.pgq .pgb{margin:0}.nt .dqr .btn.g{background:#3a4150;color:#fff}.rq3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 2px}.rq3 i{font-style:normal;font-size:11.5px;font-weight:700;text-align:center;padding:4px 2px;border-radius:7px;background:#8883;color:#77777f}.rq3 i.ok{background:#2fc46f33;color:#14783c}.rq3 i.on{background:linear-gradient(90deg,#ff8a1a,#ffb020);color:#3a1c00}.nt .rq3 i.ok{color:#7ae0a4}.nt .rq3 i:not(.ok):not(.on){color:#aab0bd}
+.pgt{display:grid;gap:8px}.pgt .pgb{margin:0}
+/* дорога уровней */
+.rds{display:grid;gap:12px;overflow:hidden}.rds .pgh b{font:800 17px/1.2 var(--disp)}.rds .rng b{font-size:15px}.rdw{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 6px;-webkit-overflow-scrolling:touch}.rdw::-webkit-scrollbar{display:none}.rdl{position:relative;display:flex}.rdp{position:absolute;left:0;right:0;top:17px;height:8px;border-radius:4px;background:#e6e6ee}.rdp u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2fc46f,#ffb020 90%);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rdn{width:136px;flex:none;display:grid;justify-items:center;align-content:start;gap:4px;padding:0 6px;text-align:center;position:relative}.rdn em{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font:900 16px/1 var(--disp);font-style:normal;background:#fff;color:#8a8a96;box-shadow:inset 0 0 0 3px #e0e0ea,0 4px 10px -5px #0006}.rdn b{font-size:13.5px;line-height:1.2;margin-top:3px}.rdn small{font-size:12px;line-height:1.3;color:#6d6d78}.rdn i{font-style:normal;font-weight:800;font-size:12.5px;color:#14783c}.rdn.ok em{background:linear-gradient(180deg,#4fdb8b,#23a85b);color:#fff;box-shadow:0 5px 10px -5px #23a85b}.rdn.ok em .pgk{width:22px;height:22px;animation:none}.rdn.ok b,.rdn.ok small,.rdn.ok i{opacity:.55}.rdn.nx em{background:linear-gradient(180deg,#ffc04a,#ff8a1a);color:#fff;box-shadow:0 8px 16px -6px #ff8a1a;animation:rdnx 1.8s ease-in-out infinite}@keyframes rdnx{50%{transform:translateY(-3px) scale(1.06)}}
+.nt .app:not(.dark) .rdn em{background:#262a33;box-shadow:inset 0 0 0 3px #3a3f4b;color:#aab0bd}.nt .app:not(.dark) .rdn.ok em{background:linear-gradient(180deg,#3cbf74,#1c8a49);color:#fff}.nt .app:not(.dark) .rdn.nx em{background:linear-gradient(180deg,#ffc04a,#ff8a1a);color:#fff}.nt .app:not(.dark) .rdp{background:#2c313e}.nt .app:not(.dark) .rdn small,.nt .app:not(.dark) .pgq small{color:#aab0bd}.nt .app:not(.dark) .rdn i{color:#7ae0a4}
+/* виджет сюжета на главном */
+.w3.pgx{grid-template-columns:1fr auto;column-gap:10px}.w3.pgx>.sbar2{display:none}.w3.pgx>small,.w3.pgx>b,.w3.pgx>#hSt3{grid-column:1}#hSt5{display:contents}.w3 .rng{grid-column:2;grid-row:1/4;align-self:center;width:52px;height:52px}.w3 .rng circle{stroke:#ffffff38}.w3 .rng .v{stroke:#ffd34d}.w3 .rng b{font:900 14px/1 var(--disp)}.w3 .rng b small{font-size:10px;letter-spacing:0;opacity:.85}.hsl{grid-column:1/-1;display:grid;gap:5px;margin-top:5px}.hsg{position:relative;display:flex;align-items:center;gap:8px;min-height:25px;padding:0 10px;border-radius:9px;overflow:hidden;background:#0000002e}.hsg u{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#ff8a1a,#ff5d9e);transition:width .9s cubic-bezier(.2,.8,.2,1);text-decoration:none}.w3 .hsg b{position:relative;flex:1;min-width:0;font:700 12.5px/1.2 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0006}.hsg em{position:relative;font-style:normal;font-weight:800;font-size:12.5px;white-space:nowrap;text-shadow:0 1px 2px #0006}.w3 .hsd{text-transform:none;letter-spacing:0;font-size:12.5px;opacity:.85}
+/* плашка прогресса */
+.isl{position:absolute;left:50%;top:8px;z-index:58;width:min(350px,calc(100% - 24px));padding:9px 14px 9px 10px;border-radius:27px;background:#060608;color:#fff;display:grid;gap:9px;text-align:left;box-shadow:0 18px 36px -12px #000d,inset 0 0 0 1px #ffffff1f;transform:translate(-50%,-4px) scale(.29,.42);transform-origin:50% 14px;opacity:0;pointer-events:none;transition:transform .42s cubic-bezier(.4,0,.5,1),opacity .2s .16s}.isl.on{transform:translate(-50%,0);opacity:1;pointer-events:auto;transition:transform .55s cubic-bezier(.2,1.35,.35,1),opacity .12s}.isl>*{opacity:0;transition:opacity .15s}.isl.on>*{opacity:1;transition:opacity .3s .16s}.isr{display:flex;align-items:center;gap:11px}.isr .sp{display:grid;gap:2px;min-width:0;flex:1}.isr .sp small{font-size:11.5px;font-weight:700;color:#ffb84d;letter-spacing:.02em}.isr .sp b{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.isr .pgb{height:6px;margin:3px 0 1px;background:#ffffff24}.isr .pgb u{transition:width .8s cubic-bezier(.2,.8,.2,1);animation:none}.isr em{font:900 20px/1 var(--disp);font-style:normal;white-space:nowrap}.isl.on .isr em{animation:isnm .5s .42s both cubic-bezier(.2,1.6,.4,1)}@keyframes isnm{from{transform:translateY(12px) scale(.7);opacity:0}}.isr em small{font-size:13px;opacity:.6}.isr.ok .sp small{color:#6fe3a0}.isr.ok .pgb u{background:linear-gradient(90deg,#23a85b,#7dffb0)}.isr.ok em{color:#6fe3a0}.isl.ok{box-shadow:0 18px 36px -12px #000d,0 0 0 1.500px #2fc46fa6,0 0 34px -4px #2fc46f8c}
+.iss{position:absolute;left:50%;top:50%;width:0;height:0}.iss u{position:absolute;width:8px;height:8px;margin:-4px;border-radius:3px;background:var(--c);animation:isst .95s var(--d) both cubic-bezier(.1,.7,.3,1)}@keyframes isst{from{transform:rotate(var(--a)) translateX(20px) scale(1);opacity:1}to{transform:rotate(var(--a)) translateX(calc(var(--r)*1.700)) scale(.2) rotate(200deg);opacity:0}}
+.screen.arcon .isl{display:none}@media (prefers-reduced-motion:reduce){.isl,.isl.on{transition:opacity .2s;transform:translate(-50%,0)}.rng .v,.pgr .pgb u,.pgk{animation:none}}
 /*@@30cssEND*/
 </style>
 </head>
@@ -1971,7 +1991,7 @@ const cres=()=>$('#cres')||document.createElement('b');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>{n=Math.round(n);const s=Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return(n<0?'−':'')+s};
 const rub=n=>fmt(n)+'\u00a0₽';
-const r1=n=>Math.round(n*10)/10;
+const r1=n=>Math.round(n*10)/10,r2=n=>Math.round(n*100)/100;
 const cny=n=>'¥'+String(r1(n)).replace('.',',');
 const dec=(n,d)=>Number(n).toFixed(d).replace('.',',');
 const pct=n=>(n>0?'+':n<0?'−':'')+dec(Math.abs(n),1)+'%';
@@ -5981,7 +6001,7 @@ function review(s,t,b){S.rev.unshift({s,t,b,d:day()});if(S.rev.length>60)S.rev.l
 function complete(c,l){if(c.empty)return emptyDone(c,l);c.st='done';l.res-=c.n;l.sold+=c.n;const sum=c.x*c.n;
  if(l.def&&!l.disc&&R()<.75-.08*(S.pack|0)){sysm(c,'Покупатель оформил возврат: обнаружен скрытый брак. Деньги не поступят, вещь вернулась на склад.');addInv({it:l.it,br:l.br,bm:l.bm,col:l.col,ch:l.ch,cm:l.cm,cost:l.cost,q:c.n,def:true});review(1,pick(REV[1]),c.b);notify('avito','Возврат и отзыв 1 ★',c.b+': «'+S.rev[0].t+'»');snd('bad')}
  else{addMoney(sum,'Авито: '+IT[l.it].n+(c.n>1?' × '+c.n:''));S.st.sold+=c.n;S.st.rev+=sum;
-  if(isHy(l))S.st.hype+=c.n;if(campOn(IT[l.it]))S.st.blogS+=c.n;if(l.own){S.st.own+=c.n;S.brandM=Math.min(2.4,r1(S.brandM+.04*c.n))}
+  if(isHy(l))S.st.hype+=c.n;if(campOn(IT[l.it]))S.st.blogS+=c.n;if(l.own){S.st.own+=c.n;S.brandM=Math.min(2.4,r2(S.brandM+.04*c.n))}
   if(S.tax.on){const tx6=Math.round(sum*(staffOn('acc')?.04:.06));if(!S.tax.due)S.tax.since=S.t;S.tax.due+=tx6}const pr=(c.x-l.cost)*c.n;S.st.profit+=pr;addXP(Math.min(150,10*c.n+Math.max(0,Math.round(pr/40))));
   const s=revRoll(l.def,c.cour,c.pk);review(s,!S.pack&&PACKREV[s]&&R()<.7?pick(PACKREV[s]):revText(s,c,l),c.b);if(s>=4&&R()<.6){const ty=bph(c,'thanks');if(ty)c.m.push({f:'b',t:ty})}sysm(c,`Покупатель получил заказ. Зачислено ${rub(sum)}. Отзыв: ${s} ★`);
   notify('bank','Зачисление +'+rub(sum),'Авито: '+IT[l.it].n+' · прибыль '+rub(pr));saleStat(c,l,sum,pr,s);if(retRoll(l))setTimeout(()=>{if(S&&c.st==='done')retStart(c,l,sum,pr)},2500)}
@@ -6612,7 +6632,7 @@ function blogRender(){const C=campOn()?S.camp:null,B=C&&BLOGS.find(b=>b.id===C.i
   <div class="stat"><div><small>Подписчики</small><b>${kf(b.f)}</b></div><div><small>ER</small><b class="${b.er<1?'neg':b.er>=4?'pos':''}">${dec(b.er,1)}%</b></div><div><small>Ниша</small><b>${NICHE[b.ni].e} ${NICHE[b.ni].n}</b></div></div>
   <button class="btn w ${C?'g':''}" data-a="blogbuy" data-id="${b.id}" ${C?'disabled':''}>Реклама на 2 дня · ${rub(b.p)}</button></div>`).join('')}`}}
 ACT.blogbuy=d=>{if(campOn())return toast('Сначала дождитесь конца текущей рекламы');const b=BLOGS.find(x=>x.id===d.id);if(S.money<b.p)return toast('Не хватает '+rub(b.p-S.money));
- S.money-=b.p;tx(-b.p,'Реклама: '+b.n);S.camp={id:b.id,ni:b.ni,b:campB(b),until:S.t+2*DAY};S.st.blog++;if(S.st.own)S.brandM=Math.min(2.4,r1(S.brandM+.05));addXP(30);snd('win');
+ S.money-=b.p;tx(-b.p,'Реклама: '+b.n);S.camp={id:b.id,ni:b.ni,b:campB(b),until:S.t+2*DAY};S.st.blog++;if(S.st.own)S.brandM=Math.min(2.4,r2(S.brandM+.05));addXP(30);snd('win');
  toast('Реклама запущена! Ниша «'+NICHE[b.ni].n+'» — покупателей больше');
  if(b.fake)setTimeout(()=>{if(S)tgMsg('bro','Бро, глянул «'+b.n+'» — там одни боты 🤖 Комментарии «Класс!!!» от аккаунтов без аватарок. Смотри на ER, а не на подписчиков')},6000);renderApp(true);save()};
 
@@ -6890,11 +6910,11 @@ function storyRender(){const GOAL=S.ch>=12?1e8:1e6,w=worth(),pc=clamp(w/GOAL,0,1
  const chap=!C?`<div class="chap"><small>Сюжет пройден</small><h2>Легенда ресейла</h2><p>Все ${CH.length} глав позади. Дальше — испытания недели: новые цели каждый понедельник.</p></div>`
   :S.chW&&S.lvl>=C.lv&&chGate()?`<div class="chap wait p2"><small>Глава ${S.ch+1} из ${CH.length}${arcOf(S.ch)?' · '+arcOf(S.ch):''}</small><h2>${esc(C.n)}</h2><p>${esc(C.s||C.d)}</p><div class="gate"><i>⏳</i><span class="sp">Новая глава откроется через</span><b>${hmLeft(chGate())}</b></div><p class="mut" style="color:#fffc">Главы второй части выходят раз в 12 часов. Пока ждёшь — торгуй, развивай «Бизнес» и проходи испытание недели.</p>${ADP.chSkip?adRw('chskip','Ускорить на 3 часа','Посмотреть рекламу'):''}</div>`
   :S.chW?`<div class="chap wait"><small>Глава ${S.ch+1} из ${CH.length}</small><h2>${esc(C.n)}</h2><p>🔒 Откроется на ${C.lv} уровне. Сейчас у тебя ${S.lvl}-й: продавай вещи и выполняй задания, чтобы получить опыт.</p><div class="gbar"><i style="width:${Math.round(S.xp/need(S.lvl)*100)}%"></i></div></div>`
-  :`<div class="chap ${S.ch>=12?'p2':''}"><small>Глава ${S.ch+1} из ${CH.length}${arcOf(S.ch)?' · '+arcOf(S.ch):''}</small><h2>${esc(C.n)}</h2><p>${esc(S.ch>=12?C.s:C.d)}</p>
+  :`<div class="chap ${S.ch>=12?'p2':''}"><div class="pgh"><span class="sp"><small>Глава ${S.ch+1} из ${CH.length}${arcOf(S.ch)?' · '+arcOf(S.ch):''}</small><h2>${esc(C.n)}</h2></span>${pgRing(pgCh(C))}</div><p>${esc(S.ch>=12?C.s:C.d)}</p>
   ${goalsH(C)}${C.rw?`<div class="unl">Награда: <b>${rub(C.rw)}</b> и 100 опыта</div>`:''}</div>`;
- const rq=reqs.length?`<h4 class="hl">Просьбы знакомых</h4>${reqs.map(r=>{const e=reqMatch(r);return`<div class="sec req"><span class="ava" style="background:${TGC[r.who].c}">${TGC[r.who].i}</span><span class="sp"><b>${esc(TGC[r.who].n)}: ${esc(reqName(r))}</b><span class="mut">Заплатит ${rub(r.pay)} · до ${dstr(Math.floor(r.until/DAY)+1)}, ${hhmm(r.until)}</span><span class="${e?'pos':'mut'}">${e?'Есть на складе — отдай в Телеграме':'Нужно закупить и дождаться посылку'}</span></span><button class="btn s" data-a="open" data-app="tg" data-v="chat" data-id="${r.who}">Чат</button></div>`}).join('')}`:'';
+ const rq=reqs.length?`<h4 class="hl">Просьбы знакомых</h4>${reqs.map(r=>{return`<div class="sec req"><span class="ava" style="background:${TGC[r.who].c}">${TGC[r.who].i}</span><span class="sp"><b>${esc(TGC[r.who].n)}: ${esc(reqName(r))}</b><span class="mut">Заплатит ${rub(r.pay)} · до ${dstr(Math.floor(r.until/DAY)+1)}, ${hhmm(r.until)}</span>${reqSt(r)}</span><button class="btn s" data-a="open" data-app="tg" data-v="chat" data-id="${r.who}">Чат</button></div>`}).join('')}`:'';
  const road=`<h4 class="hl">Дорога уровней · сейчас ${S.lvl}</h4>${roadH()}`;
- const past=S.ch>0?`<h4 class="hl">Пройденные главы</h4><div class="sec">${CH.slice(0,S.ch).map((c,i)=>`<div class="row" style="padding:4px 0"><span class="st done">${i+1}</span><span class="sp"><b>${esc(c.n)}</b></span></div>`).join('')}</div>`:'';
+ const past=S.ch>0?`<h4 class="hl">Весь сюжет</h4><div class="sec pgt"><b>Пройдено глав: ${S.ch} из ${CH.length}</b>${pgB(S.ch/CH.length)}<button class="dnt" data-a="tgl" data-k="chAll">${ui.chAll?'▴ Скрыть пройденные':'Показать пройденные'}</button>${ui.chAll?CH.slice(0,S.ch).map((c,i)=>`<div class="row" style="padding:4px 0"><span class="st done">${i+1}</span><span class="sp"><b>${esc(c.n)}</b></span></div>`).join(''):''}</div>`:'';
  return{head:'<b>Сюжет</b>',body:`${tut}${chap}${dqSec()}${s2Sec()}${wkSec()}${rq}
  <div class="goal"><small>Главная цель${S.ch>=12?' второй части':''}</small><b>Капитал ${mln(GOAL)}</b><div class="gbar"><i style="width:${(pc*100).toFixed(1)}%"></i></div><span>${rub(w)} · ${dec(pc*100,1)}%</span></div>
  ${road}${past}
@@ -7220,7 +7240,7 @@ const SL=[
  {id:'pal1',who:'pal',t:'Сосед, у меня в гараже пять пар новых кроссовок лежат — внук заказал и передумал. Отдам все за 6 000 ₽, мне место нужно. Возьмёшь?',o:['Возьму, Палыч','Нет, спасибо'],
   f(i){if(i===0){if(S.money<6000)return'Ой, у тебя денег-то не хватает. Ну ничего, в другой раз.';S.money-=6000;tx(-6000,'Кроссовки у соседа');const br=pick(BR),col=pick(COL);addInv({it:'run',br:br.n,bm:br.m,col:col.n,ch:col.h,cm:col.m,cost:1200,q:5,src:'gift',def:false});return'Вот и славно! Занёс тебе пять пар, уже на складе. Продавай на здоровье.'}return'Ну как знаешь. Отдам тогда на дачу.'}},
  {id:'stud',who:'bro',t:'Бро, тут моя знакомая, студентка, хочет у тебя худи, но денег мало. Просит скинуть 40%. Говорит, потом всем друзьям расскажет 🙏',o:['Ладно, скину','Нет, это бизнес'],
-  f(i){if(i===0){review(5,'Скинули цену студентке, очень добрый продавец! Всем советую ❤️','Лиза (студентка)');S.brandM=Math.min(2.4,r1(S.brandM+.02));addXP(40);return'Красава! Она уже всем написала — жди новых покупателей 🔥'}return'Понял, без обид. Бизнес есть бизнес 🤷'}},
+  f(i){if(i===0){review(5,'Скинули цену студентке, очень добрый продавец! Всем советую ❤️','Лиза (студентка)');S.brandM=Math.min(2.4,r2(S.brandM+.02));addXP(40);return'Красава! Она уже всем написала — жди новых покупателей 🔥'}return'Понял, без обид. Бизнес есть бизнес 🤷'}},
  {id:'fake',who:'val',t:'Слышь. Есть партия «оригинальных» кроссов, 20 пар. Бирки как настоящие, никто не отличит 😏 Отдам тебе за 15 000. Будешь?',o:['Нет, подделками не торгую','Давай, беру'],
   f(i){if(i===1){if(S.money<15000)return'Денег нет — разговора нет 😏';S.money-=15000;tx(-15000,'Партия «оригиналов» от Валеры');const col=pick(COL);addInv({it:'high',br:'Без бренда',bm:.78,col:col.n,ch:col.h,cm:col.m,cost:750,q:20,src:'gift',def:true});review(1,'Продавец знал, что это подделка! Бирки отклеились через день','Покупатель с Авито');return'Деньги получил 😏 Кроссы на складе. Только… бирки отклеиваются, говорят. Ну, удачи 😂'}S.st.rep++;return'Тьфу, правильный какой 😤 Ладно, уважаю.'}},
  {id:'mom1',who:'mom',t:'Солнышко, тётя Люба спрашивает, не возьмёшь ли ты её Серёжу помогать с упаковкой? Ему 16, хочет подработать. Платить 1 500 ₽ в день не жалко?',o:['Возьму Серёжу','Пока справляюсь сам(а)'],
@@ -8321,32 +8341,32 @@ Object.assign(LVR,{
 for(let l=16;l<=50;l++)if(!LVR[l])LVR[l]={t:pick(['Опыт растёт','Новые связи','Больше оборот','Уверенный шаг','Рост бизнеса'],rng(l))};
 
 // ---------- 36 глав второй части ----------
-// g: [текст, проверка]; dS(k) — прирост статистики с начала главы
+// g: [текст, проверка, сколько есть и нужно]; dS(k) — прирост статистики с начала главы
 const G={
- sold:n=>['Продать '+n+' '+pl(n,['вещь','вещи','вещей'])+' за главу',()=>dS('sold')>=n],
- own:n=>['Продать '+n+' '+pl(n,['вещь','вещи','вещей'])+' своего бренда за главу',()=>dS('own')>=n],
- prof:n=>['Заработать '+mln(n)+' прибыли за главу',()=>dS('profit')>=n],
- cap:n=>['Капитал '+mln(n),()=>worth()>=n],
- r5:n=>['Получить '+n+' '+pl(n,['отзыв','отзыва','отзывов'])+' на 5 ★ за главу',()=>dS('r5')>=n],
- rate:x=>['Рейтинг '+dec(x,x*10%1?2:1)+'+ на Авито',()=>S.rev.length>=5&&avgR()>=x],
+ sold:n=>['Продать '+n+' '+pl(n,['вещь','вещи','вещей'])+' за главу',()=>dS('sold')>=n,()=>[dS('sold'),n]],
+ own:n=>['Продать '+n+' '+pl(n,['вещь','вещи','вещей'])+' своего бренда за главу',()=>dS('own')>=n,()=>[dS('own'),n]],
+ prof:n=>['Заработать '+mln(n)+' прибыли за главу',()=>dS('profit')>=n,()=>[dS('profit'),n,'r']],
+ cap:n=>['Капитал '+mln(n),()=>worth()>=n,()=>[worth(),n,'r']],
+ r5:n=>['Получить '+n+' '+pl(n,['отзыв','отзыва','отзывов'])+' на 5 ★ за главу',()=>dS('r5')>=n,()=>[dS('r5'),n]],
+ rate:x=>['Рейтинг '+dec(x,x*10%1?2:1)+'+ на Авито',()=>S.rev.length>=5&&avgR()>=x,()=>S.rev.length<5?[S.rev.length,5,'o']:[avgR(),x,'x']],
  pt:k=>['Открыть «'+BIZP[k].n+'» в «Бизнесе»',()=>!!(S.biz&&S.biz.pt[k])],
- ptN:n=>['Иметь '+n+' '+pl(n,['точку','точки','точек'])+' в «Бизнесе»',()=>bizN()>=n],
- ptAll:l=>['Улучшить все свои точки до '+l+' уровня',()=>bizN()>=2&&Object.values(S.biz.pt).every(v=>v>=l)],
- hire:n=>['Нанять '+n+' '+pl(n,['сотрудника','сотрудников','сотрудников'])+' в «Бизнесе»',()=>staffN()>=n],
- bizE:n=>['Заработать на точках '+mln(n)+' за главу',()=>dS('bizE')>=n],
+ ptN:n=>['Иметь '+n+' '+pl(n,['точку','точки','точек'])+' в «Бизнесе»',()=>bizN()>=n,()=>[bizN(),n]],
+ ptAll:l=>['Улучшить все свои точки до '+l+' уровня',()=>bizN()>=2&&Object.values(S.biz.pt).every(v=>v>=l),()=>{const V=Object.values(S.biz?S.biz.pt:{});return[V.filter(v=>v>=l).length,Math.max(2,V.length)]}],
+ hire:n=>['Нанять '+n+' '+pl(n,['сотрудника','сотрудников','сотрудников'])+' в «Бизнесе»',()=>staffN()>=n,()=>[staffN(),n]],
+ bizE:n=>['Заработать на точках '+mln(n)+' за главу',()=>dS('bizE')>=n,()=>[dS('bizE'),n,'r']],
  blog:n=>['Заказать рекламу у блогера',()=>dS('blog')>=n],
- fac:n=>['Заказать '+n+' '+pl(n,['партию','партии','партий'])+' на Фабрике за главу',()=>dS('fac')>=n],
- brand:x=>['Сила бренда ×'+dec(x,1),()=>S.brandM>=x],
- lc:n=>['Пройти '+n+' '+pl(n,['легит-чек','легит-чека','легит-чеков'])+' за главу',()=>dS('lcW')>=n],
- auc:n=>['Выиграть '+n+' '+pl(n,['аукцион','аукциона','аукционов'])+' за главу',()=>dS('aucW')>=n],
- hype:n=>['Продать '+n+' '+pl(n,['лимитку','лимитки','лимиток'])+' за главу',()=>dS('hype')>=n],
- ins:n=>['Застраховать '+n+' '+pl(n,['посылку','посылки','посылок'])+' за главу',()=>dS('ins')>=n],
- ct:n=>['Выполнить '+n+' '+pl(n,['контракт','контракта','контрактов'])+' за главу',()=>((S.ct&&S.ct.done)||0)-((S.chS||{}).ctd||0)>=n],
- req:n=>['Выполнить '+n+' '+pl(n,['просьбу','просьбы','просьб'])+' знакомых за главу',()=>dS('req')>=n],
- maxQ:n=>['Заказать партию от '+n+' штук за раз',()=>S.st.maxQ>=n],
- top1:()=>['Быть №1 в Топе перекупов',()=>appOn('top')&&topRank()===1],
- taxN:n=>['Заплатить налог '+n+' '+pl(n,['раз','раза','раз'])+' за главу',()=>S.tax.paidN-((S.chS||{}).taxN||0)>=n],
- clean:dd=>['Не отправлять пустые коробки '+dd+' игровых '+pl(dd,['день','дня','дней']),()=>S.t-((S.p2&&S.p2.cleanT)||0)>=dd*DAY],
+ fac:n=>['Заказать '+n+' '+pl(n,['партию','партии','партий'])+' на Фабрике за главу',()=>dS('fac')>=n,()=>[dS('fac'),n]],
+ brand:x=>['Сила бренда ×'+dec(x,1),()=>S.brandM>=x,()=>[S.brandM,x,'k']],
+ lc:n=>['Пройти '+n+' '+pl(n,['легит-чек','легит-чека','легит-чеков'])+' за главу',()=>dS('lcW')>=n,()=>[dS('lcW'),n]],
+ auc:n=>['Выиграть '+n+' '+pl(n,['аукцион','аукциона','аукционов'])+' за главу',()=>dS('aucW')>=n,()=>[dS('aucW'),n]],
+ hype:n=>['Продать '+n+' '+pl(n,['лимитку','лимитки','лимиток'])+' за главу',()=>dS('hype')>=n,()=>[dS('hype'),n]],
+ ins:n=>['Застраховать '+n+' '+pl(n,['посылку','посылки','посылок'])+' за главу',()=>dS('ins')>=n,()=>[dS('ins'),n]],
+ ct:n=>['Выполнить '+n+' '+pl(n,['контракт','контракта','контрактов'])+' за главу',()=>((S.ct&&S.ct.done)||0)-((S.chS||{}).ctd||0)>=n,()=>[((S.ct&&S.ct.done)||0)-((S.chS||{}).ctd||0),n]],
+ req:n=>['Выполнить '+n+' '+pl(n,['просьбу','просьбы','просьб'])+' знакомых за главу',()=>dS('req')>=n,()=>[dS('req'),n]],
+ maxQ:n=>['Заказать партию от '+n+' штук за раз',()=>S.st.maxQ>=n,()=>[S.st.maxQ,n]],
+ top1:()=>['Быть №1 в Топе перекупов',()=>appOn('top')&&topRank()===1,()=>[appOn('top')?topRank():0,1,'m']],
+ taxN:n=>['Заплатить налог '+n+' '+pl(n,['раз','раза','раз'])+' за главу',()=>S.tax.paidN-((S.chS||{}).taxN||0)>=n,()=>[S.tax.paidN-((S.chS||{}).taxN||0),n]],
+ clean:dd=>['Не отправлять пустые коробки '+dd+' игровых '+pl(dd,['день','дня','дней']),()=>S.t-((S.p2&&S.p2.cleanT)||0)>=dd*DAY,()=>[(S.t-((S.p2&&S.p2.cleanT)||0))/DAY,dd,'d']],
  flag:(k,t)=>[t,()=>!!(S.p2&&S.p2[k])],
 };
 const CH2=[
@@ -8516,11 +8536,11 @@ const p2Set=(k,v)=>{if(!S.p2)S.p2={};S.p2[k]=v};
 Object.assign(TGQ,{
  p2lyuba(id,i){tgReply(id,()=>tgMsg('lyuba',i===0?'Ой, золотце, обязательно!!! Испеку пирожков!!! 🥧🌸':'Скидка!!! Девочки, слышали?!! Бежим!!! 😄'))},
  p2serg(id,i){tgReply(id,()=>tgMsg('serg',i===0?'Ура!!! Я уже еду на склад! 😊':'Хорошо, я подожду! Если что — я рядом'))},
- p2amb(id,i){if(i===0){S.brandM=Math.min(2.4,r1(S.brandM+.05));addXP(80)}tgReply(id,()=>tgMsg('lyuba',i===0?'Ура!!! Я в журнале буду!!! Сила бренда +0,05 — так Серёжа сказал, он умный 😄🌸':'Ну ладно… но я всё равно буду всем рассказывать!!! 😘'))},
+ p2amb(id,i){if(i===0){S.brandM=Math.min(2.4,r2(S.brandM+.05));addXP(80)}tgReply(id,()=>tgMsg('lyuba',i===0?'Ура!!! Я в журнале буду!!! Сила бренда +0,05 — так Серёжа сказал, он умный 😄🌸':'Ну ладно… но я всё равно буду всем рассказывать!!! 😘'))},
  p2nika1(id,i){tgReply(id,()=>tgMsg('nika',i===0?'Обожаю решительных ✨ Жду заказ в «Блогерах»':'Для тебя — по-дружески 😉 Загляни в «Блогеры»'))},
  p2grom(id,i){S.p2.cleanT=S.p2.cleanT||S.t;tgReply(id,()=>tgMsg('grom','Принято. Проверка продлится несколько дней.'))},
  p2fab(id,i){p2Set('fab',i+1);const nm=['Быстрый Дракон','Golden Silk','Ли и дочери'][i];S.cpn.push({k:'pct',v:i===0?15:i===1?5:10,mk:'m1688',n:'Скидка фабрики «'+nm+'»'});
-  if(i===1)S.brandM=Math.min(2.4,r1(S.brandM+.1));
+  if(i===1)S.brandM=Math.min(2.4,r2(S.brandM+.1));
   tgReply(id,()=>{tgMsg('cargo',i===0?'Быстрый Дракон! Будет дёшево, только проверяй брак 😅 Держи купон −15% на 1688':i===1?'Golden Silk — люкс! Бренд стал сильнее (+0,1). И купон −5% на 1688':'Ли и дочери! Честный выбор 😊 Купон −10% на 1688 уже у тебя');if(i===2)setTimeout(()=>{if(S)tgMsg('mei','Здравствуй! Я Мэй 😊 Спасибо, что выбрал(а) нас. Не подведём! 加油!')},2500)})},
  p2senya(id,i){tgReply(id,()=>tgMsg('senya',i===0?'Договорились, брат 🤝':'Смотри, брат. Я терпеливый'))},
  p2art1(id,i){tgReply(id,()=>tgMsg('art',i===0?'Попробую? Я уже начал 😏':'Не хватит. Кто-то уйдёт 😎'))},
@@ -8528,7 +8548,7 @@ Object.assign(TGQ,{
  p2truce(id,i){p2Set('truce',i+1);if(i===0){S.dump=0;tgReply(id,()=>tgMsg('art','По рукам 🤝 Мир — тоже победа'))}else{S.dump=S.t+2*DAY;tgReply(id,()=>tgMsg('art','Как скажешь 😏 Тогда демпинг ещё два дня'))}},
  p2bro(id,i){p2Set('broHelp',i===0?1:2);if(i===0){if(S.money<300000){p2Set('broHelp',0);delete S.p2.broHelp;S.tg.q.bro={k:'p2bro',o:['Помогу. Переведу 300 000','Прости, бро, не могу']};tgReply(id,()=>tgMsg('bro','У тебя сейчас нет 300 000… Ничего, бро, подожду 🙏'));return}S.money-=300000;tx(-300000,'Помощь Димону');S.evq.push({k:'p2broRet',at:S.t+20*DAY})}tgReply(id,()=>tgMsg('bro',i===0?'Бро… спасибо. Я всё верну, честно 🙏':'Понимаю. Сам виноват 😔'))},
  p2char(id,i){if(i===0){let n=10;for(const e of S.inv.slice()){if(!n)break;if(e.def)continue;const t=Math.min(n,e.q);e.q-=t;n-=t;if(!e.q)S.inv.splice(S.inv.indexOf(e),1)}if(n>0){S.tg.q.mom={k:'p2char',o:['Конечно, мам! Отдаю 10 вещей','Переведу 50 000 ₽ вместо вещей']};tgReply(id,()=>tgMsg('mom','Солнышко, на складе нет 10 хороших вещей 🙈 Закупи — и возвращайся'));return}}else{if(S.money<50000){S.tg.q.mom={k:'p2char',o:['Конечно, мам! Отдаю 10 вещей','Переведу 50 000 ₽ вместо вещей']};tgReply(id,()=>tgMsg('mom','Солнышко, сейчас нет 50 000 — ничего, позже ❤️'));return}S.money-=50000;tx(-50000,'Благотворительная ярмарка')}
-  p2Set('char',1);S.brandM=Math.min(2.4,r1(S.brandM+.05));addXP(150);tgReply(id,()=>tgMsg('mom','Спасибо, солнышко 🥹 Дети будут счастливы ❤️'))},
+  p2Set('char',1);S.brandM=Math.min(2.4,r2(S.brandM+.05));addXP(150);tgReply(id,()=>tgMsg('mom','Спасибо, солнышко 🥹 Дети будут счастливы ❤️'))},
  p2mark(id,i){p2Set('inv',i+1);if(i===0){addMoney(10e6,'Инвестиции Марка');p2Set('share',.25)}tgReply(id,()=>tgMsg('mark',i===0?'Деньги переведены. Каждый день буду получать 25% дохода точек 🙂':'Уважаю ваше решение. Если передумаете — пишите.'))},
  p2last(id,i){tgReply(id,()=>tgMsg('art',i===0?'Вот это настрой 😎 Поехали':'Посмотрим через неделю 😏'))},
  p2leg(id,i){p2Set('legacy',i+1);addXP(300);tgReply(id,()=>tgMsg('mom',['Школа! Сколько ребят ты научишь 🥹','Фонд! Ты наша гордость ❤️','Серёжа будет так счастлив 😭'][i]))},
@@ -8538,7 +8558,7 @@ EV.p2broRet=()=>{addMoney(330000,'Димон вернул долг');tgMsg('bro'
 // ---------- мини-истории второй части (раз в пару игровых дней) ----------
 const SL2=[
  {id:'l1',who:'lyuba',t:'Золотце!!! Соседка Галя продаёт швейную машинку за 8 000!!! Почти новая!!! Возьмёшь? Будешь сам(а) логотипы пришивать!!! 🌸',o:['Возьму, тётя Люба','Не, у меня фабрика 😄'],
-  f(i){if(i===0){if(S.money<8000)return'Ой, у тебя денег нет сейчас… ну ничего!!!';S.money-=8000;tx(-8000,'Швейная машинка');S.brandM=Math.min(2.4,r1(S.brandM+.02));return'Ура!!! Галя счастлива!!! А ты теперь сам(а) мастер!!! Бренд +0,02 😘'}return'Ну и правильно, фабрика лучше!!! 😄'}},
+  f(i){if(i===0){if(S.money<8000)return'Ой, у тебя денег нет сейчас… ну ничего!!!';S.money-=8000;tx(-8000,'Швейная машинка');S.brandM=Math.min(2.4,r2(S.brandM+.02));return'Ура!!! Галя счастлива!!! А ты теперь сам(а) мастер!!! Бренд +0,02 😘'}return'Ну и правильно, фабрика лучше!!! 😄'}},
  {id:'s1',who:'serg',t:'Я тут подумал… если складывать коробки по размеру, мы будем отправлять заказы на 20% быстрее. Можно я переставлю склад? Нужно 15 000 на стеллажи',o:['Делай, Серёжа!','Не сейчас'],
   f(i){if(i===0){if(S.money<15000)return'Ой, денег сейчас нет… Я подожду!';S.money-=15000;tx(-15000,'Стеллажи для склада');for(const c of S.ac)if(c.st==='agr')c.w=0;addXP(80);return'Готово! Всё по полочкам 😊 Покупатели, которые ждали отправку, теперь спокойны'}return'Хорошо, потом!'}},
  {id:'n1',who:'nika',t:'Хочу снять распаковку твоего худи ✨ Подаришь одно? Взамен — 3 бесплатных продвижения на Авито 💅',o:['Дарю!','Не в этот раз'],
@@ -9181,6 +9201,7 @@ function hPills(f){const w=$('#hFun');if(!w||!S)return;const g=giftLeft(),c=chN(
  if(c)L.push(['chopen','🧰','Сундуки','<i>'+c+' шт.</i>',1]);
  if(p&&appOn('pass'))L.push(['open','🎫','Пропуск','<i>'+p+' '+pl(p,['подарок','подарка','подарков'])+'</i>',1,'pass']);
  L.push(['open','🎮','Мини-игры',a?'<i>за деньги: '+a+'</i>':'<i>на рекорд</i>',0,'arcade']);if(!tutOn()&&!ADS.sdk)L.push(['share','📣','Позвать друга',accOn()?'<i>+1 500 ₽</i>':'<i>кто круче?</i>',0]);
+ if(!tutOn()&&S.dq&&S.dq.d===day()){const D=S.dq.q,dn=D.filter(q=>q.got).length,rd=dqReady();if(dn<D.length)L.unshift(['dqopen','🎯','Задания дня',rd?'<i>забери награду</i>':'<i>'+dn+' из '+D.length+' готово</i>',rd?1:0])}
  const k=L.map(x=>x[0]+x[4]+x[2]+(x[0]==='gift'?'':x[3])).join('|');if(!f&&ui.hpK===k)return;if(ui.hpK===k&&w.innerHTML)return;ui.hpK=k;
  w.innerHTML=L.map(x=>`<button class="hp ${x[4]?'on':''}" data-a="${x[0]}" ${x[5]?`data-app="${x[5]}"`:''}><span>${x[1]}</span><b>${x[2]}${x[3]}</b></button>`).join('')}
 function hAd(){const e=$('#hAd');if(!e||!S)return;const h=adSlot('home');if(ui.hAdH!==h){ui.hAdH=h;e.innerHTML=h}
@@ -10523,7 +10544,7 @@ const KLHI=[[],['Снова я! ','Это опять я 🙂 ','Привет, п
 function klHi(c,k){c.kl=k.id;const h=klH(k.id),L=KLHI[h>4?3:h>2?3:h>1?2:h];if(L.length&&k.id!=='vov')c.m[0].t=pickNR(L)+c.m[0].t}
 // продажа вещи напрямую: клиенту, на витрине, на стриме
 function sellOut(e,n,unit,what){const sum=Math.round(unit*n),pr=Math.round((unit-(e.cost||0))*n);e.q-=n;if(e.q<=0){const i=S.inv.indexOf(e);if(i>=0)S.inv.splice(i,1)}
- addMoney(sum,what,1);S.st.sold+=n;S.st.rev+=sum;S.st.profit+=pr;if(isHy(e))S.st.hype=(S.st.hype|0)+n;if(e.own){S.st.own=(S.st.own|0)+n;S.brandM=Math.min(2.4,r1(S.brandM+.04*n))}
+ addMoney(sum,what,1);S.st.sold+=n;S.st.rev+=sum;S.st.profit+=pr;if(isHy(e))S.st.hype=(S.st.hype|0)+n;if(e.own){S.st.own=(S.st.own|0)+n;S.brandM=Math.min(2.4,r2(S.brandM+.04*n))}
  if(S.tax.on){const t=Math.round(sum*(staffOn('acc')?.04:.06));if(!S.tax.due)S.tax.since=S.t;S.tax.due+=t}
  const P=S.prof[e.it]||(S.prof[e.it]={n:0,p:0,r:0});P.n+=n;P.p+=pr;P.r+=sum;addXP(Math.min(150,10*n+Math.max(0,Math.round(pr/40))));return{sum,pr}}
 function klUp(k,n,sum){const s=klG(k.id),was=klH(k.id),first=!s.d;s.d+=n;s.s+=sum;s.at=S.t;const h=klH(k.id);
@@ -10627,7 +10648,7 @@ ACT.srclose=()=>sheet(`<h3>Закрыть шоурум?</h3><p>Вещи верн
 ACT.srcloseok=()=>{const s=srS();if(s.pl<0)return;addMoney(srP().dep*.5,'Возврат залога за шоурум');for(const e of s.sl.slice())srBack(e);s.pl=-1;ui.srV=[];ui.srT='main';shclose();renderApp();save()};
 ACT.srdec=d=>{const s=srS(),x=SRD.find(a=>a[0]===d.k);if(!x||s.dc[x[0]])return;if(S.money<x[4])return toast('Не хватает '+rub(x[4]-S.money));S.money-=x[4];tx(-x[4],'Шоурум: '+x[2]);s.dc[x[0]]=1;snd('win');toast(x[1]+' '+x[2]+' — готово!');renderApp(true);save()};
 const srOwnN=()=>srS().sl.filter(e=>e.own).length;
-ACT.srshow=()=>{const s=srS();if(srShow()||s.shn>S.t||srOwnN()<3)return;const c=60000;if(S.money<c)return toast('Не хватает '+rub(c-S.money));S.money-=c;tx(-c,'Показ коллекции '+S.brand);s.shw=S.t+DAY;s.shn=S.t+5*DAY;S.brandM=Math.min(2.4,r1(S.brandM+.1));srRep(10);snd('win');fxConfetti(120);toast('Показ начался! Сутки гостей втрое больше');renderApp(true);save()};
+ACT.srshow=()=>{const s=srS();if(srShow()||s.shn>S.t||srOwnN()<3)return;const c=60000;if(S.money<c)return toast('Не хватает '+rub(c-S.money));S.money-=c;tx(-c,'Показ коллекции '+S.brand);s.shw=S.t+DAY;s.shn=S.t+5*DAY;S.brandM=Math.min(2.4,r2(S.brandM+.1));srRep(10);snd('win');fxConfetti(120);toast('Показ начался! Сутки гостей втрое больше');renderApp(true);save()};
 ACT.srtab=d=>{ui.srT=d.v;snd('tick');renderApp()};
 ACT.srname=()=>sheet(`<form data-a="srnameok"><h3>Вывеска</h3><p class="mut">Название шоурума, до 18 букв</p><input id="srN" class="fi" maxlength="18" value="${esc(srS().nm||S.brand)}" autocomplete="off" aria-label="Название"><div class="shbtns"><button class="btn w" type="submit">Готово</button></div></form>`);
 ACT.srnameok=()=>{const t=($('#srN').value||'').trim().slice(0,18);if(!t)return toast('Впиши название');srS().nm=t;shclose();renderApp(true);save()};
@@ -12077,6 +12098,98 @@ ACT.tmpin=d=>{const c=tmC(d.id);if(!c)return;const it=IT[c.it],k=tmCol(c);snd('p
 setInterval(()=>{if(!S||document.hidden||ui.app!=='tg'||ui.frozen)return;const t=ui.stack[ui.stack.length-1];if(!t||t.v!=='mkt'||sheetOn())return;const L=(tmS().p[t.p.id]||[]).filter(x=>!x.st);for(const x of L){if(R()<.6)x.w+=rint(1,9);if(R()<.16){x.h++;const h=document.querySelector(`[data-vh="${x.id}"]`);if(h){h.textContent=x.h+(x.lk?1:0);if(!RM()){h.parentElement.classList.remove('bmp');void h.offsetWidth;h.parentElement.classList.add('bmp')}}}const e=document.querySelector(`[data-vw="${x.id}"]`);if(e)e.textContent=fmt(x.w)}},1900);
 ACH.push(['mkt','🧲','Ловец маркетов',()=>S.st.mkb|0,[1,8,25,80,250],n=>'Забрать вещей из маркетов: '+n]);
 DQP.push({k:'mkb',n:[1,2],t:n=>'Забери '+n+' '+pl(n,['вещь','вещи','вещей'])+' из маркетов Телеграма',a:'tg',lv:3});
+// ================= 3.0: ПРОГРЕСС ЗАДАНИЙ — ЧИСЛА, ПОЛОСКИ И ПЛАШКА =================
+// Третьим у цели стоит «сколько есть и сколько нужно»: [есть, нужно, вид].
+// Виды: n штуки, r рубли, x оценка, k сила бренда, d дни, m место в топе, o отзывы, p проценты
+function pgN(v,n,t,ok){v=Math.max(0,okN(+v)?+v:0);if(ok==null)ok=v>=n;let p=v/n,s;
+ if(t==='m'){p=v?1-(v-1)/9:0;s=ok?'1-е место':v?'сейчас '+v+'-е место':'пока вне топа'}
+ else if(t==='x'){p=(v-3)/(n-3);s=dec(v,2)+' из '+dec(n,Math.round(n*100)%10?2:1)}
+ else if(t==='k'){p=(v-1)/(n-1);s='×'+dec(v,2)+' из ×'+dec(n,1)}
+ else if(t==='d')s=Math.floor(Math.min(v,n))+' из '+n+' '+pl(n,['дня','дней','дней']);
+ else if(t==='o')s=Math.min(v,n)+' из '+n+' отзывов';
+ else if(t==='p')s=Math.round(v)+'% из '+n+'%';
+ else if(t==='r')s=(v>=1e6?dec(Math.floor(v/1e5)/10,1)+' млн ₽':rub(v))+' из '+mln(n);
+ else s=fmt(Math.min(v,n))+' из '+fmt(n);
+ return{ok,v,n,t:t||'n',p:ok?1:clamp(p,0,.99),s}}
+function pgV(g){let ok=false,a=null;try{ok=!!g[1]()}catch(e){}try{a=g[2]?g[2]():null}catch(e){}
+ return a?pgN(a[0],a[1],a[2],ok):{ok,v:+ok,n:1,t:'b',p:+ok,s:ok?'готово':'ещё не сделано'}}
+const pgCh=C=>C.g.reduce((a,g)=>a+pgV(g).p,0)/C.g.length;
+{const W=n=>()=>[worth(),n,'r'],T=(k,n,t)=>()=>[S.st[k],n,t],D=(k,n,t)=>()=>[dS(k),n,t];
+ [[T('sold',3),W(2e4)],[T('maxQ',20),W(4e4)],[0,()=>S.rev.length<5?[S.rev.length,5,'o']:[avgR(),4.5,'x']],[0,D('sold',8)],[0,0,W(8e4)],[D('hype',3),D('profit',3e4,'r')],[0,T('pvz',1e4,'r')],[D('ins',3),W(15e4)],[0,0,W(25e4)],[0,T('blogS',10)],[0,T('own',20),W(5e5)],[()=>[appOn('top')?topRank():0,1,'m'],W(1e6)]]
+  .forEach((a,i)=>a.forEach((f,j)=>{if(f&&CH[i]&&CH[i].g[j])CH[i].g[j][2]=f}))}
+const pgCk='<svg viewBox="0 0 24 24" class="pgk"><path d="M5 12.5l4.600 4.600L19 7.500"/></svg>';
+const pgApp=t=>goalApp(t)||(/капитал/i.test(t)?'bank':/топ/i.test(t)?'top':'quests');
+const pgIc=(a,ok)=>{const A=APPS[a]||APPS.quests;return`<span class="pgi ${ok?'ok':''}"><span class="ti" style="background:${A.ib}">${A.ig}</span>${ok?pgCk:''}</span>`};
+const pgB=p=>`<i class="pgb"><u style="width:${(p*100).toFixed(1)}%"></u></i>`;
+const pgRing=(p,t)=>`<i class="rng ${p>=1?'ok':''}"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"/><circle class="v" cx="26" cy="26" r="22" style="stroke-dashoffset:${(138.23*(1-p)).toFixed(1)}${p<.005?';opacity:0':''}"/></svg><b>${t||Math.floor(p*100)+'<small>%</small>'}</b></i>`;
+// строка одной цели: значок приложения, полоска, «5 из 8» и переход
+function pgRow(t,x,a,k,right){const go=a&&a!=='bank'&&appOn(a)&&!x.ok?`<button class="ggo" data-a="open" data-app="${a}">Открыть</button>`:'';
+ return`<div class="pgr ${x.ok?'ok':''}" data-mk="${k}">${pgIc(a||pgApp(t),x.ok)}<span class="sp"><b>${esc(t)}</b>${x.ok?'':x.t==='b'?'':pgB(x.p)}<small>${esc(x.s)}</small></span>${right||go}</div>`}
+goalsH=function(C){return`<div class="pgl">${C.g.map((g,i)=>({t:g[0],i,x:pgV(g)})).sort((a,b)=>a.x.ok-b.x.ok||a.i-b.i).map(o=>pgRow(o.t,o.x,goalApp(o.t)||'','g'+S.ch+'_'+o.i)).join('')}</div>`};
+// окно новой главы: те же цели с уже накопленным
+chapterIntro=function(i){const C=CH[i];if(!C)return;snd('win');
+ sheet(`<div class="chi"><small>Глава ${i+1} из ${CH.length}</small><h3>${esc(C.n)}</h3><div class="chw">${(C.w||[]).map(id=>TGC[id]?`<span class="ava sm" style="background:${TGC[id].c}" title="${esc(TGC[id].n)}">${TGC[id].i}</span>`:'').join('')}</div>
+ <p>${esc(C.s||C.d)}</p><div class="chg pgl"><b>Что нужно сделать</b>${C.g.map((g,j)=>{const x=pgV(g),a=goalApp(g[0]);return pgRow(g[0],x,a,'i'+j,!x.ok&&a&&appOn(a)?`<button data-a="chgo" data-app="${a}">Открыть</button>`:' ')}).join('')}</div>
+ ${C.rw?`<p class="mut">Награда за главу: <b>${rub(C.rw)}</b> и 100 опыта. Прогресс всегда виден на главном экране и в приложении «Сюжет».</p>`:''}<button class="btn w" data-a="shclose">Поехали!</button></div>`)};
+// ---------- испытание недели, второй сезон, достижения: тоже с числами ----------
+const WKN={sold:l=>30+l*2,profit:l=>l*20000,r5:l=>8+Math.floor(l/3),aucW:()=>1,own:l=>5+Math.floor(l/2),hype:l=>2+Math.floor(l/8),listed:l=>15+l};
+const WKA={sold:'avito',profit:'avito',r5:'avito',aucW:'auction',own:'factory',hype:'poizon',listed:'stock'};
+function wkG(){const W=wkInit();return W.ids.map(i=>{const g=WKT[i](W.l),k=g[3];return{t:g[0],k,x:pgN((S.st[k]||0)-(W.b[k]||0),WKN[k](W.l),k==='profit'?'r':'n')}})}
+wkSec=function(){if(!S||S.lvl<12)return'';const W=wkInit(),G2=wkG(),ok=G2.every(g=>g.x.ok),rw=W.l*15000,left=(wkId()+1)*7-3,dl=Math.ceil((left*864e5-Date.now())/864e5),dn=G2.filter(g=>g.x.ok).length;
+ return`<div class="sec s2 wks"><div class="pgh"><span class="sp"><h3>🏆 Испытание недели</h3><small>ещё ${dl} ${pl(dl,['день','дня','дней'])} · новые цели в понедельник</small></span>${pgRing(G2.reduce((a,g)=>a+g.x.p,0)/G2.length,dn+'<small>/'+G2.length+'</small>')}</div><div class="pgl">${G2.map(g=>pgRow(g.t,g.x,WKA[g.k],'w'+g.k)).join('')}</div>
+ ${W.got?'<p><b>Награда получена! Новые цели — в понедельник.</b></p>'+(ADP.wkX2&&!W.x2?adRw('wkx2','Удвоить награду','Ещё '+rub(rw)+' за просмотр рекламы'):''):ok?`<button class="btn w" data-a="wkget">Забрать ${rub(rw)} и 300 опыта</button>`:`<p class="mut">Награда: ${rub(rw)} и 300 опыта</p>`}</div>`};
+function s2G(){const r=rivW(KIRA,RIV.length,day());return[[S2G[0][0],pgN(S.st.s2sold,30),'avito'],[S2G[1][0],pgN(S.st.aucW,1),'auction'],[S2G[2][0],pgN(S.st.lcW,1),'auction'],[S2G[3][0],pgN(worth(),r,'r',worth()>r),'top']]}
+s2Sec=function(){if(!S||!S.s2)return'';const done=S.s2.got,L=s2G(),dn=L.filter(g=>g[1].ok).length;
+ return`<div class="sec s2"><div class="pgh"><span class="sp"><h3>Сезон 2: «Новая соперница»</h3><small>Кира «Дроп» ворвалась в топ. Покажи, кто здесь главный!</small></span>${pgRing(L.reduce((a,g)=>a+g[1].p,0)/L.length,dn+'<small>/'+L.length+'</small>')}</div><div class="pgl">${L.map((g,i)=>[g,i]).sort((a,b)=>a[0][1].ok-b[0][1].ok).map(([g,i])=>pgRow(g[0],g[1],g[2],'s'+i)).join('')}</div>
+ ${done?'<p><b>Сезон пройден! Обои «Дроп» открыты в настройках.</b></p>':dn===L.length?'<button class="btn w" data-a="s2get">Забрать награду сезона</button>':'<p class="mut">Награда: 40 000 ₽ и обои «Дроп».</p>'}</div>`};
+const QN={sell10:()=>[S.st.sold,10],sell50:()=>[S.st.sold,50],hag20:()=>[S.st.hag,20,'p'],prof:()=>[S.st.profit,5e4,'r'],adv:()=>[Object.keys(S.adv).length,7],rev:()=>S.rev.length<10?[S.rev.length,10,'o']:[avgR(),4.5,'x']};
+achH=function(){const L=Q.map(q=>{const a=QN[q.id]&&QN[q.id]();return{q,x:a?pgN(a[0],a[1],a[2],q.g()>=1):{ok:q.g()>=1,p:q.g()>=1?1:0,t:'b',s:q.g()>=1?'готово':'ещё не сделано'},done:!!S.qc[q.id]}}),rd=L.filter(o=>!o.done&&o.x.ok),pr=L.filter(o=>!o.done&&!o.x.ok).sort((a,b)=>b.x.p-a.x.p),dn=L.filter(o=>o.done);
+ const card=({q,x,done})=>`<div class="sec qst ${done?'dn':''}" data-mk="q${q.id}"><div class="row"><span class="sp"><b>${q.n}</b><span class="mut">${q.d}</span></span>${done?'<em class="st done">получено</em>':x.ok?`<button class="btn s gold" data-a="claim" data-id="${q.id}">+${rub(q.rw)}</button>`:`<span class="mut">${rub(q.rw)}</span>`}</div>${done||x.t==='b'?'':`<div class="pgq">${pgB(x.p)}<small>${x.s}</small></div>`}</div>`;
+ return`<div class="sec pgt"><b>Получено ${dn.length} из ${L.length}</b>${pgB(dn.length/L.length)}</div>`+rd.map(card).join('')+pr.map(card).join('')+(dn.length?`<div class="pad"><button class="btn w g" data-a="tgl" data-k="achAll">${ui.achAll?'▴ Скрыть полученные':'✓ Показать полученные · '+dn.length}</button></div>${ui.achAll?dn.map(card).join(''):''}`:'')};
+// ---------- дорога уровней: лента, по которой видно, сколько осталось ----------
+roadH=function(){const W=136,pr=S.xp/need(S.lvl),mx=50,at=S.lvl>=mx?mx-2:Math.max(0,S.lvl-2+pr),nd=Math.max(0,need(S.lvl)-S.xp);
+ return`<div class="sec rds"><div class="pgh"><span class="sp"><b>${S.lvl>=mx?'Все уровни пройдены! 🏆':'До '+(S.lvl+1)+' уровня'}</b><small>${S.lvl>=mx?'Ты прошёл всю дорогу':fmt(S.xp)+' из '+fmt(need(S.lvl))+' опыта · осталось '+fmt(nd)}</small></span>${pgRing(S.lvl>=mx?1:pr)}</div>
+ <div class="rdw"><div class="rdl" style="width:${W*(mx-1)}px"><i class="rdp"><u style="width:${(at*W+(S.lvl<2?0:W/2)).toFixed(0)}px"></u></i>${Array.from({length:mx-1},(_,j)=>j+2).map(l=>{const st=l<=S.lvl?'ok':l===S.lvl+1?'nx':'';return`<div class="rdn ${st}" data-mk="l${l}"><em>${st==='ok'?pgCk:l}</em><b>${esc((LVR[l]||{}).t||'Уровень '+l)}</b><small>${st==='ok'?'получено':esc(lvShort(l)||'подарок')}</small><i>+${rub(lvBonus(l))}</i></div>`}).join('')}</div></div></div>`};
+// ---------- виджет на главном экране ----------
+{const old=storyWidget;storyWidget=function(){old();const w=$('#hStory');if(!w||!S)return;let e=$('#hSt5');if(!e){e=document.createElement('span');e.id='hSt5';w.appendChild(e)}
+ const C=CH[S.ch],on=!tutOn()&&C&&!S.chW;w.classList.toggle('pgx',!!on);if(!on){if(e._h){e._h='';e.innerHTML=''}return}
+ const G=C.g.map(g=>({t:g[0].replace(/ за (эту )?главу$/,'').replace(/ \(.*\)$/,''),x:pgV(g)})),dn=G.filter(g=>g.x.ok).length,p=G.reduce((a,g)=>a+g.x.p,0)/G.length;
+ $('#hSt1').textContent=`Глава ${S.ch+1} из ${CH.length}`;const h=pgRing(p)+`<span class="hsl">${G.filter(g=>!g.x.ok).slice(0,2).map((g,i)=>`<span class="hsg" data-mk="h${i}"><u style="width:${(g.x.p*100).toFixed(1)}%"></u><b>${esc(g.t)}</b><em>${g.x.t==='b'?'':esc(g.x.s)}</em></span>`).join('')}${dn?`<small class="hsd">✓ Выполнено ${dn} из ${G.length}</small>`:''}</span>`;
+ const nh=nextHint();$('#hSt3').textContent=nh?'👉 '+nh:'';$('#hSt3').hidden=!nh;if(e._h!==h){e._h=h;dmHTML(e,h)}}}
+ACT.dqopen=()=>{openApp('quests');const go=()=>{const b=$('#appL .ab'),q=$('#appL .dq');if(b&&q)b.scrollTo({top:Math.max(0,q.offsetTop-70),behavior:RM()?'auto':'smooth'})};setTimeout(go,420)};
+// ---------- плашка: задание продвинулось ----------
+// Вырастает из верхнего края экрана, показывает, на сколько сдвинулась цель, и сама уходит
+const PGI={q:[],on:0,m:null,k:'',at:0};
+function pgList(){const L=[];if(!S||tutOn())return L;const C=CH[S.ch];
+ if(C&&!S.chW)C.g.forEach((g,i)=>L.push({k:'c'+S.ch+'_'+i,h:'Сюжет',t:g[0],x:pgV(g),a:pgApp(g[0])}));
+ if(S.dq&&S.dq.d===day())S.dq.q.forEach((q,i)=>{const D=dqDef(q.k);if(D&&!q.got)L.push({k:'d'+S.dq.d+'_'+i+q.k+q.n,h:'Задание дня',t:D.t(q.n),x:pgN(dqP(q),q.n,D.m?'r':'n'),a:D.a})});
+ if(S.lvl>=12&&S.wk&&!S.wk.got)for(const g of wkG())L.push({k:'w'+S.wk.w+g.k,h:'Испытание недели',t:g.t,x:g.x,a:WKA[g.k]});
+ if(S.s2&&!S.s2.got)s2G().forEach((g,i)=>L.push({k:'s'+i,h:'Сезон 2',t:g[0],x:g[1],a:g[2]}));return L}
+const pgSt=x=>x.ok?99:x.t==='b'||x.t==='m'?0:x.t==='n'&&x.n<=12?Math.floor(x.v):Math.floor(x.p*(x.t==='n'?10:4));
+function pgTick(){if(!S||ui.scr!=='phone')return;let L;try{L=pgList()}catch(e){errLog('прогресс',e);return}const M={},N=[];
+ for(const g of L){const s=pgSt(g.x);M[g.k]={s,p:g.x.p,v:g.x.s};const o=PGI.m&&PGI.id===S.seed&&PGI.m[g.k];if(o&&s>o.s)N.push({...g,p0:o.p,s0:o.v})}
+ PGI.id=S.seed;PGI.m=M;if(S.set.pgi===false)return;
+ for(const g of N){const i=PGI.q.findIndex(z=>z.k===g.k);if(i>=0){g.p0=PGI.q[i].p0;g.s0=PGI.q[i].s0;PGI.q.splice(i,1)}g.at=Date.now();PGI.q.push(g)}
+ if(PGI.q.length)pgShow()}
+function pgShow(){const t=Date.now();PGI.q=PGI.q.filter(g=>g.x.ok?t-g.at<45e3:t-g.at<12e3);if(PGI.on||!PGI.q.length||document.hidden||sheetOn()||ncOn||nOn||ui.arc||ui.adOn||ui.frozen||ui.busy||(ui.tour&&ui.tour.i>=0))return;
+ if(!PGI.q.some(g=>g.x.ok)&&t-PGI.at<5e3)return;const L=PGI.q.sort((a,b)=>b.x.ok-a.x.ok).splice(0,2);if(!PGI.q.some(g=>g.x.ok))PGI.q=[];
+ let e=$('#isl');if(!e){e=document.createElement('button');e.id='isl';e.className='isl';e.dataset.a='pgtap';e.setAttribute('aria-live','polite');$('#screen').appendChild(e)}
+ const ok=L.some(g=>g.x.ok);PGI.on=1;PGI.d=L.every(g=>g.k[0]==='d')?1:0;
+ e.innerHTML=brand(L.map(g=>`<span class="isr ${g.x.ok?'ok':''}">${pgIc(g.a,g.x.ok)}<span class="sp"><small>${g.x.ok?g.h+' · готово!':g.h}</small><b>${esc(g.t)}</b><i class="pgb"><u style="width:${(g.p0*100).toFixed(1)}%" data-w="${(g.x.p*100).toFixed(1)}"></u></i></span><em>${g.x.t==='b'?'✓':esc(g.x.s.replace(/ из .*/,''))}${g.x.t==='n'?'<small>/'+fmt(g.x.n)+'</small>':''}</em></span>`).join(''));
+ e.classList.toggle('ok',ok);void e.offsetWidth;e.classList.add('on');setTimeout(()=>{for(const u of e.querySelectorAll('u'))u.style.width=u.dataset.w+'%'},RM()?0:380);if(ok)setTimeout(()=>{snd('win');if(!RM())fxStars(e)},420);
+ clearTimeout(PGI.tm);PGI.tm=setTimeout(pgHide,ok?3600:2900)}
+function pgHide(){const e=$('#isl');clearTimeout(PGI.tm);if(e)e.classList.remove('on');setTimeout(()=>{PGI.on=0;PGI.at=Date.now()},420)}
+// искры вокруг плашки
+function fxStars(e){if(!e||RM())return;const s=document.createElement('i');s.className='iss';s.innerHTML=Array.from({length:14},(_,i)=>`<u style="--a:${(i*25.7+R()*14).toFixed(0)}deg;--r:${(60+R()*70).toFixed(0)}px;--c:${['#ffd34d','#5fd38a','#ff7ab8','#7ac8ff'][i%4]};--d:${(R()*.12).toFixed(2)}s"></u>`).join('');e.appendChild(s);setTimeout(()=>s.remove(),1200)}
+ACT.pgtap=()=>{const d=PGI.d;pgHide();if(d)ACT.dqopen();else openApp('quests')};
+ACT.pgit=()=>{S.set.pgi=S.set.pgi===false;toast(S.set.pgi===false?'Плашка прогресса выключена':'Плашка прогресса включена');renderApp(true);save()};
+setInterval(()=>{if(S&&ui.scr==='phone'&&!document.hidden)pgTick()},1000);
+// лента уровней сразу стоит на следующем уровне
+{const old=renderApp;renderApp=function(k){old(k);if(ui.app==='quests'){const e=$('#appL .rdw');if(e&&!e._s){e._s=1;const n=e.querySelector('.nx');if(n)e.scrollLeft=Math.max(0,n.offsetLeft-110)}}}}
+// настройка плашки и просьбы знакомых: видно, на каком шаге просьба
+{const old=setRender;setRender=function(){const r=old();r.body=r.body.replace('<button class="opt '+(S.set.mus?'on':''),`<button class="opt ${S.set.pgi===false?'':'on'}" data-a="pgit"><span class="ck"></span><span class="sp"><b>Прогресс заданий</b><small>${S.set.pgi===false?'Выключен: смотри его в «Сюжете»':'Плашка сверху, когда задание сдвинулось'}</small></span></button>\n <button class="opt ${S.set.mus?'on':''}`);return r}}
+function reqSt(r){const e=reqMatch(r),o=!e&&S.orders.filter(o=>oAct(o)&&o.it===r.it&&(!r.own||o.fac)).sort((a,b)=>a.eta-b.eta)[0],n=e?3:o?2:1;
+ return`<span class="rq3">${['Закупить','В пути','Отдать'].map((t,i)=>`<i class="${i<n-1?'ok':i===n-1?'on':''}">${t}</i>`).join('')}</span><span class="${e?'pos':'mut'}">${e?'Есть на складе — отдай в Телеграме':o?'Уже едет, приедет '+dstr(o.eta):'Нужно закупить и дождаться посылку'}</span>`}
 /*@@30END*/
 
 netInit();
