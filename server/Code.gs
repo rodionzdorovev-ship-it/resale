@@ -89,7 +89,7 @@ function doPost(e) {
 // ---------------------------------------------------------------- база: обычная Google-таблица
 // Строки никогда не сдвигаются, поэтому номер строки можно помнить в кэше.
 // Перед каждым значением стоит метка (p_, e_, n_ …): так таблица не примет текст за число или формулу.
-const TAB = { players: 4, saves: 12, inbox: 2, codes: 3, tcodes: 2, docs: 2 };
+const TAB = { players: 4, saves: 12, inbox: 2, codes: 3, tcodes: 2, docs: 2, support: 2 };
 const CH = 45000;            // в одну ячейку помещается до 50 000 знаков
 let _ss = null; const _tb = {};
 const cache = () => CacheService.getScriptCache();
@@ -261,7 +261,7 @@ function friendsOf(p) {
   const F = p.fr || {}, ids = Object.keys(F), C = cache(), on = ids.length ? C.getAll(ids.map(x => 'on|' + x)) : {}, r = { fr: [], rq: [], sn: [] };
   for (const id of ids) {
     const x = plById(id); if (!x) continue; const o = on['on|' + id] ? JSON.parse(on['on|' + id]) : null;
-    if (F[id] === 'ok') r.fr.push({ c: id, n: x.n, on: o ? 1 : 0, l: o ? o.l : x.l || 1, cap: o ? o.c : x.c || 0, ts: o ? Date.now() : x.seen || 0 });
+    if (F[id] === 'ok') r.fr.push({ c: id, n: x.n, b: x.ban ? 1 : 0, on: o ? 1 : 0, l: o ? o.l : x.l || 1, cap: o ? o.c : x.c || 0, ts: o ? Date.now() : x.seen || 0 });
     else (F[id] === 'in' ? r.rq : r.sn).push({ c: id, n: x.n, l: x.l || 1 });
   }
   return r;
@@ -400,11 +400,11 @@ const API = {
     let c = cache().get('top'), L;
     if (c) L = JSON.parse(c); else {
       const s = tab('players'), last = s.getLastRow(), now = Date.now(); L = [];
-      if (last > 1) for (const r of s.getRange(2, 4, last - 1, 1).getValues()) { if (!r[0]) continue; const p = JSON.parse(r[0]); if ((p.seen || 0) > now - 30 * DAY) L.push([p.n, p.l || 1, p.c || 0]); }
+      if (last > 1) for (const r of s.getRange(2, 4, last - 1, 1).getValues()) { if (!r[0]) continue; const p = JSON.parse(r[0]); if (!p.ban && (p.seen || 0) > now - 30 * DAY) L.push([p.n, p.l || 1, p.c || 0]); }
       L.sort((a, b) => b[2] - a[2]); L = { t: L.slice(0, 50), c: L.map(x => x[2]).slice(0, 5000) }; try { cache().put('top', JSON.stringify(L), 180); } catch (x) {}
     }
     const p = q.u ? plById(q.u) : null, cap = p ? (q.p ? num(q.p.c, 1e11) : p.c || 0) : 0;
-    return { t: L.t, all: L.c.length, me: p ? L.c.filter(x => x > cap).length + 1 : 0 };
+    return { t: L.t, all: L.c.length, me: p && !p.ban ? L.c.filter(x => x > cap).length + 1 : 0 };
   },
 
   // панель «Разработчик»
@@ -417,8 +417,46 @@ const API = {
     const p = auth(q); if (!isOwn(p)) fail('auth'); const s = tab('players'), last = s.getLastRow(), L = [], C = cache(); let all = 0, d1 = 0;
     if (last > 1) { const P = s.getRange(2, 4, last - 1, 1).getValues().filter(r => r[0]).map(r => JSON.parse(r[0])); all = P.length;
       P.sort((a, b) => (b.seen || 0) - (a.seen || 0)); d1 = P.filter(x => x.seen > Date.now() - DAY).length; const T = P.slice(0, 60), on = T.length ? C.getAll(T.map(x => 'on|' + x.id)) : {};
-      for (const x of T) L.push({ n: x.n, l: x.l || 1, c: x.c || 0, on: on['on|' + x.id] ? 1 : 0, s: x.seen || 0 }); }
+      for (const x of T) L.push({ id: x.id, b: x.ban ? 1 : 0, n: x.n, l: x.l || 1, c: x.c || 0, on: on['on|' + x.id] ? 1 : 0, s: x.seen || 0 }); }
     return { L: L, all: all, d1: d1, mail: MailApp.getRemainingDailyQuota() };
+  },
+
+  // бан: игрок пропадает из всех рейтингов
+  ban(q) {
+    return locked(() => {
+      const p = auth(q, true); if (!isOwn(p)) fail('auth');
+      let t = q.c ? plById(String(q.c), true) : null; if (!t && q.n) { const x = plByNick(String(q.n).trim()); t = x && plById(x.id, true); }
+      if (!t) fail('no_player'); if (isOwn(t)) fail('self'); t.ban = q.y ? 1 : 0; plSave(t); cache().remove('top'); return { n: t.n };
+    });
+  },
+
+  // поддержка: сообщение о баге или идея. Приходит в панель «Разработчик» и письмом на почту автора
+  sup(q) {
+    const x = String(q.x || '').trim().slice(0, 600); if (x.length < 5) fail('bad');
+    const p = q.u ? auth(q) : null; if (!hit('sp|' + (p ? p.id : 'g'), p ? 6 : 40, 3600)) fail('many');
+    const id = 'm_' + Date.now().toString(36) + rnd().slice(0, 6), m = { k: q.k === 'idea' ? 'idea' : 'bug', x: x, u: p ? p.id : '', n: p ? p.n : 'гость', at: Date.now(), st: '', ver: String(q.ver || '').slice(0, 8) };
+    locked(() => writeRow('support', id, [JSON.stringify(m)]));
+    try {
+      // писем с кодами не больше 100 в сутки, поэтому письма о сообщениях — не чаще 15 за 6 часов и только если запас есть
+      if (MailApp.getRemainingDailyQuota() > 30 && hit('sp|mail', 15, 21600))
+        MailApp.sendEmail({ to: admin(), name: 'Рессейлинг', subject: (m.k === 'idea' ? '💡 Идея' : '🐞 Баг') + ' от «' + m.n + '»', body: m.x + '\n\nОтветить и отметить можно в игре: «Разработчик» → «Письма».' });
+    } catch (e) { console.error(e); }
+    return { id: id };
+  },
+  sups(q) {
+    const p = auth(q); if (!isOwn(p)) fail('auth'); const s = tab('support'), last = s.getLastRow(), L = [];
+    if (last > 1) for (const r of s.getRange(2, 1, last - 1, 2).getValues()) { const id = String(r[0]); if (id.indexOf('m_') !== 0) continue; const m = JSON.parse(r[1]); m.id = id; L.push(m); }
+    L.sort((a, b) => b.at - a.at); return { L: L.slice(0, 100) };
+  },
+  supdo(q) {
+    const p = auth(q); if (!isOwn(p)) fail('auth'); const id = String(q.id || ''); if (!/^m_[0-9a-z]{6,24}$/.test(id)) fail('bad');
+    return locked(() => {
+      const r = rowOf('support', id); if (!r) fail('bad'); if (q.y === 'del') { freeRow('support', r); return {}; }
+      const m = JSON.parse(readRow('support', r)[1]);
+      if (q.y === 'ans') { const t = String(q.x || '').trim().slice(0, 400); if (!t) fail('bad'); m.a = t; if (m.u) inPush(m.u, { i: 's' + rnd().slice(0, 12), k: 's', m: id, t: t, at: Date.now() }); }
+      else if (q.y === 'todo' || q.y === 'done') m.st = q.y; else fail('bad');
+      writeRow('support', id, [JSON.stringify(m)]); return {};
+    });
   }
 };
 
