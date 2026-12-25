@@ -1791,6 +1791,40 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .v3s{text-align:center}.v3sb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px}
 .v3t{cursor:pointer;position:relative}.v3t::after{content:'3D';position:absolute;right:-3px;bottom:-3px;padding:1px 5px;border-radius:7px;background:#17151f;color:#fff;font:800 9px/1.4 var(--disp,inherit)}
 .sec.stat b{white-space:nowrap;letter-spacing:-.02em}
+/* телеграм-маркеты */
+.tmh{position:relative;margin:10px 12px 14px;padding:18px 16px 14px;border-radius:24px;color:#fff;overflow:hidden;background:radial-gradient(120% 120% at 88% 0,#7fe0ff 0,#2f7bff 42%,#5a35d6 100%);box-shadow:0 14px 30px -14px #3a4fe0,inset 0 1px 0 #fff6}
+.tmh h2{margin:0;font:800 21px/1.15 var(--disp);max-width:60%;text-wrap:balance}.tmh p{margin:8px 0 0;font-size:14px;line-height:1.35;max-width:56%;opacity:.94}
+.tmhs{position:absolute;right:-4px;top:4px;width:46%;height:128px;pointer-events:none}.tmhs i{position:absolute;width:88px;height:88px;filter:drop-shadow(0 10px 10px #0a0f4a66);animation:tmfl 4.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.5s)}.tmhs i:nth-child(1){right:36px;top:30px;width:104px;height:104px;z-index:2}.tmhs i:nth-child(2){right:0;top:0;--r:12deg}.tmhs i:nth-child(3){right:92px;top:2px;width:70px;height:70px;--r:-14deg}.tmhs svg{width:100%;height:100%;overflow:visible}
+@keyframes tmfl{from{transform:translateY(5px) rotate(calc(var(--r,0deg) - 4deg))}to{transform:translateY(-7px) rotate(calc(var(--r,0deg) + 4deg))}}
+.tmrp{position:relative;margin-top:16px;padding:10px 12px;border-radius:15px;background:#ffffff26;border:1px solid #ffffff38}.tmrp span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.tmrp b{font-size:15px}.tmrp small{font-size:12.5px;opacity:.95}.tmrp .pgb{background:#0003;margin-top:7px}.tmrp .pgb u{background:linear-gradient(90deg,#ffe27a,#fff)}
+.tma{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;flex:none;font-size:25px;background:linear-gradient(145deg,var(--k1),var(--k2));box-shadow:0 6px 12px -5px var(--k2),inset 0 1.5px 0 #ffffff70,inset 0 -3px 6px #0002}.tma.sm{width:36px;height:36px;border-radius:12px;font-size:18px;box-shadow:inset 0 1px 0 #fff6}
+.tmr{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:0 12px 8px;padding:11px 12px;border-radius:20px;background:#fff;color:#16161a;text-align:left;box-shadow:0 1px 2px #0000000d,0 8px 18px -14px #0006;transition:transform .16s}.tmr:active{transform:scale(.975)}.tmr .sp{flex:1;display:grid;gap:3px}.tmr b{font-size:16px;line-height:1.2}.tmr b small{font-weight:600;color:#8a8f9c;font-size:12.5px;margin-left:3px}.tmr .mut{font-size:13.5px}.tmr em:not(.tb){font-style:normal;font-size:12px;font-weight:700;color:#1b7a4b}.tmr .tr{display:grid;justify-items:end;gap:6px}.tmr .tr small{color:#8a8f9c;font-size:12.5px}.tmr .tb.mu{background:#b6bcc8}.tmr.lk{opacity:.72}.tmr.lk .tma{filter:grayscale(.8)}.tmr .pgb{height:5px;margin:3px 0 0}
+.tmw{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:0 12px 8px;padding:10px 12px;border-radius:20px;text-align:left;background:linear-gradient(100deg,#eafff3,#fff);color:#123a26;box-shadow:inset 0 0 0 1.5px #bfeed3}.tmw .sp{flex:1;display:grid;gap:2px}.tmw b{font-size:14.5px;line-height:1.2}.tmw small{font-size:12.5px;color:#3c7357}.tmwt{width:48px;height:48px;flex:none}.tmwt svg{width:100%;height:100%}
+.tmwb{display:block;height:6px;border-radius:6px;background:#cdeedd;margin:9px 14px 4px 0;position:relative}.tmwb u{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#35c98f,#15a56c);transition:width 1.2s linear;text-decoration:none}.tmwb em{position:absolute;right:-13px;top:-13px;font-style:normal;font-size:19px;line-height:1;transform:scaleX(-1);animation:tmbk .5s ease-in-out infinite alternate}@keyframes tmbk{from{transform:scaleX(-1) translateY(1px) rotate(-3deg)}to{transform:scaleX(-1) translateY(-1.5px) rotate(3deg)}}
+.tmo{padding:8px 12px 10px;background:var(--c)}.tmo .chip{background:#ffffff2b;color:#fff;transition:background .2s}.tmo .chip.on{background:#fff;color:#16161a}
+.tmbl{font-size:17px}.tmbl.on{animation:tmrg .7s ease}@keyframes tmrg{20%{transform:rotate(18deg)}40%{transform:rotate(-16deg)}60%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
+.tmp{margin:12px;padding:12px;border-radius:24px;background:#fff;color:#16161a;box-shadow:0 1px 2px #0000000d,0 16px 28px -22px #0009;content-visibility:auto;contain-intrinsic-size:auto 560px}.tmp.nw{animation:tmin .55s cubic-bezier(.2,.9,.25,1.12) both}@keyframes tmin{from{opacity:0;transform:translateY(-26px) scale(.96)}}
+.tmp header{display:flex;align-items:center;gap:10px;margin-bottom:10px}.tmp header .sp{flex:1;display:grid}.tmp header b{font-size:15px;line-height:1.2}.tmp header small,.tmp time{font-size:12.5px;color:#7b818f}.tmp h3{margin:12px 2px 0;font:800 17px/1.25 var(--ui);text-wrap:balance}.tmp>p{margin:5px 2px 0;font-size:14.5px;line-height:1.4;color:#40444f}
+.tmph{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1/.86;border-radius:18px;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #0001}.tmph .tmi{width:80%;height:88%;transform:rotate(var(--rt));filter:drop-shadow(0 9px 7px #0007);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}.tmph:active .tmi{transform:rotate(var(--rt)) scale(1.05)}.tmph::after{content:'';position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 40%,#0000 55%,#00000038),linear-gradient(160deg,#ffffff38,#fff0 42%);pointer-events:none}
+.tmph.b0{background:linear-gradient(90deg,#0002 1.5px,#0000 1.5px) 0 0/62px 100%,repeating-linear-gradient(90deg,#c79763 0 31px,#bd8b57 31px 62px,#cfa271 62px 93px,#b68350 93px 124px)}
+.tmph.b1{background:linear-gradient(112deg,#f6f2ec 0,#ddd5c9 16%,#faf7f2 30%,#d8cfc2 46%,#f5f1ea 61%,#dfd7cb 78%,#f8f5f0)}
+.tmph.b2{background:linear-gradient(#ffffffc4 2px,#0000 2px) 0 0/64px 64px,linear-gradient(90deg,#ffffffc4 2px,#0000 2px) 0 0/64px 64px,linear-gradient(135deg,#b9cbd2,#93aab4)}
+.tmph.b3{background:radial-gradient(#ffffff24 1px,#0000 1.6px) 0 0/7px 7px,radial-gradient(#0003 1px,#0000 1.6px) 3.5px 3.5px/7px 7px,linear-gradient(140deg,#8f4557,#6d2f46)}
+.tmph.b4{background:radial-gradient(60% 40% at 24% 28%,#ffffff30,#fff0),radial-gradient(50% 50% at 80% 74%,#0000002b,#0000),linear-gradient(150deg,#b3b5ba,#8d9098)}
+.tmph.b5{background:repeating-linear-gradient(0deg,#ffffff1f 0 2px,#0000 2px 9px),repeating-linear-gradient(90deg,#0000001a 0 2px,#0000 2px 9px),linear-gradient(140deg,#6c8a6a,#4c6a55)}
+.tmbg{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:2;font-style:normal}.tmbg u{text-decoration:none;padding:4px 9px;border-radius:9px;background:#000000a8;color:#fff;font-size:12.5px;font-weight:700}
+.tmso{position:absolute;z-index:3;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-14deg);padding:7px 16px;border:4px solid #ff4a3d;border-radius:12px;color:#ff4a3d;background:#fff0;font:900 27px/1 var(--disp);letter-spacing:.02em;text-shadow:0 1px 0 #fff8;background:#ffffffd9;animation:tmst .45s cubic-bezier(.2,1.5,.4,1) both}.tmso.me{color:#14995f;border-color:#14995f}@keyframes tmst{from{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scale(2.2)}}
+.tmp.off .tmi{filter:grayscale(.75) opacity(.7)}.tmp.off h3,.tmp.off .tmpr{opacity:.55}
+.tmpr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin:9px 2px 0}.tmpr b{font:800 22px/1 var(--disp);white-space:nowrap}.tmpr em{font-style:normal;font-weight:800;font-size:13px;color:#0d7a48;background:#d8f7e6;padding:3px 7px;border-radius:8px}.tmpr em.hot{color:#b3261b;background:#ffe1dd}.tmpr small{color:#7b818f;font-size:13px}
+.tmre{display:flex;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:600;color:#565c69}.tmre>*{padding:6px 10px;border-radius:99px;background:#f2f3f7;font-variant-numeric:tabular-nums}.tmre button.on{background:#ffe1e6;color:#c81e45}.tmre .bmp{animation:tmbm .4s ease}@keyframes tmbm{40%{transform:scale(1.13)}}
+.tmcm{margin-top:9px;display:grid;gap:5px}.tmcm p{margin:0;padding:7px 11px;border-radius:13px;background:#f6f6fa;font-size:13.5px;line-height:1.35;color:#333741;animation:tmcm .35s ease both}@keyframes tmcm{from{opacity:0;transform:translateX(-10px)}}
+.tmp>.btn{margin-top:12px}.tmsp{height:14px}.tmft{--a:#2f7bff}
+.tmy{margin:12px;padding:13px 15px;border-radius:20px;background:linear-gradient(120deg,#dff4d5,#eafbe4);color:#1f3b19}.tmy b{font-size:13px;color:#3d8a2c}.tmy p{margin:4px 0 6px;font-size:15px;line-height:1.35}.tmy small{font-size:13px;color:#47683f}.dt3 u{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-left:3px;animation:tmdt 1.1s infinite}.dt3 u:nth-child(2){animation-delay:.18s}.dt3 u:nth-child(3){animation-delay:.36s}@keyframes tmdt{30%{transform:translateY(-4px)}60%{transform:none}}
+.tmwho{display:flex;align-items:center;gap:10px;text-align:left;margin:12px 0;padding:10px 12px;border-radius:16px;background:#f4f5f9}.tmwho .sp{display:grid}.tmwho small{font-size:12.5px;color:#6a7080}.v3s .tmpr{justify-content:center}
+.tmwf{max-height:42vh;overflow:auto;margin:0 -4px;padding:0 4px}.tmwf h4{margin:12px 0 7px;font-size:14px}.tmwf .chips{flex-wrap:wrap;gap:7px}.tmwf .chip.on{background:#2f7bff;color:#fff}.tmpv{margin:12px 0;padding:11px 14px;border-radius:16px 16px 16px 5px;background:#e9f3ff;color:#12325c}.tmpv small{font-size:12px;font-weight:700;color:#2f6fc4}.tmpv p{margin:3px 0 0;font-size:15px}
+.tmpin{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;color:#16161a;box-shadow:0 1px 0 #0000000f,0 8px 16px -14px #0008;position:relative;z-index:3}.tmpin .sp{flex:1;display:grid}.tmpin b{font-size:14.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.tmpin small{font-size:13px;color:#5f6573}.tmpin s{opacity:.6}.tmpin>em{font-style:normal;font-size:12px;font-weight:800;padding:4px 9px;border-radius:9px;background:#dff5e8;color:#0d7a48;white-space:nowrap}.tmpin>em.bk{background:#fff0c9;color:#8a5a00}.tmpin>em.wy{background:#dcebff;color:#1f5fc4}.tmpin>em.no{background:#eceef3;color:#6a7080}.tmpt{width:46px;height:46px;border-radius:13px;background:#eef0f6;flex:none;padding:3px}.tmpt svg{width:100%;height:100%;display:block}.tmrd{padding:8px 0 0;background:inherit}.tmd .hbtn{font-size:17px}
+.nt .app:not(.dark) .tmr,.nt .app:not(.dark) .tmp,.nt .app:not(.dark) .tmpin,.dark .tmr,.dark .tmp,.dark .tmpin{background:#1a1d24;color:#eceef2}.nt .app:not(.dark) .tmp>p,.dark .tmp>p{color:#b9bdc9}.nt .app:not(.dark) .tmre>*,.nt .app:not(.dark) .tmcm p,.dark .tmre>*,.dark .tmcm p,.nt .tmwho,.dark .tmwho{background:#262a34;color:#d5d8e0}.nt .app:not(.dark) .tmpt,.dark .tmpt{background:#2a2e39}.nt .app:not(.dark) .tmpin small,.dark .tmpin small,.nt .app:not(.dark) .tmpr small,.dark .tmpr small{color:#a4a9b6}
+@media (prefers-reduced-motion:reduce){.tmhs i,.tmwb em,.tmp.nw,.tmso,.tmcm p,.dt3 u,.tmbl.on{animation:none}}
 /*@@30cssEND*/
 </style>
 </head>
@@ -5432,7 +5466,7 @@ function worth(){let w=S.money+S.dep;for(const e of S.inv)w+=e.q*e.cost;for(cons
 // сезон считается по настоящему календарю игры: зимой дорожает тёплое, весной и летом — лёгкое
 function season(it){const d=day();if(it.season==='ny')return d<=31?1.5:.35;if(it.season==='w')return SW_[mon()];if(it.season==='s')return SS_[mon()];return 1}
 function mval(e){const it=IT[e.it];return r10(it.r*Math.pow(e.own?S.brandM:e.bm,.9)*e.cm*(S.trend[it.c]||1)*season(it)*(e.def?.4:1)*(dumpOn()?.85:1)*(inNiche(it)?1.05:1)*holPr(it)*(e.lc===1?1.12:1))}
-function addInv(x){const f=S.inv.find(e=>e.it===x.it&&e.br===x.br&&e.col===x.col&&!!e.def===!!x.def&&(e.lc??null)===(x.lc??null));if(f){f.cost=(f.cost*f.q+x.cost*x.q)/(f.q+x.q);f.q+=x.q}else S.inv.push({id:uid(),...x,def:!!x.def})}
+function addInv(x){const f=S.inv.find(e=>e.it===x.it&&e.br===x.br&&e.col===x.col&&!!e.def===!!x.def&&(e.lc??null)===(x.lc??null)&&(e.cd||0)===(x.cd||0));if(f){f.cost=(f.cost*f.q+x.cost*x.q)/(f.q+x.q);f.q+=x.q}else S.inv.push({id:uid(),...x,def:!!x.def})}
 
 // ---------- время ----------
 let acc=0,lastT=performance.now(),lastMin=-1;
@@ -5504,7 +5538,7 @@ function renderApp(keep){
  const key=ui.app+'|'+top.v+'|'+(top.p&&top.p.id||'')+'|'+ui.stack.length;const same=key===ui.lastKey;
  const vals={};L.querySelectorAll('input[id]').forEach(i=>{vals[i.id]=i.value});
  const fe=document.activeElement;const fid=fe&&L.contains(fe)?fe.id:null;
- const ab=L.querySelector('.ab');const st=ab?ab.scrollTop:0;const atB=ab?ab.scrollHeight-ab.scrollTop-ab.clientHeight<230:true;
+ const ab=L.querySelector('.ab');const st=ab?ab.scrollTop:0;const atB=ab?ab.scrollHeight-ab.scrollTop-ab.clientHeight<230||performance.now()-(ui.chS||-1e9)<1200:true;
  let c=r.c||a.c,ct=r.ct||a.ct||'#fff',ac=r.ac||a.ac||c,at=a.at||'#fff',sb=r.sb||a.sb||'light';
  if(S&&S.set.dark){if(c[0]==='#'&&lum(c)>.74){c='#1b1e25';ct='#f1f1f4';sb='light'}if(ac[0]==='#'&&lum(ac)<.16){ac='#e4e5ea';at='#16161a'}}
  const mph=same&&L.firstElementChild&&ui.app!=='arcade',now=performance.now();if(!same){ui.frT=now;ui.frC='fresh'+(ui.nav?' nav'+ui.nav:'')}const frK=same&&(!mph||now-(ui.frT||0)>700)?'':ui.frC;
@@ -5512,7 +5546,7 @@ function renderApp(keep){
  ui.nav='';
  if(same&&!mph){for(const id in vals){const i=document.getElementById(id);if(i&&i.type!=='checkbox'&&!i.dataset.nk)i.value=vals[id]}}
  const nb=L.querySelector('.ab');
- if(nb){if(r.chat&&(atB||!same)){if(mph&&!RM()&&nb.scrollHeight-nb.scrollTop-nb.clientHeight>2)nb.scrollTo({top:nb.scrollHeight,behavior:'smooth'});else nb.scrollTop=nb.scrollHeight}else if(same&&keep)nb.scrollTop=st;else if(mph&&!r.chat){nb.scrollTop=0;if(!RM())nb.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})}}
+ if(nb){if(r.chat&&(atB||!same)){if(mph&&!RM()&&nb.scrollHeight-nb.scrollTop-nb.clientHeight>2){ui.chS=performance.now();nb.scrollTo({top:nb.scrollHeight,behavior:'smooth'})}else nb.scrollTop=nb.scrollHeight}else if(same&&keep)nb.scrollTop=st;else if(mph&&!r.chat){nb.scrollTop=0;if(!RM())nb.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})}}
  if(fid&&same){const f=document.getElementById(fid);if(f){f.focus({preventScroll:true})}}
  ui.lastKey=key;$('#screen').dataset.sb=sb;ncSeen(ui.app,top);
  if(a.after)a.after(top.v,top.p||{});
@@ -5873,7 +5907,7 @@ ACT.publish=d=>{const e=S.inv.find(x=>x.id===d.id);if(!e)return;const f=ui.f;con
  if(pr<10)return toast('Укажите цену');if(S.lst.filter(l=>l.st==='on').length>=maxL())return toast('Лимит объявлений: '+maxL()+'. Повышайте уровень');
  let boost=0;if(f.boost){if(S.boostC){S.boostC--;boost=1}else if(S.money>=299){S.money-=299;tx(-299,'Авито: продвижение');boost=1}else return toast('Не хватает 299 ₽ на продвижение')}
  const q=clamp(f.q,1,e.q);e.q-=q;if(!e.q)S.inv.splice(S.inv.indexOf(e),1);
- S.lst.unshift({id:uid(),t0:S.t,it:e.it,br:e.br,bm:e.bm,col:e.col,ch:e.ch,cm:e.cm,def:e.def,own:!!e.own,src:e.src,lc:e.lc,ph:f.phId===e.id?f.ph|0:0,disc:e.def?f.disc:false,cost:e.cost,q,res:0,sold:0,pr,v:0,boost:boost?S.t+2*DAY:0,st:'on',d0:day()});S.st.listed++;
+ S.lst.unshift({id:uid(),t0:S.t,it:e.it,br:e.br,bm:e.bm,col:e.col,ch:e.ch,cm:e.cm,def:e.def,own:!!e.own,src:e.src,lc:e.lc,cd:e.cd,ph:f.phId===e.id?f.ph|0:0,disc:e.def?f.disc:false,cost:e.cost,q,res:0,sold:0,pr,v:0,boost:boost?S.t+2*DAY:0,st:'on',d0:day()});S.st.listed++;
  snd('pop');toast('Объявление опубликовано');ui.stack=[{v:'main',p:{}}];ui.f={};renderApp();save()};
 function avLst(id){const l=lById(id);if(!l)return{head:avHead,body:empty('Объявление не найдено')};const v=lval(l);
  const chats=S.ac.filter(c=>c.lid===id);
@@ -5885,7 +5919,7 @@ function avLst(id){const l=lById(id);if(!l)return{head:avHead,body:empty('Объ
  return{head:avHead,body}}
 ACT.lprice=d=>{const l=lById(d.id);const p=Math.round(+$('#lp').value||0);if(p<10)return toast('Цена слишком маленькая');l.pr=p;delete ui.f.pr;toast('Цена обновлена');renderApp(true);save()};
 ACT.lboost=d=>{const l=lById(d.id);if(S.boostC)S.boostC--;else if(S.money>=299){S.money-=299;tx(-299,'Авито: продвижение')}else return toast('Не хватает денег');l.boost=S.t+2*DAY;snd('coin');renderApp(true);save()};
-ACT.loff=d=>{const l=lById(d.id);if(l.q>0)addInv({it:l.it,br:l.br,bm:l.bm,col:l.col,ch:l.ch,cm:l.cm,cost:l.cost,q:l.q,def:l.def,own:l.own,src:l.src,lc:l.lc});l.q=0;l.st=l.res?'on':'off';if(!l.res)l.st='off';toast('Снято. Товар вернулся на склад');renderApp(true);save()};
+ACT.loff=d=>{const l=lById(d.id);if(l.q>0)addInv({it:l.it,br:l.br,bm:l.bm,col:l.col,ch:l.ch,cm:l.cm,cost:l.cost,q:l.q,def:l.def,own:l.own,src:l.src,lc:l.lc,cd:l.cd});l.q=0;l.st=l.res?'on':'off';if(!l.res)l.st='off';toast('Снято. Товар вернулся на склад');renderApp(true);save()};
 
 // ---------- покупатели ----------
 // сколько покупателей приходит: камера, упаковка, ниша, реклама, праздники, ПВЗ в ТЦ
@@ -6008,7 +6042,7 @@ function emptyAsk(c){const l=lById(c.lid);if(!l||c.st!=='agr')return;const sum=c
  <div class="shbtns"><button class="btn w" style="--a:#d22a1f;--at:#fff" data-a="emptygo" data-id="${c.id}">🫥 Отправить пустую</button><button class="btn w g" data-a="shclose">Нет, отправлю честно</button></div></div>`)}
 ACT.emptygo=d=>{const c=S.ac.find(x=>x.id===d.id);shclose();if(!c||c.st!=='agr')return;const l=lById(c.lid);if(!l)return;
  c.st='shp';c.empty=1;c.ts=S.t;c.sw=360;c.cour=0;l.res-=c.n;l.sold+=c.n;
- addInv({it:l.it,br:l.br,bm:l.bm,col:l.col,ch:l.ch,cm:l.cm,cost:l.cost,q:c.n,def:l.def,own:l.own,src:l.src,lc:l.lc});
+ addInv({it:l.it,br:l.br,bm:l.bm,col:l.col,ch:l.ch,cm:l.cm,cost:l.cost,q:c.n,def:l.def,own:l.own,src:l.src,lc:l.lc,cd:l.cd});
  if(l.q===0&&l.res===0&&l.st==='on')l.st='sold';
  c.m.push({f:'me',t:'Отправил(а)! Трек-номер в приложении'});sysm(c,'Коробка сдана в пункт выдачи. Внутри — только воздух и скотч. Вещь осталась у тебя на складе. Покупатель получит коробку через ~6 часов.');
  S.st.empty=(S.st.empty||0)+1;snd('pop');fxEmptyBox();renderApp(true);save()};
@@ -6772,7 +6806,7 @@ const HELP={taobao:mkHelp('taobao'),pdd:mkHelp('pdd'),m1688:mkHelp('m1688'),poiz
  cargo:{t:'Карго — доставка из Китая',b:['Продавец везёт товар на склад карго в Гуанчжоу, оттуда — к тебе.','🚚 Карго авто — 2 дня и дёшево (450 ₽/кг). Для всего, что не горит.','✈️ Карго авиа — 1 день, но вдвое дороже. Когда товар нужен быстрее.','⚡ Poizon Экспресс — 1 день, только для заказов с Poizon.','Тяжёлое (пуховики, обувь) возить дорого — учитывай вес. До 5 уровня посылки не теряются — защита новичка, потом лучше страховать.']},
  stock:{t:'Склад',b:['Здесь всё, что приехало из Китая. Отсюда вещи выставляются на Авито.','Брак лучше продавать честно, с пометкой: дешевле, зато без возвратов и плохих отзывов.','Сверху — робот-помощник (с 15 уровня): выставляет, отвечает на вопросы и отправляет за 10% с продажи. Удалённая вещь пропадает навсегда.']},
  bank:{t:'Банк',b:['Баланс, история операций и вклад под 0,2% в день — деньги, которые сейчас не нужны, могут работать.','Кредит дешевле займов, его лимит растёт с уровнем.']},
- tg:{t:'Телеграм',b:['Мама, Димон, карго и другие персонажи пишут сюда — по сюжету и по делу.','Им можно задать любой вопрос — они ответят. В чатах иногда появляются просьбы: найди вещь — получи деньги.','Внизу «Приложения»: «Орбита» с наборами подарков и маркет подарков «Гифторг». Прибыль с подарков ограничена дневным лимитом, вложенные деньги возвращаются всегда.','«Профиль» — твои подарки, канал и коллекции. Обычный подарок можно улучшить до NFT.']},
+ tg:{t:'Телеграм',b:['Мама, Димон, карго и другие персонажи пишут сюда — по сюжету и по делу.','Им можно задать любой вопрос — они ответят. В чатах иногда появляются просьбы: найди вещь — получи деньги.','«Маркеты» — каналы, где люди продают вещи чуть ниже рынка. Напиши продавцу, спроси про состояние и чек, поторгуйся. Можно оставить пост «Ищу», тогда напишут тебе.','Безопасная сделка в маркете стоит 3%, зато обманщик не получит деньги. Если у продавца 0 сделок и цена вдвое ниже рынка, это почти всегда обман.','Внизу «Приложения»: «Орбита» с наборами подарков и маркет подарков «Гифторг». Прибыль с подарков ограничена дневным лимитом, вложенные деньги возвращаются всегда.','«Профиль» — твои подарки, канал и коллекции. Обычный подарок можно улучшить до NFT.']},
  pack:{t:'Упаковка — чтобы не падал рейтинг',b:['В пакете-майке вещи мнутся, и покупатели снижают оценку.','Чем лучше упаковка, тем больше пятёрок и меньше возвратов. Но каждая продажа стоит немного дороже.']},
  phone:{t:'Телефон — прокачка',b:['📷 Камера: красивые фото — больше покупателей, видео распаковки помогает в спорах.','💾 Память: больше мест для объявлений.','⚡ Процессор: покупатели ждут твоего ответа дольше.','Корпус и обои — для красоты.']},
  pvz:{t:'ПВЗ — пункты выдачи заказов',b:['Свой ПВЗ — доход каждый день: люди забирают посылки, а ты получаешь деньги за выдачу минус аренда.','🏠 У дома — недорогой и спокойный, доход средний. Плюс: свои заказы с Авито отдаёшь у себя, вдвое быстрее.','🏬 В ТЦ — дорогой, но самый доходный. Бывают кражи и проверки. Плюс: +5% покупателей.','🗄️ Постамат — дешёвый шкаф с ячейками: доход маленький, хлопот почти нет, иногда ломается.']},
@@ -7513,7 +7547,7 @@ function listAllBtn(){const L=S.inv.filter(e=>e.q>0);if(!L.length||tutOn())retur
  return`<button class="lall" data-a="listall"><span class="sp"><b>⚡ Выставить всё на Авито</b><small>${n} ${pl(n,['вещь','вещи','вещей'])} по рыночной цене${free<L.length?' · свободных мест: '+Math.max(0,free):''}</small></span><i>›</i></button>`}
 ACT.listall=()=>{let free=maxL()-S.lst.filter(l=>l.st==='on').length;if(free<=0)return toast('Лимит объявлений: '+maxL()+'. Повышайте уровень');let n=0,k=0;
  for(const e of S.inv.slice()){if(free<=0)break;if(!(e.q>0))continue;const pr=Math.max(50,r10(mval(e)));
-  S.lst.unshift({id:uid(),t0:S.t,it:e.it,br:e.br,bm:e.bm,col:e.col,ch:e.ch,cm:e.cm,def:e.def,own:!!e.own,src:e.src,lc:e.lc,disc:!!e.def,cost:e.cost,q:e.q,res:0,sold:0,pr,v:0,boost:0,st:'on',d0:day()});
+  S.lst.unshift({id:uid(),t0:S.t,it:e.it,br:e.br,bm:e.bm,col:e.col,ch:e.ch,cm:e.cm,def:e.def,own:!!e.own,src:e.src,lc:e.lc,cd:e.cd,disc:!!e.def,cost:e.cost,q:e.q,res:0,sold:0,pr,v:0,boost:0,st:'on',d0:day()});
   S.st.listed++;n+=e.q;k++;free--;S.inv.splice(S.inv.indexOf(e),1)}
  snd('pop');toast(`Выставлено ${k} ${pl(k,['объявление','объявления','объявлений'])} · ${n} ${pl(n,['вещь','вещи','вещей'])}`+(S.inv.length?' · остальное не влезло в лимит':''));renderApp(true);updBadges();save()};
 
@@ -9478,7 +9512,7 @@ function topDear(mk){if(tutOn())return'';const L=catalog().by[mk];let b=null,bp=
 // ================= 4.0: СКЛАД — СОРТИРОВКА, ВЫБОР, УДАЛЕНИЕ =================
 const STS=[['new','🕒 Новые'],['exp','💎 Дорогие'],['cheap','🪙 Дешёвые'],['prof','📈 Прибыль'],['q','📦 Больше штук']];
 const stSort=L=>{const k=S.set.sts||'new';if(k==='exp')return L.sort((a,b)=>mval(b)-mval(a));if(k==='cheap')return L.sort((a,b)=>mval(a)-mval(b));if(k==='prof')return L.sort((a,b)=>(mval(b)-b.cost)*b.q-(mval(a)-a.cost)*a.q);if(k==='q')return L.sort((a,b)=>b.q-a.q);return L.reverse()};
-const srcN=e=>e.src==='factory'?'свой бренд':e.src==='auction'?'аукцион':MK[e.src]?MK[e.src].n:'подарок';
+const srcN=e=>({factory:'свой бренд',auction:'аукцион',mkt:'маркет',flea:'барахолка',gz:'Гуанчжоу',trade:'обмен',custom:'мастерская'})[e.src]||(MK[e.src]?MK[e.src].n:'подарок');
 stockRender=function(){const L=stSort(S.inv.filter(e=>e.q>0)),units=L.reduce((a,e)=>a+e.q,0),cost=L.reduce((a,e)=>a+e.q*e.cost,0),val=L.reduce((a,e)=>a+e.q*mval(e),0),sel=ui.stSel,tut=tutOn();
  if(sel)for(const id of[...sel])if(!L.some(e=>e.id===id))sel.delete(id);
  const top=!sel&&L.length>1&&!tut?L.reduce((a,e)=>mval(e)>mval(a)?e:a,L[0]):null;
@@ -9488,7 +9522,7 @@ stockRender=function(){const L=stSort(S.inv.filter(e=>e.q>0)),units=L.reduce((a,
  ${L.length>1&&!tut?`<div class="chips srt4">${STS.map(([k,n])=>`<button class="chip ${(S.set.sts||'new')===k?'on':''}" data-a="stsort" data-v="${k}">${n}</button>`).join('')}</div>`:''}
  ${L.length?L.map(e=>{const it=IT[e.it],v=mval(e),pr=(v-e.cost)*e.q,on=sel&&sel.has(e.id);
   if(sel)return`<button class="sec inv inv4 pick ${on?'on':''}" data-a="stpick" data-id="${e.id}" id="iv_${e.id}"><div class="row"><span class="ck4">${on?'✓':''}</span><span class="th">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}${e.def?' <em class="st gone">брак</em>':''}</b><span class="mut">${esc(e.br)} · ${e.col} · ${e.q} шт.</span><span class="mut">рынок ${rub(v)}</span></span></div></button>`;
-  return`<div class="sec inv inv4 ${top===e?'best':''}" id="iv_${e.id}">${top===e?'<em class="bst4">💎 самая дорогая</em>':''}<div class="row"><span class="th v3t" data-a="v3see" data-id="${e.id}" role="button" aria-label="Рассмотреть вещь">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}${e.def?' <em class="st gone">брак</em>':''}</b><span class="mut">${esc(e.br)} · ${e.col} · ${srcN(e)}</span><span class="mut">${e.q} шт. · себест. ${rub(e.cost)} · рынок ${rub(v)}</span></span></div>${lcBtn(e)}
+  return`<div class="sec inv inv4 ${top===e?'best':''}" id="iv_${e.id}">${top===e?'<em class="bst4">💎 самая дорогая</em>':''}<div class="row"><span class="th v3t" data-a="v3see" data-id="${e.id}" role="button" aria-label="Рассмотреть вещь">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}${e.def?' <em class="st gone">брак</em>':''}</b><span class="mut">${esc(e.br)} · ${e.col} · ${srcN(e)}${e.cd?' · '+e.cd+'/10':''}</span><span class="mut">${e.q} шт. · себест. ${rub(e.cost)} · рынок ${rub(v)}</span></span></div>${lcBtn(e)}
   ${tut?'':`<div class="act4">${wearSlot(e.it)?`<button data-a="wear" data-id="${e.id}" aria-label="Надеть на персонажа">👕<small>Надеть</small></button>`:''}<button data-a="pawn" data-id="${e.id}" aria-label="Продать скупщику">💰<small>${rub(pawnP(e))}</small></button><button class="del4" data-a="stdel" data-id="${e.id}" aria-label="Удалить со склада">🗑<small>Удалить</small></button></div>`}
   <button class="btn w" data-a="open" data-app="avito" data-v="new2" data-id="${e.id}">Выставить на Авито · ${pr<0?'−':'+'}${rub(Math.abs(pr))}</button></div>`}).join(''):empty('Склад пуст. Посылки из Китая появятся здесь после доставки.')}${adSlot('stock')}`,
  foot:sel?`<div class="buyb selb4"><button class="btn g" data-a="stall">${sel.size===L.length?'Снять всё':'Выбрать всё'}</button><button class="btn" style="--a:#d22a1f" data-a="stdelm" ${sel.size?'':'disabled'}>🗑 Удалить${sel.size?' · '+sel.size:''}</button></div>`:''}};
@@ -9536,7 +9570,7 @@ ACT.autok=d=>{const A=autoS();A[d.k]=A[d.k]?0:1;snd('tick');auRe()};
 ACT.autopm=d=>{autoS().pm=d.k;snd('tick');auRe()};
 const autoCur=()=>ui.app==='avito'&&ui.stack.length?ui.stack[ui.stack.length-1]:null;
 function autoNext(){const A=autoS();if(!A.list||S.lst.filter(l=>l.st==='on').length>=maxL())return null;const c=autoCur(),L=S.inv.filter(e=>e.q>0&&e.id!==ui.f.phId&&!IT[e.it].cu&&!/^Винтаж/.test(e.br)&&!S.req.some(r=>!r.done&&!r.fail&&r.it===e.it)&&!(S.ct&&S.ct.act||[]).some(a=>a.it===e.it)&&!(c&&c.v==='new2'&&c.p.id===e.id)).sort((a,b)=>mval(b)-mval(a));if(A.keep)L.shift();return L[0]||null}
-function autoPut(e){const pr=Math.max(50,r10(mval(e)*autoK()));S.lst.unshift({id:uid(),t0:S.t,it:e.it,br:e.br,bm:e.bm,col:e.col,ch:e.ch,cm:e.cm,def:e.def,own:!!e.own,src:e.src,lc:e.lc,disc:!!e.def,cost:e.cost,q:e.q,res:0,sold:0,pr,v:0,boost:0,st:'on',d0:day()});S.st.listed++;S.inv.splice(S.inv.indexOf(e),1);autoLog('Выставил «'+IT[e.it].n+'» за '+rub(pr))}
+function autoPut(e){const pr=Math.max(50,r10(mval(e)*autoK()));S.lst.unshift({id:uid(),t0:S.t,it:e.it,br:e.br,bm:e.bm,col:e.col,ch:e.ch,cm:e.cm,def:e.def,own:!!e.own,src:e.src,lc:e.lc,cd:e.cd,disc:!!e.def,cost:e.cost,q:e.q,res:0,sold:0,pr,v:0,boost:0,st:'on',d0:day()});S.st.listed++;S.inv.splice(S.inv.indexOf(e),1);autoLog('Выставил «'+IT[e.it].n+'» за '+rub(pr))}
 // выбрать следующее дело: сначала заказы, потом вопросы, потом новые объявления
 function autoPlan(){const A=autoS(),cur=autoCur(),here=cur&&cur.v==='chat'?cur.p.id:0,free=c=>!c.typ&&c.id!==here&&lById(c.lid);let c;ui.rbJ=null;const J=(k,id,t)=>{ui.rbJ={k,id,t,at:Date.now()}};
  if(A.ship&&(c=S.ac.find(c=>c.st==='agr'&&free(c))))J('ship',c.id,'несёт посылку в ПВЗ');
@@ -9826,7 +9860,7 @@ const gpc=(A,j,i)=>dec(A[i][j]/wsum(A,j)*100,A[i][j]/wsum(A,j)<.01?1:0)+'%';
 
 // ---------- вкладки телеграма ----------
 const TICO={apps:sv(`<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8" ${st2}/>`)};
-const tgTabs=on=>{const T=TP(),u=Object.values(S.tg.u).reduce((a,b)=>a+b,0),f=muFree();return[['main','Чаты',ICO.chat,u],['apps','Приложения',TICO.apps,f?1:0],['me','Профиль',ICO.user,T.up?1:0]].map(([v,t,i,n])=>`<button class="${v===on?'on':''}" data-a="tab" data-v="${v}">${i}<span>${t}</span>${n?`<em class="tb">${n>99?'99+':n}</em>`:''}</button>`).join('')};
+const tgTabs=on=>{const T=TP(),u=Object.values(S.tg.u).reduce((a,b)=>a+b,0),f=muFree();return[['main','Чаты',ICO.chat,u],...(tmOn()?[['mkts','Маркеты',TICO.mkt,tmNew()]]:[]),['apps','Приложения',TICO.apps,f?1:0],['me','Профиль',ICO.user,T.up?1:0]].map(([v,t,i,n])=>`<button class="${v===on?'on':''}" data-a="tab" data-v="${v}">${i}<span>${t}</span>${n?`<em class="tb">${n>99?'99+':n}</em>`:''}</button>`).join('')};
 const TGV={};
 {const old=tgRender;tgRender=function(v,p){if(TGV[v]){const r=TGV[v](p);r.cls=(r.cls||'')+' tg4';return r}const r=old(v,p);if(v==='main'&&!tutOn()){r.tabs=tgTabs('main');const g=gfGet(TP().worn);r.head=`<b>Телеграм</b>${g?`<span class="gst">${gfArt(g)}</span>`:''}`}return r};
  APPS.tg.render=(v,p)=>tgRender(v,p);APPS.tg.after=v=>{if(TGA[v])TGA[v]()}}
@@ -10789,6 +10823,7 @@ const phArt=p=>!p?'':p.g&&GI[p.g.k]?`<span class="phg">${p.g.o?'<span class="gob
 function msgList(m,o){const out=[];let pd=null;m.forEach((x,i)=>{const d=Math.floor((x.ts||0)/DAY),n=m[i+1],pv=m[i-1],id=mId(x),me=x.f==='me';
   if(x.ts!=null&&d!==pd){pd=d;out.push(`<div class="m sys dts" data-mk="d${d}">${tgDay(x.ts)}</div>`)}
   if(o.div===i)out.push('<div class="m sys udiv" data-mk="ud">Непрочитанные сообщения</div>');
+  if(x.f==='sys'){out.push(`<div class="m sys" data-mk="${id}">${esc(x.t)}</div>`);return}
   const same=(a,b)=>a&&b&&a.f===b.f&&Math.abs((a.ts||0)-(b.ts||0))<90&&Math.floor((a.ts||0)/DAY)===Math.floor((b.ts||0)/DAY),st=!same(pv,x)||o.div===i,en=!same(x,n)||o.div===i+1,big=!x.ph&&!x.q&&/^\p{Extended_Pictographic}(\uFE0F|\u200D|\p{Extended_Pictographic}|\s){0,5}$/u.test(x.t),seen=m.slice(i+1).some(y=>y.f!=='me')||o.typ;
   out.push(`<div class="m ${me?'me':''} ${st?'m1':''} ${en?'m9':''} ${big?'bige':''} ${x.ph?'hasp':''} ${ui.mm===id?'act':''}" data-mk="${id}" data-a="tgm" data-id="${o.id}" data-m="${id}">${x.q?`<span class="mq">${esc(x.q)}</span>`:''}${phArt(x.ph)}${x.ph&&!x.tx?'':`<span class="mt">${esc(x.tx||x.t)}</span>`}<span class="tm">${x.ts!=null?hhmm(x.ts):''}${me?`<i class="ck2 ${seen?'on':''}">${seen?'✓✓':'✓'}</i>`:''}</span>${x.r?`<em class="mr">${x.r}</em>`:''}</div>`);
   if(ui.mm===id)out.push(`<div class="mmn ${me?'me':''}" data-mk="mmn"><p>${RCT.map(r=>`<button data-a="tgr" data-id="${o.id}" data-m="${id}" data-r="${r}" class="${x.r===r?'on':''}">${r}</button>`).join('')}</p><p><button data-a="tgrep" data-id="${o.id}" data-m="${id}">↩ Ответить</button><button data-a="tgcp" data-id="${o.id}" data-m="${id}">⧉ Скопировать</button></p></div>`)});return out.join('')}
@@ -10819,6 +10854,7 @@ const PHR={mom:['Ой, какая красота! Себе бы такое 🥰'
 ACT.tgats=d=>{const to=d.c||d.id,g=d.g&&gfGet(d.g),e=d.e&&S.inv.find(x=>x.id===d.e);shclose();if(!g&&!e)return;const n=g?gfN(g):IT[e.it].n,p=g?gfVal(g):mval(e),ph=g?{g:{k:g.k,m:g.m,b:g.b,s:g.s,n:g.n,o:g.o}}:{it:e.it,ch:e.ch};
  (S.tg.m[to]||(S.tg.m[to]=[])).push({f:'me',t:'📷 '+n,ph,ts:S.t,i:uid()});snd('pop');renderApp(true);ACT.chdn();if(TGC[to].ch)return;tgReply(to,()=>tgMsg(to,pick(PHR[to]||['Круто! 👍','Ничего себе']).replace('{n}',n).replace('{p}',rub(p))));save()};
 // кнопка «вниз», клавиатура не прячется после отправки
+for(const k of['wheel','touchmove'])document.addEventListener(k,()=>{ui.chS=0},{passive:true,capture:true});
 document.addEventListener('scroll',e=>{const b=e.target;if(!b.classList||!b.classList.contains('ab'))return;const c=b.parentNode.querySelector('.chdn');if(c)c.classList.toggle('on',b.scrollHeight-b.scrollTop-b.clientHeight>260)},true);
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.cin button,.emop button'))e.preventDefault()});
 {const old=back;back=function(){ui.mm=null;ui.tgEm=null;old()}}
@@ -11829,6 +11865,218 @@ const v3Soon=()=>{clearTimeout(ui.v3T);ui.v3T=setTimeout(()=>{try{V3.scan()}catc
 
 // склад: коснись картинки — вещь откроется крупно и объёмом
 ACT.v3see=d=>{const e=S.inv.find(x=>x.id===d.id);if(!e)return;const it=IT[e.it];snd('pop');sheet(`<div class="v3s"><div class="v3d v3big" style="--tc:${e.ch}">${isvg(it.s,e.ch)}</div><h3>${esc(it.n)}${e.def?' · брак':''}</h3><p class="mut">${esc(e.br)} · ${e.col} · ${e.q} шт. · рынок ≈ ${rub(mval(e))}</p><div class="v3sb"><button class="btn w" data-a="open" data-app="avito" data-v="new2" data-id="${e.id}">Выставить</button>${wearSlot(e.it)&&appOn('room')?`<button class="btn w g" data-a="wear" data-id="${e.id}">Примерить</button>`:''}</div></div>`)};
+// ================= 3.0: ТЕЛЕГРАМ-МАРКЕТЫ =================
+// Каналы, где люди продают свои вещи немного ниже рынка. Пишешь продавцу, спрашиваешь про состояние и чек, торгуешься и забираешь.
+// Можно и самому написать в маркет пост «Ищу» — тогда продавцы пишут первыми.
+const TMX={
+ y2k:['Ed Hardy','Von Dutch','Diesel','True Religion','Affliction','Miss Me','Rock Revival','JNCO','Juicy Couture','Hysteric Glamour','Tornado Mart','Energie','Southpole','Rocawear','FUBU','G-Unit','Ecko','Roberto Cavalli','Osiris','Heelys','Etnies','DC Shoes','PPFM','Goa','Semantic Design','Tete Homme','Roen','Ne-Net','Coogi','Desigual','Girbaud','Kipling','Supra','Dsquared2','Evisu','Baby Phat','Legenda','Kangol','Umbro'],
+ arc:['Undercover','If Six Was Nine','L.G.B.','20471120','Beauty:Beast','Number (N)ine','Julius','Rick Owens','Yohji Yamamoto','Issey Miyake','Comme des Garçons','Junya Watanabe','Mihara Yasuhiro','Maison Mihara','Maison Margiela','Raf Simons','Helmut Lang','Ann Demeulemeester','Guidi','Carol Christian Poell','Kapital','Share Spirit','Sacai','Visvim','Acronym','1017 ALYX 9SM','Craig Morrison','Hood By Air','Ne-Net','Tornado Mart','Hysteric Glamour','Our Legacy','Kiko Kostadinov','Neighborhood','WTAPS','Needles','Hyoma','Vivienne Westwood','Saint Michael','Enfants Riches Déprimés'],
+ str:['Supreme','BAPE','Stüssy','Off-White','Palace','Hellstar','Sp5der','Corteiz','Broken Planet','Trapstar','Essentials','Carhartt','Stone Island','C.P. Company','The North Face','Chrome Hearts','Cactus Jack','Drew House','Kith','Human Made','Billionaire Boys Club','Represent','Cole Buxton','Syna World','Minus Two','Denim Tears','Gallery Dept.','Palm Angels','Anti Social Social Club','Thrasher','OBEY','Dickies','Vetements','Hood By Air','Martine Rose','ERL','Wacko Maria','Eric Emanuel','Гоша Рубчинский','Спутник 1985','VOLCHOK','CODERED','Anteater','Y-3']};
+const TMK=[
+ {id:'tol',n:'Толкучка',e:'🧢',c:['#1f8bff','#12c4b4'],sub:48213,lv:2,d:'Всё подряд от обычных людей',f:i=>i.r<=34000},
+ {id:'snk',n:'Подошва',e:'👟',c:['#ff7a2f','#ff3565'],sub:31840,lv:3,d:'Только обувь, от кед до ботинок',f:i=>i.c==='Обувь'},
+ {id:'y2k',n:'Нулевые',e:'💿',c:['#ff4fd0','#7a55ff'],sub:22190,lv:5,d:'Стразы, вареные джинсы и ностальгия',f:i=>TMX.y2k.includes(i.b),g:i=>['Штаны','Платья','Футболки'].includes(i.c)},
+ {id:'str',n:'Дроп',e:'🔥',c:['#e2342b','#ff9a2f'],sub:64310,lv:6,d:'Стритвир и громкие релизы',f:i=>TMX.str.includes(i.b),g:i=>['Худи','Футболки','Штаны'].includes(i.c)},
+ {id:'bag',n:'Сумочная',e:'👜',c:['#b0683a','#e9b24a'],sub:19455,lv:7,d:'Сумки, рюкзаки, часы и украшения',f:i=>['Сумки','Аксессуары'].includes(i.c)},
+ {id:'arc',n:'Архив',e:'📼',c:['#2a2738','#7650e0'],sub:12670,lv:8,d:'Япония и редкие вещи прошлых лет',f:i=>TMX.arc.includes(i.b),g:i=>['Куртки','Свитеры','Рубашки'].includes(i.c)},
+ {id:'lux',n:'Закрытый клуб',e:'💎',c:['#12251f','#1f9d74'],sub:3120,lv:14,rp:10,d:'Дорогие вещи. Пускают только с репутацией',f:i=>i.b?i.r>=70000&&i.r<2e6:i.r>=9000}];
+const TMR=[[0,'Новенький'],[3,'Свой человек'],[8,'Постоянный'],[16,'Проверенный'],[30,'Легенда маркетов']];
+const TMC={10:1,9:.96,8:.9,7:.82},TMCN={10:'новая вещь, 10/10',9:'почти новая, 9/10',8:'есть следы носки, 8/10',7:'поношена, 7/10'};
+// характеры продавцов: f — до какой доли цены готов уступить, d — насколько ниже рынка ставит цену, pt — терпение
+const TMS={
+ ten:{nm:['Тёма','Ваня','Лёха','Дэн','Кирюха','Миха'],c:'#2f9bff',f:.88,d:[.08,.15],pt:4,
+  tx:['мне мал, носил пару раз. торг есть','коплю на комп, забирайте','мама сказала продать половину шкафа 😭','брал на день рождения, не мой стиль. кто первый написал, того и вещь'],
+  hi:['здарова! да, в наличии, спрашивай','йо, ещё тут','привет, да, пока не продал'],cd:['{c}/10. носил аккуратно, отвечаю','сост {c}/10, мама даже погладила'],pf:['чек есть, держи фото 📎','бирки на месте, всё скину'],np:['чека нет, это подарок был. могу видео снять'],sz:['{s}. мне уже мал','по сетке {s}, проверял'],
+  ok:['ладно, погнали за {p}','уговорил, {p} и забирай'],ct:['не, за {o} не могу. давай {p}?','эм, {p} и по рукам?'],no:['всё, {p} последняя, серьёзно','ниже {p} не скину, мне на комп копить'],lo:['за {o}?? 😭 это грабёж','за столько я сам у себя куплю'],dl:['отправлю сразу, как оплатишь. дома сижу'],tr:['не, обмен не нужен, нужны деньги на комп'],th:['не за что, бро','обращайся'],ot:['я только по вещи могу сказать, спрашивай','ща, у меня катка. так берёшь?','лучше глянь фотки, там всё видно'],
+  bk:['ок, держу за тобой 4 часа. как платишь?'],sn:['отправил! курьер уже едет 🛵'],gv:['спс за покупку, ты лучший 🤝'],go:['сорян, уже забрали','всё, продал, кто-то быстрее написал'],wt:['здарова, по твоему посту. есть {n}, {c}/10, размер {s}. отдам за {p}']},
+ arh:{nm:['Аглая','Мирон','Есения','Лев','Агата'],c:'#7a55d8',f:.94,d:[.05,.1],pt:3,
+  tx:['Вещь из личного архива. Замеры и бирки пришлю по запросу.','Хранилась в чехле, на свету не лежала.','Редкий сезон, второго такого не найдёте.','Освобождаю место в гардеробной. Без спешки.'],
+  hi:['Добрый день. Да, вещь в наличии.','Здравствуйте! Ещё не продана, спрашивайте.'],cd:['Состояние {c}/10. Все нюансы видны на фото.','{c}/10, оценка честная, с запасом.'],pf:['Да, сохранились чек и бирка. Фото прикладываю 📎','Подлинность подтверждена, документы есть.'],np:['Чека, к сожалению, нет: вещь куплена с рук. Бирки сниму крупно.'],sz:['Размер {s}. Точные замеры пришлю в сантиметрах.'],
+  ok:['Хорошо, {p}. Договорились.','Пусть будет {p}, вижу, что вещь вам нужна.'],ct:['Для такой вещи {o} мало. Предлагаю {p}.','Могу уступить до {p}.'],no:['{p} — окончательная цена.','Ниже {p} не обсуждаю.'],lo:['{o}? Боюсь, вы ошиблись нулём.','За {o} я лучше оставлю вещь себе.'],dl:['Упакую в бумагу и коробку, отправлю в день оплаты.'],tr:['Обмен не рассматриваю.'],th:['И вам спасибо.','Приятно иметь дело.'],ot:['Спрашивайте о вещи, с радостью отвечу.','Давайте всё же о вещи.'],
+  bk:['Хорошо, бронирую на 4 часа. Как удобнее оплатить?'],sn:['Отправление передано курьеру. Спасибо за доверие.'],gv:['Носите с удовольствием. Ваш отзыв очень поможет.'],go:['Извините, вещь уже продана.'],wt:['Здравствуйте! По вашему посту: есть {n}, состояние {c}/10, размер {s}. Цена {p}.']},
+ biz:{nm:['Макс','Руслан','Стас','Артём','Эдик'],c:'#2a8f5a',f:.92,d:[.07,.13],pt:3,
+  tx:['Цена адекватная, вопросы в лс. Бронь по предоплате.','В наличии одна. Кто думает, тот не носит.','Отдаю ниже рынка, нужен оборот.','Сразу говорю: торг есть, но в пределах разумного.'],
+  hi:['Да, актуально. Берёшь?','На связи. В наличии одна штука.'],cd:['{c}/10, всё по факту.','Состояние {c}/10, минусы не прячу.'],pf:['Чек есть, без него не работаю 📎','Бирки, чек, всё как положено.'],np:['Без чека. Поэтому и цена такая.'],sz:['{s}, в размер.'],
+  ok:['По рукам, {p}.','Окей, {p}, только быстро.'],ct:['{o} не пойдёт. {p}.','Давай по-деловому: {p}.'],no:['{p}, и точка. Мне ещё заработать надо.','{p}. Следующий уже пишет.'],lo:['{o}? Это даже закупку не бьёт.','Смешно. Давай серьёзно.'],dl:['Курьер выезжает сразу после оплаты.'],tr:['Обмен? У меня склад и так полный.'],th:['Давай, удачи в продажах.','На связи.'],ot:['По делу давай.','Время — деньги. Берёшь или думаешь?'],
+  bk:['Принял, держу 4 часа. Карта или безопасная сделка?'],sn:['Отправил. Проверяй, как приедет.'],gv:['Работаем дальше 🤝 Отзыв не забудь.'],go:['Ушла. Говорил же, думать некогда.'],wt:['Привет, по твоему посту. {n}, {c}/10, {s}. Отдам за {p}, ниже рынка.']},
+ mom:{nm:['Мама Серёжи','Мама Кати','Тётя Люба','Мама Дениса'],c:'#d6558f',f:.85,d:[.1,.17],pt:5,
+  tx:['Сынок вырос, носить некому. Чистое, выстирано и поглажено.','Продаю дочкины вещи, она не знает) Шучу, знает.','Отдам в хорошие руки. Торг уместен, я женщина добрая.','Внучка подарила, а мне такое куда? Молодёжное слишком.'],
+  hi:['Здравствуйте! Да-да, ещё есть.','Добрый день, милый человек! В наличии.'],cd:['Состояние {c}/10, я всё сама стирала на деликатном.','На {c} из 10. Пуговки все на месте!'],pf:['Чек нашла в шкатулке, представляете? Фото шлю 📎','И бирочка есть, и чек, всё храним.'],np:['Чека нет, миленькие, кто ж их хранит.'],sz:['Размер {s}. На моего сидело отлично, пока не вырос.'],
+  ok:['Ну хорошо, берите за {p}, носите на здоровье!','Уговорили! {p}.'],ct:['Ой, {o} маловато. Давайте {p}?','Мне бы хоть {p}, это ж вещь!'],no:['Нет-нет, {p}, дешевле обидно.','{p}, и печенье в подарок 🍪'],lo:['{o}? Да я за столько тряпку для пола не отдам!','Побойтесь бога, {o}…'],dl:['Сын отнесёт курьеру, как с тренировки придёт.'],tr:['Обмен? У нас и так шкаф не закрывается.'],th:['Дай бог здоровья!','И вам хорошего дня, кушайте вовремя.'],ot:['Я не очень поняла, вы про вещь спросите.','Ой, у меня пирог, минутку… Так берёте?'],
+  bk:['Отложила для вас до вечера! А как платить, подскажите?'],sn:['Отправили! Положила сверху шоколадку 🍫'],gv:['Носите на здоровье! Я за вас рада ❤️'],go:['Ой, уже забрала одна девушка. Не расстраивайтесь!'],wt:['Здравствуйте! Увидела, что вы ищете. У нас есть {n}, размер {s}, на {c} из 10. Отдам за {p}.']},
+ fst:{nm:['Влад','Инна','Костя','Рита','Слава'],c:'#e2571e',f:.86,d:[.12,.18],pt:3,
+  tx:['СРОЧНО! Завтра уезжаю, в чемодан не влезает.','Нужны деньги до вечера, поэтому такая цена.','Переезд. Всё, что не продам, останется хозяйке квартиры.','Билеты горят, чемодан не закрывается. Забирайте!'],
+  hi:['Да! В наличии! Берёте?','Есть, есть! Только решайте быстрее.'],cd:['{c}/10, честно. Фото свежие, снято сегодня.'],pf:['Чек есть, сфотографировать успею 📎'],np:['Чек уже в какой-то коробке, а коробок сорок.'],sz:['{s}. Точно {s}, на бирке смотрю.'],
+  ok:['Идёт, {p}! Мне бежать.','{p}, договорились, только сейчас!'],ct:['{o} совсем мало. {p}, и заберите уже!','Давайте {p}, у меня такси внизу.'],no:['{p}, ниже никак, мне на билет.'],lo:['{o}? Мне легче соседу подарить!'],dl:['Отправлю прямо сейчас, курьер рядом.'],tr:['Какой обмен, у меня чемодан трещит!'],th:['Спасибо вам, выручили!'],ot:['Не успеваю читать, вы берёте?','Коротко, пожалуйста, я пакую вещи!'],
+  bk:['Держу! Но быстро, пожалуйста. Как платите?'],sn:['Курьер забрал! Всё, я в аэропорт ✈️'],gv:['Спасибо! Пишу уже из самолёта ✈️'],go:['Всё, забрали пять минут назад!'],wt:['Привет! Вы ищете, а у меня переезд. {n}, {s}, {c}/10. Заберите за {p}!']},
+ qt:{nm:['Игорь','Оля','Юра','Нина','Захар'],c:'#59657a',f:.9,d:[.07,.13],pt:3,
+  tx:['Продам. Всё на фото.','Одна штука. Пишите.','Надоело. Продаю.'],
+  hi:['Да.','В наличии.'],cd:['{c}/10.'],pf:['Есть 📎','Чек есть. Вот 📎'],np:['Чека нет.'],sz:['{s}.'],ok:['Ок. {p}.','Хорошо.'],ct:['{p}.','Мало. {p}.'],no:['{p}. Всё.','Нет. {p}.'],lo:['Нет.','🙂'],dl:['Курьером.'],tr:['Нет.'],th:['Угу.','И вам.'],ot:['…','Не понял вопрос.','Да? Нет? Берёте?'],bk:['Держу. Оплата?'],sn:['Отправлено.'],gv:['Хорошо.'],go:['Продано.'],wt:['Есть {n}. {c}/10. {s}. {p}.']},
+ vnt:{nm:['Соня','Лика','Ульяна','Маруся','Вера'],c:'#e0629a',f:.92,d:[.07,.13],pt:4,
+  tx:['ищу новый дом для любимой вещички ✨','столько воспоминаний, но пора отпустить 🌸','носила на концерт и один раз на свидание 🎀','моя прелесть, отдаю только хорошему человеку ✨'],
+  hi:['приветик! да, ещё у меня ✨','хаай, в наличии 🌸'],cd:['{c}/10, берегла как могла 🥺','состояние {c}/10, пахнет лавандой 🌿'],pf:['чек и бирочки сохранила ✨ держи 📎'],np:['чека нет, но могу снять видео со всех сторон 🎀'],sz:['размерчик {s} 🌷'],
+  ok:['ладно, {p}, только носи с любовью ✨','хорошо, {p} 🥺'],ct:['{o} мне грустно… может {p}? 🌸','давай {p}, и я положу наклейки ✨'],no:['{p}, правда не могу меньше 🥺'],lo:['за {o}? она же обидится 😢'],dl:['упакую красиво и сразу отправлю 🎀'],tr:['обмен не хочу, шкаф уже плачет 😅'],th:['обнимаю ✨','хорошего дня 🌸'],ot:['хихи, давай лучше про вещичку','не поняла, но ты милый человек ✨'],
+  bk:['отложила для тебя на 4 часа 🌸 как оплатишь?'],sn:['отправила! внутри открытка 💌'],gv:['ура, она в хороших руках ✨'],go:['ой, её уже забрали 😢'],wt:['приветик! у меня есть {n}, размер {s}, {c}/10. отдам за {p} ✨']},
+ col:{nm:['Герман','Платон','Савелий','Илларион'],c:'#5a4632',f:.94,d:[.05,.1],pt:3,
+  tx:['Отдаю дубль из коллекции.','Вещь с историей. Ценителю, не перекупу.','Три года в витрине. Пора найти нового хозяина.'],
+  hi:['Добрый день. Да, экземпляр у меня.','Приветствую. В наличии.'],cd:['{c}/10 по моей шкале, а она строгая.'],pf:['Провенанс полный: чек, бирка, коробка 📎'],np:['Чек утрачен. Но я ручаюсь за вещь.'],sz:['Размер {s}, снято лекалом.'],ok:['{p}. Вижу, вы понимаете толк.'],ct:['{o}? Предлагаю {p}.'],no:['{p}. Торг окончен.'],lo:['{o} — это цена вешалки.'],dl:['Упакую как для музея.'],tr:['Обмен только на вещь мечты. Такой у вас нет.'],th:['Честь имею.'],ot:['Вернёмся к экземпляру.','Любопытно, но речь о вещи.'],bk:['Резервирую на 4 часа. Способ оплаты?'],sn:['Экземпляр в пути. Берегите его.'],gv:['Рад, что вещь попала к вам.'],go:['Экземпляр ушёл в другую коллекцию.'],wt:['Приветствую. По вашему запросу: {n}, {c}/10, размер {s}. Готов уступить за {p}.']},
+ scm:{nm:['user_83125','Outlet 24','Оригинал 100%','Распродажа!!!','sale_shop'],c:'#8b93a3',f:.9,d:[.42,.55],pt:6,
+  tx:['ТОЛЬКО СЕГОДНЯ!!! распродажа склада, осталась 1 шт!!','Новое с биркой, цена ниже рынка в 2 раза!! успей','Закрываем магазин, всё по себестоимости!!!'],
+  hi:['да да в наличии!! берите быстрее, ещё трое пишут','здравствуйте!! последняя осталась!!'],cd:['новое!! 10/10!! 100% идеал'],pf:['чек потерялся, но это оригинал, честное слово!!'],np:['чек потерялся, но это оригинал, честное слово!!'],sz:['любой размер есть!! какой вам надо?'],ok:['да хорошо {p} только переводите сейчас!!'],ct:['{p} и переводите прямо сейчас!!'],no:['{p} последняя цена!! переводите'],lo:['ну ладно {p}!! только быстро'],dl:['отправлю через 5 минут после перевода!!'],tr:['не, только перевод!!'],th:['ждём перевод!!'],ot:['вы переводить будете??','быстрее решайте, ещё трое ждут!!'],
+  bk:['отлично!! переводите на карту и сразу отправлю'],sn:['деньги пришли, отправляю!!'],gv:[''],go:['продано!!'],wt:[''],
+  sf:['не, безопасную сделку не делаю, там комиссия!! только перевод на карту','зачем безопасная?? я честный человек!! переводите на карту']}};
+const TMSK={x:['Могу отдать за {p}','Давай {p}, это уже со скидкой'],ten:['ну могу до {p} скинуть','давай {p}, норм?'],mom:['Ну, {p}, по-человечески. Берёте?'],qt:['{p}.'],arh:['Уступлю до {p}.'],col:['Из уважения: {p}.'],scm:['{p}!! только сейчас!!'],vnt:['могу {p}, только для тебя ✨'],fst:['{p}, и забирайте скорее!']};
+const TMCM=[['Паша','Размер?'],['Ксю','🔥🔥🔥'],['Никита','Забрал бы, но зарплата через неделю 😭'],['Настя','Отложите до пятницы!'],['Глеб','Пруфы есть?'],['Марк','Дороговато, но красиво'],['Алина','Хочу хочу хочу'],['Витя','Торг есть?'],['Жора Шустрый','Был бы мой размер, уже бы продавал 😏'],['Даша','Всю жизнь такое ищу'],['Ренат','Ап'],['Полина','Почему у меня никогда нет денег в нужный момент'],['Гоша','Поверьте, на фото хуже, чем вживую'],['Яна','❤️']];
+const TMOK=['Вторая покупка тут, всё чётко 🤝','Продавцу доверяю','Отправка быстрая, проверено'],TMBD=['Осторожно, ноль отзывов','Странная цена. Требуйте безопасную сделку','Аккаунту один день, ребят…'];
+const tmBy=id=>TMK.find(m=>m.id===id);
+const tmS=()=>{let X=S.mkt;if(!X||typeof X!=='object'||Array.isArray(X))X=S.mkt={};for(const k of['p','c','rp','al','sn','w','o'])if(!X[k]||typeof X[k]!=='object')X[k]={};return X};
+const tmOn=()=>!!S&&!tutOn()&&S.lvl>=2;
+const tmRp=()=>Object.values(tmS().rp).reduce((a,b)=>a+(+b||0),0);
+const tmTr=()=>{const r=tmRp();let i=0;while(TMR[i+1]&&r>=TMR[i+1][0])i++;return i};
+const tmOpen=m=>S.lvl>=m.lv&&(!m.rp||tmRp()>=m.rp);
+const tmR=v=>v>=100000?Math.round(v/500)*500:v>=10000?Math.round(v/100)*100:v>=2000?Math.round(v/50)*50:r10(v);
+const tmP=x=>tmR(x.p*(1-tmTr()*.01));
+const tmPl={};
+const tmPool=m=>{if(tmPl[m.id])return tmPl[m.id];const ok=i=>!i.own&&!i.cu&&!i.s2&&i.c!=='Бредовое';let L=ITEMS.filter(i=>ok(i)&&m.f(i));if(L.length<8)L=ITEMS.filter(i=>ok(i)&&(m.g||(()=>1))(i));return tmPl[m.id]=L.sort((a,b)=>a.r-b.r)};
+const tmCap=()=>9000+S.lvl*S.lvl*260+S.lvl*1800;
+const tmSz=it=>{const s=it.s.split('|')[0];return it.c==='Обувь'?String(rint(36,45)):it.c==='Штаны'&&s!=='skirt'?'W'+rint(28,36):['Сумки','Аксессуары'].includes(it.c)?'':pick(['XS','S','S','M','M','L','L','XL','XXL'])};
+// новое объявление. o: {b бренд, c категория, mx бюджет, w: ответ на «Ищу»}
+function tmGen(m,at,o={}){const cap=tmCap(),P=tmPool(m);let L=P.filter(i=>i.r<=cap&&(!o.b||i.b===o.b)&&(!o.c||i.c===o.c)&&(!o.mx||i.r<=o.mx*1.1));if(!L.length&&(o.b||o.c))L=P.filter(i=>(!o.b||i.b===o.b)&&(!o.c||i.c===o.c)).slice(0,4);if(L.length<(o.w?1:5))L=P.slice(0,8);
+ const now=(tmS().p[m.id]||[]).map(x=>x.it);if(!o.w){const F=L.filter(i=>!now.includes(i.id));if(F.length>3)L=F}
+ const it=pick(L),c=colFor(it,R),b=brFor(it,R()<.3,R),bad=!o.w&&S.lvl>=3&&R()<.1,ps=bad?'scm':pick(m.id==='arc'||m.id==='lux'?['arh','arh','col','col','vnt','biz','qt']:m.id==='bag'?['vnt','mom','arh','biz','fst','qt']:['ten','ten','biz','mom','fst','qt','vnt','arh']),P0=TMS[ps],cd=bad?10:pick([10,10,9,9,9,8,8,7]),v=mval({it:it.id,bm:b.m,cm:c.m*TMC[cd]}),d=P0.d[0]+R()*(P0.d[1]-P0.d[0]),p=tmR(v*(1-d*(o.w?.75:1))),dl=bad?0:rint(1,140);
+ return{id:uid(),m:m.id,it:it.id,br:b.n,bm:b.m,ci:COL.indexOf(c),cd,sz:tmSz(it),p,fl:Math.min(p,tmR(p*(P0.f+R()*.05))),v,ps,nm:tmNm(P0),dl,ag:bad?'1 день':dl>40?tmYr(rint(2,6)):tmMo(rint(2,11)),rt:bad?'':dec(4.6+R()*.4,1),pf:!bad&&R()<.42?1:0,fk:bad?1:0,at,ex:at+Math.round((bad?900:rint(200,1000))*(d>.14&&!bad?.7:1)),h:rint(1,40),w:rint(60,900),tx:Math.floor(R()*P0.tx.length),bg:rint(0,5),rt2:rint(-7,7),st:0,cm:tmCom(bad,dl)}}
+const tmYr=n=>n+' '+pl(n,['год','года','лет']),tmMo=n=>n+' '+pl(n,['месяц','месяца','месяцев']);
+// имена не повторяются, чтобы в чатах не было двух одинаковых
+const tmNm=P=>{const B=new Set(Object.values(tmS().c).map(c=>c.nm)),L=P.nm.filter(n=>!B.has(n));return L.length?pick(L):pick(P.nm)+' '+pick('АБВГДКЛМНПРСТ'.split(''))+'.'};
+const tmCom=(bad,dl)=>{const L=TMCM.slice().sort(()=>R()-.5).slice(0,rint(0,3)).map(x=>[x[0],x[1]]);if(bad&&R()<.75)L.unshift([pick(['Глеб','Настя','Марк']),pick(TMBD)]);else if(!bad&&dl>60&&R()<.5)L.unshift([pick(['Паша','Ксю','Яна']),pick(TMOK)]);return L};
+const tmCol=x=>COL[x.ci]||COL[0];
+const tmPic=(x,z='m')=>`<svg viewBox="-6 -6 112 112" class="tmi" aria-hidden="true">${GXE.g(IT[x.it].s,tmCol(x).h,z)}</svg>`;
+const tmKid='k';// переписки с продавцами живут среди обычных чатов: S.tg.m['k'+id]
+const tmC=id=>{const c=tmS().c[String(id).slice(1)];return id&&id[0]===tmKid&&c?c:null};
+function tmTgc(){const X=tmS();for(const k in TGC)if(TGC[k].tm&&!X.c[k.slice(1)])delete TGC[k];for(const id in X.c){const c=X.c[id],m=tmBy(c.m)||TMK[0],P=TMS[c.ps]||TMS.qt,g=c.st==='lost'||c.st==='ban';TGC[tmKid+id]={n:g?'Удалённый аккаунт':c.nm,s:g?'аккаунт удалён':c.fk?'0 сделок · в маркете '+c.ag:'★ '+c.rt+' · '+c.dl+' '+pl(c.dl,['сделка','сделки','сделок'])+' · '+m.n,c:g?'#8b93a3':P.c,i:g?'👻':esc(c.nm[0]),tm:1}}}
+const tmFill=(t,c,o)=>t.replace(/\{n\}/g,IT[c.it].n).replace(/\{c\}/g,c.cd).replace(/\{s\}/g,c.sz||'один размер').replace(/\{p\}/g,rub(c.p)).replace(/\{o\}/g,o?rub(o):'');
+const tmT=(c,k,o)=>tmFill(pick((TMS[c.ps]||TMS.qt)[k]||['…']),c,o);
+const tmPost=c=>(tmS().p[c.m]||[]).find(x=>x.id===c.id);
+// ---------- переписка ----------
+function tmNewC(x,w){const X=tmS(),c={id:x.id,m:x.m,it:x.it,br:x.br,bm:x.bm,ci:x.ci,cd:x.cd,sz:x.sz,p:tmP(x),p0:tmP(x),fl:Math.min(tmP(x),x.fl),v:x.v,ps:x.ps,nm:x.nm,dl:x.dl,ag:x.ag,rt:x.rt,pf:x.pf,fk:x.fk,st:'t',pt:TMS[x.ps].pt+(tmTr()>2?1:0),k:{},t:S.t,w:w?1:0};X.c[c.id]=c;tmTrim();tmTgc();const id=tmKid+c.id;S.tg.m[id]=S.tg.m[id]||[];return c}
+// старые закрытые переписки убираем, чтобы список чатов не разрастался
+function tmDrop(id){const X=tmS(),k=tmKid+id;delete X.c[id];delete S.tg.m[k];delete S.tg.q[k];delete S.tg.u[k];delete TGC[k];S.nc=(S.nc||[]).filter(n=>!(n.go&&n.go.id===k))}
+function tmTrim(){const X=tmS(),L=Object.values(X.c).sort((a,b)=>a.t-b.t),shut=c=>['done','lost','ban','gone'].includes(c.st);for(const c of L)if(shut(c)&&S.t-c.t>2*DAY&&!viewing('tg','chat',tmKid+c.id))tmDrop(c.id);let n=Object.keys(X.c).length;for(const c of L){if(n<=14)break;if(X.c[c.id]&&c.st!=='way'&&(shut(c)||S.t-c.t>DAY)&&!viewing('tg','chat',tmKid+c.id)){tmDrop(c.id);n--}}}
+// подсказки-ответы под чатом
+function tmQ(c){const id=tmKid+c.id,o=[],a=[],add=(t,x)=>{o.push(t);a.push(x)};if(c.st==='t'){if(!c.k.hi&&!c.w)add('Привет! Ещё в наличии?',['hi']);if(!c.k.cd)add('Какое состояние?',['cd']);if(!c.k.pf)add('Есть чек или бирки?',['pf']);if(!c.ng&&c.pt>0){const x=tmR(c.p*(c.hn?.96:.93));if(x<c.p)add('Отдашь за '+rub(x)+'?',['hg',x])}add('Беру за '+rub(c.p),['buy'])}
+ else if(c.st==='bk'){add('🛡 Безопасная сделка · '+rub(tmSafe(c)),['pay',1]);add('💳 Перевод на карту · '+rub(c.p),['pay',0]);add('Я пас',['no'])}
+ else if(c.st==='done'&&!c.rv)add('Всё супер! ⭐⭐⭐⭐⭐',['rev']);
+ if(o.length){S.tg.q[id]={k:'mk',o};c.o=a}else{delete S.tg.q[id];delete c.o}}
+const tmSafe=c=>tmR(c.p*1.03);
+const tmSys=(c,t)=>{const id=tmKid+c.id,m=S.tg.m[id]||(S.tg.m[id]=[]);m.push({f:'sys',t,ts:S.t,i:uid()})};
+// ответ продавца приходит не сразу: он печатает
+function tmTalk(c,a,x){const id=tmKid+c.id;c.t=S.t;c.pd={a,x,t:S.t};ui.tgTyp=id;if(viewing('tg','chat',id))renderApp(true);const w=c;setTimeout(()=>{if(ui.tgTyp===id)ui.tgTyp=null;if(S&&tmS().c[w.id]===w)tmAns(w)},700+R()*(c.ps==='mom'?1900:c.ps==='qt'?700:1100));save()}
+function tmAns(c){const P=c.pd;if(!P)return;delete c.pd;const id=tmKid+c.id,{a,x}=P,say=(...L)=>{for(const t of L)if(t)tgMsg(id,t)};
+ if(c.st==='gone'||c.st==='lost'||c.st==='ban')return;
+ if(c.st==='way'||c.st==='done'){if(a==='rev'){c.rv=1;tmRep(c.m,1);addXP(20);say(tmT(c,'gv'));toast('Репутация в маркетах +1')}else say(a==='th'?tmT(c,'th'):c.st==='way'?tmT(c,'dl'):tmT(c,'ot'));tmQ(c);return tmShow(id)}
+ const post=tmPost(c);if(post&&post.st===2){c.st='gone';say(tmT(c,'go'));tmQ(c);return tmShow(id)}
+ c.k.hi=1;
+ if(a==='hi')say(tmT(c,'hi'));
+ else if(a==='cd'){c.k.cd=1;say(tmT(c,'cd'))}
+ else if(a==='pf'){c.k.pf=1;say(tmT(c,c.pf?'pf':'np'))}
+ else if(a==='sz')say(c.sz||c.fk?tmT(c,'sz'):'Тут размер один, подойдёт всем');
+ else if(a==='dl')say(tmT(c,'dl'));else if(a==='tr')say(tmT(c,'tr'));else if(a==='th')say(tmT(c,'th'));
+ else if(a==='hg')tmHag(c,x,say);
+ else if(a==='buy'){c.st='bk';c.hd=S.t+240;say(tmT(c,'bk'));if((S.mkt.tp|0)<3){S.mkt.tp=(S.mkt.tp|0)+1;tmSys(c,'🛡 Безопасная сделка: площадка держит деньги, пока вещь не приедет. Комиссия 3%. Перевод на карту быстрее, но вернуть его уже нельзя')}}
+ else if(a==='sf'){c.st='t';c.k.sf=1;say(pick(TMS.scm.sf));tmSys(c,'Продавец отказался от безопасной сделки. Подумай, стоит ли рисковать')}
+ else if(a==='no'){c.st='t';c.hd=0;say(tmT(c,'no'));if(S.mkt.nd===day())tmRep(c.m,-1);else S.mkt.nd=day()}
+ else say(tmT(c,'ot'));
+ tmQ(c);tmShow(id)}
+const tmShow=id=>{if(viewing('tg','chat',id))renderApp(true);updBadges();save()};
+function tmHag(c,x,say){const fl=Math.max(1,tmR(c.fl*(1-bns('hag')*.35)));c.hn=(c.hn|0)+1;if(!x){x=tmR(c.p*.95);if(c.ng||c.pt<1)return say(tmT(c,'no'));if(x>=fl){c.p=x;c.pt--;return say(tmFill(pick(TMSK[c.ps]||TMSK.x),c))}return say(tmT(c,'no'))}
+ if(x>=c.p){return say(tmT(c,'ok'))}
+ if(x>=fl){c.p=x;if(c.p-fl<c.p*.015)c.ng=1;S.st.mkh=(S.st.mkh|0)+1;addXP(4);return say(tmT(c,'ok'))}
+ c.pt-=x<c.v*.5?2:1;if(c.pt<=0){c.ng=1;return say(tmT(c,'no'))}
+ if(x<c.v*.5)return say(tmT(c,'lo',x));
+ const n=Math.max(fl,tmR((x+c.p*2)/3));if(n<c.p){c.p=n;say(tmT(c,'ct',x))}else{c.ng=1;say(tmT(c,'no'))}}
+// цена или вопрос из свободного текста
+const TMI=[['buy',/беру|бер[её]м|забира|куплю|покупаю|оформля|оплач|согла|по рукам|договор/],['pf',/пруф|чек|бирк|ориг|подлин|легит|подделк|реплик|паль/],['cd',/сост|дефект|пятн|дыр|зат[её]рт|изъян|носил/],['sz',/размер|замер|маломер|большемер|длин|стельк|сантим/],['dl',/доставк|отправ|сдэк|почт|самовыв|встреч|город|курьер/],['tr',/обмен|трейд|меня[юе]/],['hg',/торг|скин|дешев|скидк|уступ|минус|подвин|сбавь/],['hi',/налич|актуал|прода[нл]|привет|здрав|здаров|хай|добр|есть|йо/],['th',/спасиб|благодар|пасиб|пока|удач/]];
+const tmNum=s=>{const m=String(s).replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g,'$1').match(/(\d+(?:[.,]\d+)?)\s*(к|k|тыс|т\.?р|тр)?/i);if(!m)return 0;return Math.round(parseFloat(m[1].replace(',','.'))*(m[2]?1000:1))};
+function tmParse(t,c){const s=nkey(t),n=tmNum(s),nm=n>=c.v*.08&&n<=c.v*4?n:0,buy=/беру|забира|куплю|по рукам|договор/.test(s);if(nm)return buy&&nm>=c.p?['buy']:['hg',tmR(nm)];for(const[k,re]of TMI)if(re.test(s))return[k];return['ot']}
+function tmAct(c,a,x){if(c.st==='bk'&&a!=='pay'&&a!=='no'){if(a==='buy'){tmQ(c);return renderApp(true)}if(a==='hg'){c.st='t'}}
+ if(a==='pay')return tmPay(c,x);if(c.st==='t'&&a==='buy'&&c.pd)return;tmTalk(c,a,x)}
+TGQ.mk=(id,i)=>{const c=tmC(id);if(!c)return;const o=(c.o||[])[i];if(!o)return tmQ(c);tmAct(c,o[0],o[1])};
+{const old=ACT.tgsend;ACT.tgsend=(d,f)=>{const c=tmC(d.id);if(!c)return old(d,f);const i=f.querySelector('input'),t=i.value.trim().slice(0,400);if(!t)return;i.value='';tgMe(d.id,t);if(['gone','lost','ban'].includes(c.st)||c.pd)return;const[a,x]=tmParse(t,c);tmAct(c,a,x)}}
+function tmPay(c,safe){const id=tmKid+c.id,p=safe?tmSafe(c):c.p,post=tmPost(c);if(c.st!=='bk'||c.pd)return;if(S.money<p){toast('Не хватает '+rub(p-S.money));tmQ(c);return tmShow(id)}
+ if(safe&&c.fk)return tmTalk(c,'sf');
+ S.money-=p;tx(-p,'Маркет: '+IT[c.it].n);c.st='way';c.pp=p;c.sf=safe?1:0;c.t0=S.t;c.eta=S.t+(safe?rint(230,420):rint(110,240));c.t=S.t;if(post)post.st=3;snd('coin');tmQ(c);ui.tgTyp=id;tmShow(id);
+ setTimeout(()=>{if(ui.tgTyp===id)ui.tgTyp=null;if(!S||tmS().c[c.id]!==c)return;tgMsg(id,tmT(c,'sn'));tmShow(id)},1000+R()*900)}
+const tmRep=(m,n)=>{const r=tmS().rp,o=tmTr();r[m]=Math.max(0,(r[m]|0)+n);const t=tmTr();if(t>o)setTimeout(()=>{if(S)notify('tg','Репутация выросла',`Теперь ты «${TMR[t][1]}». Скидка своим ${t}%`,{v:'mkts'})},600)};
+// посылка доехала
+function tmGot(c){const id=tmKid+c.id,it=IT[c.it],k=tmCol(c);if(c.fk){c.st='lost';tmTgc();tmSys(c,'Пользователь удалил аккаунт. Деньги ушли, вещи не будет');tmSys(c,'Как не попасться: 0 сделок, цена вдвое ниже рынка и отказ от безопасной сделки — почти всегда обман');S.st.mkl=(S.st.mkl|0)+1;S.tg.u[id]=(S.tg.u[id]||0)+1;notify('tg','Тебя обманули','Продавец из маркета удалил аккаунт',{v:'chat',id});snd('bad');tmQ(c);return}
+ c.st='done';c.t=S.t;addInv({it:c.it,br:c.br,bm:c.bm,col:k.n,ch:k.h,cm:k.m*TMC[c.cd],cost:c.pp,q:1,src:'mkt',def:false,...(c.pf?{lc:1}:{}),cd:c.cd});S.st.mkb=(S.st.mkb|0)+1;tmRep(c.m,1);addXP(12+Math.min(60,Math.round(c.v/1500)));tmSys(c,'📦 '+it.n+' уже на складе'+(c.pf?'. Чек подлинный: цена на Авито выше на 12%':''));notify('stock','Посылка из маркета',it.n+' на складе',{v:'main'});tmQ(c);tmShow(id)}
+// ---------- жизнь каналов ----------
+function tmHour(h){if(!tmOn())return;const X=tmS();
+ if(!X.hi){X.hi=1;setTimeout(()=>{if(S)tgMsg('bro','Бро, подключил тебя к маркетам 🔥 В Телеграме теперь вкладка «Маркеты»: люди сливают свои вещи чуть ниже рынка. Кто первый написал, тот и забрал!')},2500)}
+ for(const m of TMK){if(!tmOpen(m))continue;const nw=!X.p[m.id];if(nw){X.p[m.id]=[];for(let i=0;i<5;i++)X.p[m.id].push(tmGen(m,S.t-i*rint(40,110)));if(!X.o[m.id]){X.o[m.id]=1;if(Object.keys(X.o).length>1&&!X.mute)notify('tg','Открылся маркет «'+m.n+'»',m.d,{v:'mkt',id:m.id})}}
+  let L=X.p[m.id]=X.p[m.id].filter(x=>IT[x.it]&&(x.st?S.t-(x.te||x.at)<600:S.t-x.at<2*DAY));
+  for(const x of L){x.w+=rint(4,60);x.h+=rint(0,3);if(x.st===0&&S.t>=x.ex){const c=X.c[x.id];if(c&&(c.st==='bk'&&S.t<c.hd||c.st==='way'||viewing('tg','chat',tmKid+c.id)))continue;x.st=2;x.te=S.t;if(R()<.14)x.cm.unshift(['Жора Шустрый',pick(['Забрал ⚡ Шустрее надо, малой','Моё. Кто успел, тот и продал 😏'])]);else x.cm.unshift([pick(['Паша','Алина','Марк','Рита','Даша']),pick(['Забираю!','Беру, написал в лс','Моё ❤️'])]);if(x.cm.length>5)x.cm.length=5;if(c&&['t','bk'].includes(c.st)){c.st='gone';c.t=S.t;delete c.pd;tgMsg(tmKid+c.id,tmT(c,'go'));tmQ(c)}}
+   else if(x.st===0&&R()<.18&&x.cm.length<5)x.cm.push(pick(TMCM).slice())}
+  if(h>=8&&h<=23&&L.filter(x=>!x.st).length<9&&R()<(nw?0:.42)){const x=tmGen(m,S.t);L.unshift(x);if(X.al[m.id]&&!viewing('tg','mkt',m.id)&&S.t-(X.an||-1e9)>150){X.an=S.t;notify('tg',m.n+' · новый пост',IT[x.it].n+', '+rub(tmP(x))+(x.v>tmP(x)?' (рынок ≈ '+rub(x.v)+')':''),{v:'mkt',id:m.id})}}
+  if(L.length>14)L.length=14;
+  const w=X.w[m.id];if(w&&w.n>0&&S.t>=w.nx&&h>=8){w.n--;w.g=(w.g|0)+1;w.nx=S.t+rint(60,190);const x=tmGen(m,S.t,{b:w.b,c:w.c,mx:w.mx,w:1}),c=tmNewC(x,1),id=tmKid+c.id;tgMsg(id,tmT(c,'wt'));const M=S.tg.m[id],l=M[M.length-1];l.ph={it:c.it,ch:tmCol(c).h};l.tx=l.t;tmQ(c);if(viewing('tg','chat',id))renderApp(true)}}
+ for(const id in X.c){const c=X.c[id];if(!IT[c.it]){if(c.st==='way')addMoney(c.pp,'Маркет: возврат');tmDrop(id);continue}if(c.st==='way'&&S.t>=c.eta)tmGot(c);if(c.pd&&S.t-c.pd.t>45)tmAns(c);if(c.st==='bk'&&S.t>c.hd&&!viewing('tg','chat',tmKid+id)){c.st='gone';c.t=S.t;tgMsg(tmKid+id,tmT(c,'go'));tmQ(c);const p=tmPost(c);if(p&&!p.st){p.st=2;p.te=S.t}}}
+ tmTrim();tmTgc()}
+{const old=newHour;newHour=function(h){old(h);if(S)safe('маркеты',()=>tmHour(h))}}
+{const old=startPhone;startPhone=function(...a){const r=old(...a);if(S)safe('маркеты',()=>{tmTgc();for(const id in tmS().c){const c=tmS().c[id];if(c.pd)tmAns(c)}if(tmOn()&&!Object.keys(tmS().p).length){const q=tmS();q.mute=1;tmHour(hour());delete q.mute}});return r}}
+const tmFresh=id=>{const X=tmS(),t=X.sn[id]==null?-1:X.sn[id];return(X.p[id]||[]).filter(x=>x.at>t&&!x.st).length};
+function tmNew(){return tmOn()?TMK.reduce((a,m)=>a+(tmOpen(m)&&tmS().al[m.id]?tmFresh(m.id):0),0):0}
+// ---------- экраны ----------
+TICO.mkt=sv(`<path d="M4 9l1.6-5h12.8L20 9M5 11v9h14v-9M9.500 20v-5h5v5M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9" ${st2}/>`);
+const tmAv=(m,s)=>`<span class="tma ${s||''}" style="--k1:${m.c[0]};--k2:${m.c[1]}">${m.e}</span>`;
+const tmWay=()=>Object.values(tmS().c).filter(c=>c.st==='way').sort((a,b)=>a.eta-b.eta);
+TGV.mkts=()=>{const X=tmS(),r=tmRp(),t=tmTr(),nx=TMR[t+1],way=tmWay(),op=TMK.filter(tmOpen),lk=TMK.filter(m=>!tmOpen(m)),sh=op.flatMap(m=>(X.p[m.id]||[]).filter(x=>!x.st)).sort((a,b)=>b.at-a.at).slice(0,3);
+ return{head:'<b>Маркеты</b>',tabs:tgTabs('mkts'),cls:'tmz',body:`<div class="tmh"><div class="tmhs">${sh.map((x,i)=>`<i style="--i:${i}" data-mk="${x.id}">${tmPic(x,'s')}</i>`).join('')}</div><h2>Лови вещи ниже рынка</h2><p>Напиши продавцу первым, пока не забрали другие</p><div class="tmrp"><span><b>${TMR[t][1]}</b><small>${nx?`репутация ${r} из ${nx[0]}`:'репутация '+r}${t?' · скидка своим '+t+'%':''}</small></span><i class="pgb"><u style="width:${nx?Math.round((r-TMR[t][0])/(nx[0]-TMR[t][0])*100):100}%"></u></i></div></div>
+ ${way.length?`<h4 class="hl">Едет к тебе</h4>${way.map(c=>tmRide(c)).join('')}`:''}
+ ${op.map(m=>{const L=(X.p[m.id]||[]),l=L.find(x=>!x.st)||L[0],n=tmFresh(m.id),w=X.w[m.id];return`<button class="tmr" data-a="go" data-v="mkt" data-id="${m.id}" data-mk="m${m.id}">${tmAv(m)}<span class="sp"><b>${m.n} <small>${fmt(m.sub)}</small></b><span class="mut one">${l?`${esc(l.nm)}: ${esc(IT[l.it].n)}, ${rub(tmP(l))}`:m.d}</span>${w&&w.n>0?'<em>Твой пост «Ищу» висит</em>':''}</span><span class="tr">${l?`<small>${hhmm(l.at)}</small>`:''}${n?`<em class="tb ${X.al[m.id]?'':'mu'}">${n}</em>`:X.al[m.id]?'<small>🔔</small>':''}</span></button>`}).join('')}
+ ${lk.length?`<h4 class="hl">Откроются позже</h4>${lk.map(m=>`<div class="tmr lk" data-mk="m${m.id}">${tmAv(m)}<span class="sp"><b>${m.n}</b><span class="mut one">${m.d}</span><i class="pgb"><u style="width:${Math.round(Math.min(1,S.lvl<m.lv?S.lvl/m.lv:r/(m.rp||1))*100)}%"></u></i></span><span class="tr"><small>${S.lvl<m.lv?m.lv+' ур.':'реп. '+r+'/'+m.rp}</small></span></div>`).join('')}`:''}
+ <p class="fine">Все маркеты и продавцы придуманы для игры. В жизни тоже выбирай безопасную сделку и не переводи деньги незнакомым.</p>`}};
+const tmRide=c=>{const k=clamp((S.t-c.t0)/Math.max(1,c.eta-c.t0),0,1),h=Math.max(0,c.eta-S.t);return`<button class="tmw" data-a="go" data-v="chat" data-id="${tmKid+c.id}" data-mk="w${c.id}"><span class="tmwt">${tmPic(c,'s')}</span><span class="sp"><b>${esc(IT[c.it].n)}</b><small>${h>60?'Приедет через '+Math.ceil(h/60)+' ч':'Курьер уже рядом'}</small><i class="tmwb"><u style="width:${(k*100).toFixed(0)}%"><em>🛵</em></u></i></span></button>`};
+const TMO=[['new','🕒 Новые'],['gain','📉 Выгоднее'],['cheap','🪙 Дешевле'],['free','🟢 В наличии']];
+TGV.mkt=p=>{const m=tmBy(p.id);if(!m||!tmOpen(m))return{t:'Маркет',body:empty('Этот маркет пока закрыт')};const X=tmS(),k=ui.tmO||'new',w=X.w[m.id];let L=(X.p[m.id]||[]).slice();const sn=ui.tmSn&&ui.tmSn.id===m.id?ui.tmSn.t:(ui.tmSn={id:m.id,t:X.sn[m.id]==null?S.t:X.sn[m.id]}).t;X.sn[m.id]=S.t;
+ if(k==='gain')L.sort((a,b)=>(a.st?1:0)-(b.st?1:0)||(b.v-tmP(b))/b.v-(a.v-tmP(a))/a.v);else if(k==='cheap')L.sort((a,b)=>(a.st?1:0)-(b.st?1:0)||a.p-b.p);else{if(k==='free')L=L.filter(x=>!x.st);L.sort((a,b)=>b.at-a.at)}
+ return{head:`${tmAv(m,'sm')}<span class="h2"><b>${m.n}</b><small>${fmt(m.sub)} подписчиков · в сети ${fmt(Math.round(m.sub*(hour()>8?.034:.006)+(S.t%60)))}</small></span>`,right:`<button class="hbtn tmbl ${X.al[m.id]?'on':''}" data-a="tmbell" data-id="${m.id}" aria-label="${X.al[m.id]?'Выключить':'Включить'} уведомления">${X.al[m.id]?'🔔':'🔕'}</button>`,c:m.c[0],cls:'tmz tmf',
+ sub:`<div class="chips tmo">${TMO.map(([a,n])=>`<button class="chip ${k===a?'on':''}" data-a="tmo" data-v="${a}">${n}</button>`).join('')}</div>`,
+ body:`${w&&(w.d===day()||w.n>0)?`<div class="tmy" data-mk="my"><b>Твой пост</b><p>${esc(w.t)}</p><small>${w.g?'Написали продавцов: '+w.g+(w.n?'. Ждём ещё':''):'Ждём ответов<i class="dt3"><u></u><u></u><u></u></i>'}</small></div>`:''}${L.map(x=>tmCardP(x,sn)).join('')||empty('Пока пусто. Загляни чуть позже')}<div class="tmsp"></div>`,
+ foot:`<div class="buyb tmft"><button class="btn w" data-a="tmwant" data-id="${m.id}">✍️ Написать «Ищу»</button></div>`}};
+const tmPr=x=>{const p=tmP(x),d=Math.round((1-p/x.v)*100);return`<div class="tmpr"><b>${rub(p)}</b>${d>0?`<em class="${x.v&&d>30?'hot':''}">−${d}%</em>`:''}<small>рынок ≈ ${rub(x.v)}</small></div>`};
+function tmCardP(x,sn){const it=IT[x.it],P=TMS[x.ps]||TMS.qt,c=tmS().c[x.id],off=x.st===2,mine=x.st===3||c&&['way','done'].includes(c.st);return`<article class="tmp ${off?'off':''} ${x.at>sn?'nw':''}" data-mk="p${x.id}"><header><span class="ava sm" style="background:${P.c}">${esc(x.nm[0])}</span><span class="sp"><b>${esc(x.nm)}</b><small>${x.fk?'0 сделок · в маркете '+x.ag:'★ '+x.rt+' · '+x.dl+' '+pl(x.dl,['сделка','сделки','сделок'])}</small></span><time>${Math.floor(x.at/DAY)+1===day()?hhmm(x.at):dstr(Math.floor(x.at/DAY)+1)}</time></header>
+ <button class="tmph b${x.bg}" data-a="tmsee" data-id="${x.id}" style="--rt:${x.rt2}deg" aria-label="Рассмотреть: ${esc(it.n)}">${tmPic(x)}<i class="tmbg"><u>${x.cd}/10</u>${x.sz?`<u>${x.sz}</u>`:''}</i>${off?'<span class="tmso">ПРОДАНО</span>':mine?'<span class="tmso me">ТВОЁ</span>':''}</button>
+ <h3>${esc(it.n)}</h3><p>${esc(P.tx[x.tx%P.tx.length])}</p>${tmPr(x)}
+ <div class="tmre"><button data-a="tmlike" data-id="${x.id}" class="${x.lk?'on':''}">❤️ <span data-vh="${x.id}">${x.h+(x.lk?1:0)}</span></button><span>👀 <span data-vw="${x.id}">${fmt(x.w)}</span></span>${x.cm.length?`<span>💬 ${x.cm.length}</span>`:''}</div>
+ ${x.cm.length?`<div class="tmcm">${x.cm.slice(0,2).map(z=>`<p><b>${esc(z[0])}</b> ${esc(z[1])}</p>`).join('')}</div>`:''}
+ ${off?'':mine?`<button class="btn w g" data-a="go" data-v="chat" data-id="${tmKid+x.id}">Открыть переписку</button>`:`<button class="btn w" data-a="tmdm" data-id="${x.id}">${c?'Продолжить переписку':'Написать продавцу'}</button>`}</article>`}
+const tmFind=id=>{const X=tmS();for(const k in X.p){const x=X.p[k].find(y=>y.id===id);if(x)return x}return null};
+ACT.tmo=d=>{ui.tmO=d.v;snd('tick');renderApp()};
+ACT.tmbell=d=>{const X=tmS();if(X.al[d.id])delete X.al[d.id];else X.al[d.id]=1;snd('pop');toast(X.al[d.id]?'Напишу, когда появится новый пост':'Уведомления выключены');renderApp(true);save()};
+ACT.tmlike=d=>{const x=tmFind(d.id);if(!x)return;x.lk=x.lk?0:1;snd('pop');renderApp(true)};
+ACT.tmsee=d=>{const x=tmFind(d.id);if(!x)return;const it=IT[x.it],k=tmCol(x),c=tmS().c[x.id],m=tmBy(x.m);snd('pop');sheet(`<div class="v3s"><div class="v3d v3big" style="--tc:${k.h}">${isvg(it.s,k.h)}</div><h3>${esc(it.n)}</h3><p class="mut">${esc(x.br)} · ${k.n} · ${TMCN[x.cd]}${x.sz?' · '+x.sz:''}</p>${tmPr(x)}<div class="tmwho"><span class="ava sm" style="background:${(TMS[x.ps]||TMS.qt).c}">${esc(x.nm[0])}</span><span class="sp"><b>${esc(x.nm)}</b><small>${x.fk?'0 сделок':'★ '+x.rt+' · '+x.dl+' '+pl(x.dl,['сделка','сделки','сделок'])} · в маркете ${x.ag} · «${m.n}»</small></span></div>${x.st===2?'<button class="btn w g" data-a="shclose">Уже забрали</button>':`<button class="btn w" data-a="tmdm" data-id="${x.id}">${c?'Открыть переписку':'Написать продавцу'}</button>`}</div>`)};
+ACT.tmdm=d=>{const x=tmFind(d.id);if(!x)return;const X=tmS();let c=X.c[x.id];if(!c){if(x.st)return toast('Эту вещь уже забрали');c=tmNewC(x);tmQ(c)}shclose();go('chat',{id:tmKid+c.id});save()};
+// пост «Ищу»
+function tmWantDraw(){const w=ui.tw,m=tmBy(w.m),P=tmPool(m).filter(i=>i.r<=tmCap()*1.6),cnt=(k)=>Object.entries(P.reduce((a,i)=>{if(i[k])a[i[k]]=(a[i[k]]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),bs=cnt('b').slice(0,16),cs=cnt('c').slice(0,8),mxs=[10000,30000,100000,300000].filter(v=>v<tmCap()*1.6),t=tmWT(w);
+ sheet(`<h3>Пост в «${m.n}»</h3><p class="mut">Выбери, что нужно. Продавцы напишут сами, цена будет чуть ниже рынка.</p><div class="tmwf">${cs.length>1?`<h4>Что</h4><div class="chips np">${cs.map(x=>`<button class="chip ${w.c===x?'on':''}" data-a="tmws" data-k="c" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}${bs.length>1?`<h4>Бренд</h4><div class="chips np">${bs.map(x=>`<button class="chip ${w.b===x?'on':''}" data-a="tmws" data-k="b" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}<h4>Бюджет</h4><div class="chips np">${mxs.map(v=>`<button class="chip ${w.mx===v?'on':''}" data-a="tmws" data-k="mx" data-v="${v}">до ${kfmt(v)} ₽</button>`).join('')}<button class="chip ${w.mx?'':'on'}" data-a="tmws" data-k="mx" data-v="0">любой</button></div></div><div class="tmpv"><small>Так увидят пост</small><p>${esc(t)}</p></div><button class="btn w" data-a="tmpub">Отправить в маркет</button>`)}
+const TMWC={'Обувь':'обувь','Худи':'худи','Футболки':'футболку','Рубашки':'рубашку','Свитеры':'свитер','Куртки':'куртку','Штаны':'штаны','Платья':'платье','Аксессуары':'аксессуар','Сумки':'сумку'};
+const tmWT=w=>`Ищу ${w.c?TMWC[w.c]||w.c.toLowerCase():'что-нибудь интересное'}${w.b?' '+w.b:''}. ${w.mx?'Бюджет до '+rub(w.mx):'Бюджет обсудим'}. Пишите в лс 🙏`;
+ACT.tmwant=d=>{const w=tmS().w[d.id];if(w&&(w.d===day()||w.n>0))return toast('Прошлый пост ещё висит. Новый можно завтра');ui.tw={m:d.id,b:'',c:'',mx:0};tmWantDraw()};
+ACT.tmws=d=>{const w=ui.tw;if(!w)return;if(d.k==='mx')w.mx=+d.v;else w[d.k]=w[d.k]===d.v?'':d.v;if(w.b&&w.c&&!tmPool(tmBy(w.m)).some(i=>i.b===w.b&&i.c===w.c)){if(d.k==='b')w.c='';else w.b=''}snd('tick');const s=document.querySelector('#sheetL .sh'),y=s?s.scrollTop:0;tmWantDraw();const n=document.querySelector('#sheetL .sh');if(n){n.style.animation='none';n.scrollTop=y}};
+ACT.tmpub=()=>{const w=ui.tw;if(!w)return;shclose();tmS().w[w.m]={d:day(),b:w.b,c:w.c,mx:w.mx,n:rint(2,3),g:0,nx:S.t+rint(35,90),t:tmWT(w)};S.st.mkw=(S.st.mkw|0)+1;snd('win');toast('Пост опубликован. Ответы придут в «Чаты»');renderApp(true);const b=document.querySelector('#appL .ab');if(b)b.scrollTo({top:0,behavior:RM()?'auto':'smooth'});save()};
+// жалоба на обманщика
+ACT.tmrep=d=>{const c=tmC(d.id);if(!c||!['t','bk'].includes(c.st))return toast('Здесь жаловаться не на что');sheet(`<div class="win"><h3>Пожаловаться админу?</h3><p>Если это обманщик, его заблокируют, а ты получишь +2 к репутации. Если продавец честный, он обидится и закроет чат.</p><button class="btn w" data-a="tmrepok" data-id="${d.id}">Пожаловаться</button><button class="btn w g" data-a="shclose">Отмена</button></div>`)};
+ACT.tmrepok=d=>{const c=tmC(d.id);shclose();if(!c)return;const p=tmPost(c);c.t=S.t;delete c.pd;if(c.fk){c.st='ban';if(p){p.st=2;p.te=S.t}tmTgc();tmSys(c,'Админ «'+tmBy(c.m).n+'»: проверили, это мошенник. Аккаунт заблокирован, спасибо!');tmRep(c.m,2);addXP(40);S.st.mks=(S.st.mks|0)+1;snd('win');fxConfetti(26);toast('Обманщик заблокирован. Репутация +2')}else{c.st='gone';tmSys(c,'Админ проверил: продавец честный. Он закрыл с тобой чат');snd('bad')}tmQ(c);renderApp(true);save()};
+// карточка вещи над перепиской, жалоба в шапке
+{const old=tgRender;tgRender=function(v,p){if(v==='chat'&&p&&p.id&&p.id[0]===tmKid&&/^k[a-z0-9]{5,8}$/.test(p.id)){const c=tmC(p.id);if(!c)return{t:'Чат',body:empty('Эта переписка уже закрыта')};if(!TGC[p.id])tmTgc();if(!S.tg.m[p.id])S.tg.m[p.id]=[];const r=old(v,p),it=IT[c.it],st={t:['В наличии','on'],bk:['Бронь','bk'],way:['В пути','wy'],done:['На складе','ok'],gone:['Продано','no'],lost:['Обман','no'],ban:['Заблокирован','no']}[c.st];
+  r.cls=(r.cls||'')+' tmd';r.sub=`<div class="tmpin"><button class="tmpt" data-a="tmpin" data-id="${p.id}" aria-label="Рассмотреть вещь">${tmPic(c,'s')}</button><span class="sp"><b>${esc(it.n)}</b><small>${rub(c.p)}${c.p<c.p0?` <s>${rub(c.p0)}</s>`:''} · рынок ≈ ${rub(c.v)}</small></span><em class="${st[1]}">${st[0]}</em></div>${c.st==='way'?`<div class="tmrd">${tmRide(c)}</div>`:''}`;
+  r.right=['t','bk'].includes(c.st)?`<button class="hbtn" data-a="tmrep" data-id="${p.id}" aria-label="Пожаловаться на продавца">⚑</button>`:'';if(['gone','lost','ban'].includes(c.st))r.foot='<div class="ro">Переписка закрыта</div>';return r}return old(v,p)};APPS.tg.render=(v,p)=>tgRender(v,p)}
+ACT.tmpin=d=>{const c=tmC(d.id);if(!c)return;const it=IT[c.it],k=tmCol(c);snd('pop');sheet(`<div class="v3s"><div class="v3d v3big" style="--tc:${k.h}">${isvg(it.s,k.h)}</div><h3>${esc(it.n)}</h3><p class="mut">${esc(c.br)} · ${k.n}${c.k.cd?' · '+TMCN[c.cd]:''}${c.sz?' · '+c.sz:''}</p><button class="btn w" data-a="shclose">Понятно</button></div>`)};
+// пока лента открыта, просмотры и сердечки тикают
+setInterval(()=>{if(!S||document.hidden||ui.app!=='tg'||ui.frozen)return;const t=ui.stack[ui.stack.length-1];if(!t||t.v!=='mkt'||sheetOn())return;const L=(tmS().p[t.p.id]||[]).filter(x=>!x.st);for(const x of L){if(R()<.6)x.w+=rint(1,9);if(R()<.16){x.h++;const h=document.querySelector(`[data-vh="${x.id}"]`);if(h){h.textContent=x.h+(x.lk?1:0);if(!RM()){h.parentElement.classList.remove('bmp');void h.offsetWidth;h.parentElement.classList.add('bmp')}}}const e=document.querySelector(`[data-vw="${x.id}"]`);if(e)e.textContent=fmt(x.w)}},1900);
+ACH.push(['mkt','🧲','Ловец маркетов',()=>S.st.mkb|0,[1,8,25,80,250],n=>'Забрать вещей из маркетов: '+n]);
+DQP.push({k:'mkb',n:[1,2],t:n=>'Забери '+n+' '+pl(n,['вещь','вещи','вещей'])+' из маркетов Телеграма',a:'tg',lv:3});
 /*@@30END*/
 
 netInit();
