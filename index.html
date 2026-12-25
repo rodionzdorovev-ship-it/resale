@@ -1325,7 +1325,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 /* сейфы */
 @keyframes gemi{from{transform:scale(0) rotate(-40deg)}}
 /* лобби */
-#tabL{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:24px;background:#0b0d14e8;color:#fff;text-align:center}#tabL>div{max-width:340px;display:grid;gap:12px}#tabL b{font:900 22px/1.2 var(--disp)}#tabL p{margin:0;line-height:1.45}
+
 /* обновление */
 #load.upd .lab,#load.upd #ldAd{display:none}#load.upd .lbox{gap:18px}
 .upc{background:#fdf8ee;color:#2a1c12;border-radius:18px;padding:18px 18px 14px;display:grid;justify-items:center;gap:8px;text-align:center;box-shadow:0 14px 30px #3a200033;transform:rotate(-.6deg)}
@@ -3346,13 +3346,18 @@ function fixState(o){const b=newState(o.email,o.nick);const s=Object.assign(b,o)
  s.tax=Object.assign(newState('','').tax,o.tax||{});if(!s.brand)s.brand=(o.nick||'Мой')+' Wear';return s}
 // Пропажа денег: если игра открыта в двух окнах, старое окно раньше затирало новое сохранение. Теперь сохраняет только одно окно — последнее открытое.
 const TAB=uid()+Date.now().toString(36),TABK='resseling_tab',BAK=KEY+'_bak';
-const tabTake=()=>{try{localStorage.setItem(TABK,TAB)}catch(e){}};
-const tabMine=()=>{try{const v=localStorage.getItem(TABK);return!v||v===TAB}catch(e){return true}};
-function tabFreeze(){if(!S||ui.frozen)return;ui.frozen=1;
- if(document.hidden||updBusy){const back=()=>{if(document.hidden)return;document.removeEventListener('visibilitychange',back);tabTake();location.reload()};document.addEventListener('visibilitychange',back);return}
- const d=document.createElement('div');d.id='tabL';d.innerHTML='<div><b>Игра открыта в другом окне</b><p>Чтобы деньги и вещи не перепутались, здесь игра на паузе. Прогресс сохраняется там.</p><button class="btn w gold">Играть здесь</button></div>';
- d.querySelector('button').onclick=()=>{tabTake();location.reload()};document.body.appendChild(d)}
-window.addEventListener('pageshow',e=>{if(e.persisted&&!tabMine())location.reload()});
+// Если память браузера не даёт записать метку, замок просто не работает — раньше из-за этого игра «зависала» с окном о втором игроке.
+let tabNo=0;
+const tabTake=()=>{for(let i=0;i<2;i++)try{localStorage.setItem(TABK,TAB);tabNo=0;return true}catch(e){try{localStorage.removeItem(i?TABK:BAK)}catch(e){}}tabNo=1;return false};
+const tabMine=()=>{if(tabNo)return true;try{const v=localStorage.getItem(TABK);return!v||v===TAB}catch(e){return true}};
+// Окон может быть два (вкладка и ярлык на экране). Никаких сообщений: старое окно молча ждёт, а как только игрок возвращается в него — подхватывает свежее сохранение.
+function tabFreeze(){if(!S||ui.frozen)return;ui.frozen=1}
+function tabBack(){if(!ui.frozen||document.hidden||updBusy)return;tabTake();ui.frozen=0;const s=loadSave();if(!s||!S)return;
+ if(s.seen&&S.seen&&s.seen<=S.seen&&s.t<=S.t)return;// в другом окне ничего нового не случилось
+ try{S=fixState(s);sndOn=S.set.snd;CAT=null;ui.app=null;ui.stack=[];ui.tour=null;ui.arc=null;ui.busy=0;shclose();startPhone()}catch(e){location.reload()}}
+for(const e of['focus','pointerdown','keydown'])window.addEventListener(e,()=>{if(ui.frozen)tabBack()},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.frozen)setTimeout(tabBack,60)});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!tabMine()){ui.frozen=1;tabBack()}});
 window.addEventListener('storage',e=>{if(e.key===TABK&&e.newValue&&e.newValue!==TAB)tabFreeze()});
 const okN=v=>typeof v==='number'&&Number.isFinite(v);
 let svT=0,svErr=0;
@@ -3386,11 +3391,17 @@ function loop(){const now=performance.now();let dt=now-lastT;lastT=now;if(dt>300
  let n=0;while(acc>=1&&n<400){acc-=1;step();n++}
  if(S.t!==lastMin){lastMin=S.t;updClock()}}
 function step(){const pd=day(),ph=hour();S.t++;if(day()!==pd)daily();if(hour()!==ph)hourly()}
+// Каждая часть часа работает отдельно: если в одной случился сбой, остальные (и покупатели на Авито тоже) продолжают работать.
+const ERRS=[];
+function errLog(w,e){try{const t=w+': '+String(e&&e.message||e).slice(0,160);const x=ERRS.find(z=>z.t===t);if(x)x.n++;else{ERRS.unshift({t,n:1,at:Date.now(),s:String(e&&e.stack||'').split('\n').slice(1,3).join(' ').replace(/https?:\S*\//g,'').slice(0,160)});if(ERRS.length>8)ERRS.length=8}}catch(z){}}
+window.addEventListener('error',e=>{if(e&&e.error)errLog('игра',e.error)});
+window.addEventListener('unhandledrejection',e=>{if(e&&e.reason&&e.reason.stack)errLog('игра',e.reason)});
+const safe=(w,f,...a)=>{try{return f(...a)}catch(e){errLog(w,e)}};
 function hourly(){const h=hour();
- orders();if(h>=9&&h<=23)avitoHour();avitoPending();tgHour(h);
- if(S.pump&&S.pump.d===day()&&S.pump.h===h)firePump();
- if(h===12)collect();
- storyHour();econHour();newHour(h);checkWin();refreshOpen();save()}
+ safe('посылки',()=>orders());if(h>=8&&h<=23)safe('авито',()=>avitoHour());safe('отправки',()=>avitoPending());safe('телеграм',()=>tgHour(h));
+ if(S.pump&&S.pump.d===day()&&S.pump.h===h)safe('памп',()=>firePump());
+ if(h===12)safe('займы',()=>collect());
+ safe('сюжет',()=>storyHour());safe('экономика',()=>econHour());safe('час',()=>newHour(h));safe('победа',()=>checkWin());safe('экран',()=>refreshOpen());save()}
 function daily(){const d=day();
  if(S.dep>0){const i=Math.min(S.dep,depLim())*.002;S.dep+=i;tx(0,'Проценты по вкладу +'+rub(i))}
  loansDaily();
@@ -3826,16 +3837,25 @@ ACT.loff=d=>{const l=lById(d.id);if(l.q>0)addInv({it:l.it,br:l.br,bm:l.bm,col:l.
 // ---------- покупатели ----------
 // сколько покупателей приходит: камера, упаковка, ниша, реклама, праздники, ПВЗ в ТЦ
 function demMul(l){const it=IT[l.it];return(1+.08*S.ph.cam)*(S.pack>=4?1.12:1+.03*(S.pack|0))*(inNiche(it)?1.15:1)*(campOn(it)?1+S.camp.b:1)*holDem(it)*(hasPvz('mall')?1.05:1)}
-function avitoHour(){const h=hour(),ev=h>=18&&h<=22?1.3:1,rep=repMul(),ny=nyMul(),tb=S.tax.on&&!S.tax.late?1.15:1;
+// Раньше: чаты, где покупатель «печатает…», после перезапуска игры зависали навсегда и занимали все места в очереди,
+// старые разговоры по проданным вещам тоже считались, а шанс нового сообщения был всего 10% в час. Поэтому могли не писать вообще.
+const avLive=c=>['ask','hag','q','scam'].includes(c.st)&&!!S.lst.find(l=>l.id===c.lid&&l.st==='on'&&l.q>0);
+const avCap=()=>(rushOn()?9:6)+Math.min(3,Math.floor(S.lvl/12));// сколько неотвеченных разговоров бывает сразу
+const avTime=h=>h>=18&&h<=22?1.35:h<10?.7:1;
+// шанс, что за игровой час по объявлению кто-то напишет
+function avChance(l){const f=clamp(Math.exp(-2.6*(l.pr/lval(l)-1)),.05,2.2);
+ const x=.2*f*avTime(hour())*repMul()*nyMul()*(l.boost>S.t?2:1)*(S.tax.on&&!S.tax.late?1.15:1)*demMul(l)*(gevOn('boom')?1.5:1)*(rushOn()?2:1)*(1+.15*lph(l));return okN(x)?clamp(x,.02,.92):.25}
+function avitoHour(){
+ const on=S.lst.filter(l=>l.st==='on'&&l.q>0&&IT[l.it]);if(!on.length)return;
  // обучение: первый покупатель приходит быстро и просто спрашивает «актуально?»
- if(tutOn()&&!S.ac.length){const l=S.lst.find(x=>x.st==='on'&&x.q>0);if(l&&S.t-(l.t0||0)>=60){newBuyer(l,0,'ask');return}}
- // не заваливаем сообщениями: максимум 4 непрочитанных/неотвеченных разговора сразу
- const busy=S.ac.filter(c=>['ask','hag','q','scam'].includes(c.st)).length;
- for(const l of S.lst){if(l.st!=='on'||l.q<=0)continue;const b=l.boost>S.t?2:1;l.v+=rint(1,7)*b;
-  if(busy>=(rushOn()?5:3))continue;
-  const open=S.ac.filter(c=>c.lid===l.id&&['ask','hag','q','agr','scam'].includes(c.st)).length;if(open>=2)continue;
-  const ratio=l.pr/lval(l),f=clamp(Math.exp(-3.2*(ratio-1)),.01,2.2);
-  if(R()<.1*f*ev*rep*ny*b*tb*demMul(l)*(gevOn('boom')?1.5:1)*(rushOn()?2:1)*(1+.15*lph(l)))newBuyer(l);else if(scamOK()&&R()<.012)newBuyer(l,1)}}
+ if(tutOn()&&!S.ac.length){const l=on.find(x=>S.t-(x.t0||0)>=60);if(l){newBuyer(l,0,'ask');return}}
+ let live=S.ac.filter(avLive).length,cap=avCap(),got=0;
+ for(const l of on){l.v+=rint(2,9)*(l.boost>S.t?2:1);if(live>=cap)continue;
+  if(S.ac.filter(c=>c.lid===l.id&&(avLive(c)||c.st==='agr')).length>=3)continue;
+  if(R()<avChance(l)){newBuyer(l);live++;got++}else if(scamOK()&&R()<.01){newBuyer(l,1);live++}}
+ // никто не пишет давно — кто-нибудь обязательно найдётся: каждые 2 часа, если неотвеченных нет, и каждые 5, если они есть
+ if(got)S.avAt=S.t;else if(live<cap&&S.t-(S.avAt||0)>=(live?300:120)){const L=on.filter(l=>S.ac.filter(c=>c.lid===l.id&&avLive(c)).length<3).sort((a,b)=>avChance(b)-avChance(a));
+  if(L.length){newBuyer(L[Math.min(L.length-1,Math.floor(R()*R()*L.length))],0,S.ac.length?undefined:'ask');S.avAt=S.t}}}
 // мошенники появляются не сразу: с 3-го игрового дня и после двух честных продаж
 const rushOn=()=>!!S&&S.rush>S.t;
 const scamOK=()=>day()>=3&&S.st.sold>=2;
@@ -7156,7 +7176,7 @@ const VIPH={'1762f1cfc94deb145eca13a92bfd8f16b89bdc0a25aca40955eefc7f7cecba39':[
 async function vipTry(v){let g;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v||'').trim().toLowerCase()));g=VIPH[[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')];if(!g)return false}catch(e){return false}
  S.lvl=S.lvS=Math.max(S.lvl,g[0]);S.xp=0;const add=g[1]-S.money;if(add>0){S.money=g[1];tx(add,'Подарок владельцу игры')}ui.okM=S.money;shclose();snd('win');toast(g[2]);updClock();if(ui.app)renderApp(true);save();return true}
 ACT.nickset=async(d,el)=>{const i=$('#nkI');if(await vipTry(i&&i.value))return;const n=nickLoc(i&&i.value);if(!n)return toast(APE.nick_form);if(accOn()){el.disabled=true;const r=await api('renick',{n});el.disabled=false;if(!r.ok)return r.e==='nick_used'?nkSay('bad','✕ Ник «'+n+'» занят.',(n.slice(0,13)+rint(10,99)).trim()):toast(apeT(r));ACC.n=r.n;accSave()}S.nick=n;NET.pres='';try{presTick()}catch(e){}shclose();toast('Теперь ты — '+n);if(ui.app)renderApp(true);save()};
-{const old=startPhone;startPhone=function(){SRV.next=Date.now()+1200;SRV.svN=Date.now()+12e3;SRV.sig='';SRV.cf=0;ui.off=S.seen?Date.now()-S.seen:0;ui.urg=null;ui.hpK=ui.hG='';for(const k of['arcade','pass'])if(!S.hs[k]&&appOn(k))S.newA[k]=1;psInit();old();todSet();hPills(1);hAd()}}
+{const old=startPhone;startPhone=function(){SRV.next=Date.now()+1200;SRV.svN=Date.now()+3e3;SRV.sig='';SRV.cf=0;ui.off=S.seen?Date.now()-S.seen:0;ui.urg=null;ui.hpK=ui.hG='';for(const k of['arcade','pass'])if(!S.hs[k]&&appOn(k))S.newA[k]=1;psInit();old();todSet();hPills(1);hAd()}}
 
 // ================= АККАУНТ И СЕРВЕР ИГРЫ =================
 // Свой сервер (server/Code.gs, запускается в Google Apps Script): регистрация с кодом на почту, облачное сохранение,
@@ -7241,6 +7261,7 @@ function bakOld(){const L=S||loadSave();if(L&&(L.lvl>1||L.st&&L.st.buys))try{loc
 // вход: решаем, какую игру открыть — из аккаунта или с этого телефона
 async function accEnter(a){const L=S||loadSave(),mine=L&&(!L.acc||L.acc===a.id)&&(L.lvl>1||(L.st&&(L.st.sold||L.st.buys)))?L:null;let C=null;
  if(a.sv)try{C=fixState(await svDecode(a.sv.d))}catch(e){C=null}ui.en={a,L:mine,C};
+ if(C&&mine&&mine.seed===C.seed)return accStart(C.t>=mine.t?'cloud':'local');
  if(C&&mine&&!(mine.acc===a.id&&mine.t===C.t&&Math.round(mine.money)===Math.round(C.money))){const cd=(s,t)=>`<b>Уровень ${s.lvl} · ${rub(wSave(s))}</b><small>${t}</small>`;$('#svA').innerHTML='<i>☁️</i><span>'+cd(C,'Из аккаунта · сохранено '+dtime(a.sv.at))+'</span>';$('#svB').innerHTML='<i>📱</i><span>'+cd(mine,'С этого телефона'+(mine.acc?'':' · игра без аккаунта'))+'</span>';return regShow('C')}
  accStart(C?'cloud':mine?'local':'new')}
 function wSave(s){const o=S;S=s;let w=s.money;try{w=worth()}catch(e){}S=o;return Math.round(w)}
@@ -7255,12 +7276,12 @@ ACT.newgok=()=>{bakOld();quickStart(ACC?ACC.n:undefined);if(ACC)SRV.svF=1};
 ACT.oldback=()=>{const o=lsJ(OLDK);if(!o||!o.nick)return;const cur=loadSave();S=fixState(o);if(ACC)accBind(S);if(cur)try{localStorage.setItem(OLDK,JSON.stringify(cur))}catch(e){}sndOn=S.set.snd;startPhone();save();if(ACC)SRV.svF=1;toast('Вернули прошлую игру')};
 
 // ---------- аккаунт в настройках ----------
-function accSec(){if(accOn()){const a=ACC.at?'Сохранено в аккаунте: '+dtime(ACC.at):'Сохраняем в аккаунт…';return`<div class="sec acs"><h3>Аккаунт</h3><p><b>${esc(ACC.n)}</b> · ${esc(ACC.e)}</p><p class="mut">${SRV.cf?'В аккаунте есть игра с другого устройства — выбери, какую оставить.':a}. Удалишь игру или сменишь телефон — войди, и всё вернётся.</p>
+function accSec(){if(accOn()){const a=ACC.at?'Сохранено в аккаунте: '+dtime(ACC.at):'Сохраняем в аккаунт…';return`<div class="sec acs"><h3>Аккаунт</h3><p><b>${esc(ACC.n)}</b> · ${esc(ACC.e)}</p><p class="mut">${a}. Удалишь игру или сменишь телефон — войди, и всё вернётся.</p>
   <div class="shbtns two"><button class="btn w" data-a="cloudnow">Сохранить</button><button class="btn w g" data-a="accout">Выйти</button></div><button class="lnk2" data-a="accdel">Удалить аккаунт</button></div>`}
  return`<div class="sec acs"><h3>Аккаунт</h3><p>Ты играешь без аккаунта: если удалить игру, прогресс пропадёт.</p><p class="mut">${SRV.url?'Регистрация — минута: ник, почта и код из письма. Деньги и вещи останутся с тобой.':'Аккаунты появятся, когда автор подключит сервер. Пока прогресс можно перенести кодом — чуть ниже.'}</p>${SRV.url?'<div class="shbtns two"><button class="btn w" data-a="newacc">Зарегистрироваться</button><button class="btn w g" data-a="logacc">Войти</button></div>':''}</div>`}
-ACT.cloudnow=async(d,el)=>{if(el)el.disabled=true;const r=await cloudSave();if(r)toast('Сохранено в аккаунте');else if(!SRV.cf)toast('Не получилось сохранить — нет связи');if(ui.app)renderApp(true)};
+ACT.cloudnow=async(d,el)=>{if(el)el.disabled=true;let r=await cloudSave();if(!r&&SRV.cf)r=await cloudFix();toast(r?'Сохранено в аккаунте':'Не получилось сохранить — нет связи');if(ui.app)renderApp(true)};
 ACT.accout=()=>sheet(`<h3>Выйти из аккаунта?</h3><p>Игра сохранится в аккаунте, а на этом телефоне закроется. Чтобы вернуться, войди с почтой и паролем.</p><div class="shbtns"><button class="btn w" data-a="accoutok">Сохранить и выйти</button><button class="btn w g" data-a="shclose">Остаться</button></div>`);
-ACT.accoutok=async(d,el)=>{el.disabled=true;el.textContent='Сохраняем…';await netSync();const r=await cloudSave();if(!r){el.disabled=false;el.textContent='Сохранить и выйти';return toast(SRV.cf?'Сначала выбери, какую игру оставить':'Нет связи: выйти сейчас — значит потерять последние минуты. Попробуй позже')}
+ACT.accoutok=async(d,el)=>{el.disabled=true;el.textContent='Сохраняем…';await netSync();let r=await cloudSave();if(!r&&SRV.cf)r=await cloudFix();if(!r){el.disabled=false;el.textContent='Сохранить и выйти';return toast('Нет связи: выйти сейчас — значит потерять последние минуты. Попробуй позже')}
  await api('out');ACC=null;lsS(ACK,null);S=null;try{localStorage.removeItem(KEY);localStorage.removeItem(BAK)}catch(e){}location.reload()};
 ACT.accdel=()=>sheet(`<h3>Удалить аккаунт?</h3><p>Ник, друзья и сохранение на сервере исчезнут навсегда. Игра на этом телефоне останется без аккаунта.</p><input id="dlP" class="fi" type="password" placeholder="Пароль для подтверждения" autocomplete="current-password" aria-label="Пароль"><div class="shbtns" style="margin-top:12px"><button class="btn w" data-a="accdelok" style="--a:#d22a1f">Удалить навсегда</button><button class="btn w g" data-a="shclose">Отмена</button></div>`);
 ACT.accdelok=async(d,el)=>{const p=($('#dlP')||{}).value||'';if(!p)return toast('Введи пароль');el.disabled=true;const r=await api('del',{p:await pwHash(ACC.e,p)});if(!r.ok){el.disabled=false;return toast(r.e==='login_bad'?'Пароль не подходит':apeT(r))}
@@ -7270,18 +7291,34 @@ function accNag(){if(!S||accOn()||!SRV.url||tutOn()||S.lvl<2||ui.app||sheetOn()|
  sheet(`<div class="win"><div class="crown">☁️</div><h3>Не потеряй прогресс</h3><p>Создай аккаунт: ник, почта, код из письма. Удалишь игру или сменишь телефон — всё вернётся. Ещё откроются друзья и переводы.</p><button class="btn w gold" data-a="newacc">Создать аккаунт</button><button class="btn w g" data-a="logacc">Уже есть аккаунт</button><button class="lnk2" data-a="shclose">Позже</button></div>`);return true}
 
 // ---------- облачное сохранение ----------
-async function cloudSave(f){if(!accOn()||!SRV.url||SRV.svb||ui.frozen)return false;SRV.svb=1;const A=ACC;try{save();const sig=S.t+'|'+Math.round(S.money)+'|'+S.xp,d=await svEncode(),r=await api('save',{d,r:A.rev||0,f:f?1:0,p:pubMe()});if(ACC!==A)return false;if(!r.ok)return false;
-  if(r.cf){SRV.cf=r.cf;cloudAsk();return false}A.rev=r.rev;A.at=r.at;SRV.sig=sig;SRV.cf=0;accSave();return true}catch(e){return false}finally{SRV.svb=0;SRV.svN=Date.now()+18e4}}
-function cloudAsk(){const c=SRV.cf;if(!c||!S||ui.scr!=='phone'||ui.busy||sheetOn()||tutOn())return;const mv=v=>rub(+v||0);sheet(`<div class="win"><div class="crown">☁️</div><h3>В аккаунте другая игра</h3><p>Ты играл(а) с этим аккаунтом на другом устройстве. Какую игру оставить?</p><button class="btn w" data-a="cfcloud">Из аккаунта · ур. ${c.l|0} · ${mv(c.c)}</button><small class="mut">сохранено ${esc(dtime(c.at))}</small><button class="btn w g" data-a="cfhere">Эту · ур. ${S.lvl} · ${mv(worth())}</button></div>`)}
-ACT.cfcloud=async(d,el)=>{el.disabled=true;const r=await api('load');if(!r.ok||!r.sv){el.disabled=false;return toast(apeT(r))}try{const o=accBind(fixState(await svDecode(r.sv.d)));bakOld();S=o;ACC.rev=r.sv.rev;ACC.at=r.sv.at;accSave();SRV.cf=0;CAT=null;ui.app=null;ui.stack=[];ui.tour=null;shclose();save();startPhone();toast('Загрузили игру из аккаунта')}catch(e){el.disabled=false;toast('Не получилось прочитать сохранение')}};
-ACT.cfhere=async()=>{shclose();SRV.cf=0;if(await cloudSave(1))toast('Оставили эту игру')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(accOn()&&SRV.sig!==S.t+'|'+Math.round(S.money)+'|'+S.xp&&!SRV.cf)cloudSave()}else SRV.next=0});
+// Каждую отправку помним. Если ответ сервера потерялся (страница перезагрузилась во время обновления, пропала сеть),
+// своя же запись не выглядит «чужой игрой»: сервер вернёт её уровень и капитал, и мы узнаём себя.
+const svSig=()=>S.t+'|'+Math.round(S.money)+'|'+S.xp;
+const devId=()=>{let d=lsJ('resseling_dev');if(!d){d=uid()+uid();lsS('resseling_dev',d)}return d};
+const svMine=c=>!!c&&((ACC.snt||[]).some(x=>x.l===(c.l|0)&&x.c===Math.round(+c.c||0))||!!c.dv&&c.dv===devId());
+async function cloudSave(f){if(!accOn()||!SRV.url||SRV.svb||ui.frozen)return false;SRV.svb=1;const A=ACC;try{save();const sig=svSig(),pm=pubMe(),q={d:await svEncode(),p:pm,dv:devId()};
+  A.snt=(A.snt||[]).slice(-11);A.snt.push({l:Math.max(1,Math.min(60,pm.l|0)),c:Math.min(1e11,Math.round(+pm.c||0))});accSave();
+  let r=await api('save',{...q,r:A.rev||0,f:f?1:0});if(ACC!==A||!r.ok)return false;
+  if(r.cf&&svMine(r.cf)){r=await api('save',{...q,r:r.cf.rev|0,f:0});if(ACC!==A||!r.ok)return false}
+  if(r.cf){SRV.cf=r.cf;setTimeout(cloudFix,50);return false}
+  A.rev=r.rev;A.at=r.at;A.snt=A.snt.slice(-3);SRV.sig=sig;SRV.cf=0;accSave();return true}catch(e){return false}finally{SRV.svb=0;SRV.svN=Date.now()+18e4}}
+// В аккаунте правда лежит игра с другого устройства. Раньше здесь был вопрос «какую оставить?».
+// Теперь игра решает сама: продолжаем ту, где игрок ушёл дальше, а вторую кладём в запас («Вернуть прошлую» на экране загрузки).
+async function cloudFix(){if(SRV.fx||!SRV.cf||!accOn()||!S||ui.frozen)return false;SRV.fx=1;const A=ACC,wait=ms=>{SRV.svN=Date.now()+ms;return false};let go=0;
+ try{const r=await api('load');if(ACC!==A||!S)return false;if(!r.ok)return wait(6e4);
+  let C=null;if(r.sv)try{C=fixState(await svDecode(r.sv.d))}catch(e){}
+  const same=!!C&&C.seed===S.seed,ahead=!!C&&(same?C.t>S.t+30:C.lvl>S.lvl||C.lvl===S.lvl&&wSave(C)>worth()*1.02);
+  if(ahead){if(ui.arc||ui.busy||ui.scr!=='phone'||sheetOn())return wait(12e3);
+   if(!same)bakOld();S=accBind(C);A.rev=r.sv.rev;A.at=r.sv.at;A.snt=[];accSave();SRV.cf=0;SRV.sig=svSig();CAT=null;ui.app=null;ui.stack=[];ui.tour=null;sndOn=S.set.snd;startPhone();save();SRV.svN=Date.now()+6e4;toast('Продолжаем с последнего сохранения');return true}
+  if(C&&!same)lsS(OLDK,C);A.rev=r.sv?r.sv.rev:0;accSave();SRV.cf=0;go=1}catch(e){return wait(6e4)}finally{SRV.fx=0}
+ return go?cloudSave(1):false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(accOn()&&SRV.sig!==svSig()&&!SRV.cf)cloudSave()}else SRV.next=0});
 {const old=lvCheck;lvCheck=function(){const r=old();if(r&&accOn())SRV.svN=Math.min(SRV.svN,Date.now()+3000);return r}}
 
 // ---------- обмен с сервером: друзья, переводы, события ----------
 const netSoon=()=>{SRV.next=Math.min(SRV.next,Date.now()+150)};
 setInterval(()=>{if(!SRV.url||!S||ui.scr!=='phone'||document.hidden||ui.frozen)return;const n=Date.now();if(!SRV.busy&&n>=SRV.next)netSync();
- if(accOn()&&n>=SRV.svN&&!SRV.svb){if(SRV.svF){SRV.svF=0;cloudSave(1)}else if(SRV.cf){SRV.svN=n+3e5;cloudAsk()}else if(SRV.sig!==S.t+'|'+Math.round(S.money)+'|'+S.xp)cloudSave();else SRV.svN=n+6e4}},500);
+ if(accOn()&&n>=SRV.svN&&!SRV.svb){if(SRV.svF){SRV.svF=0;cloudSave(1)}else if(SRV.cf){SRV.svN=n+6e4;cloudFix()}else if(SRV.sig!==svSig())cloudSave();else SRV.svN=n+6e4}},500);
 async function netSync(){if(!SRV.url||!S||SRV.busy)return;SRV.busy=1;const s=S,on=accOn();try{let r;
   if(on){const F=frInit(),out=F.out.slice(0,10),ack=F.ack.slice(0,100);r=await api('sync',{p:pubMe(),ack,out:out.map(x=>({i:x.i,to:x.to,k:x.k,t:x.t,s:x.s})),lv:SRV.lv});if(r.ok&&S===s)netApply(r,ack)}
   else{r=await api('live',{lv:SRV.lv});if(r.ok&&S===s)netDocs(r)}
@@ -9661,6 +9698,29 @@ if(!updNet||IS_APK)refUrl=()=>'https://rodionzdorovev-ship-it.github.io/resale/'
 
 // ---------- переход на 2.1: прокачку старого апгрейда возвращаем деньгами ----------
 {const old=startPhone;startPhone=function(){old();if(S&&!S.v21){S.v21=1;const M=TP().mu;if(M&&M.ub){let b=0;for(const[k,,,,P]of UPB)for(let i=0;i<(M.ub[k]|0);i++)b+=P[i]||0;delete M.ub;if(b)addMoney(b,'Возврат за прокачку апгрейда',1)}save()}}}
+
+/*@@30*/
+// ================= 3.0: ПОЧИНКА СОХРАНЕНИЙ ПРИ ЗАГРУЗКЕ =================
+// Собеседник «печатает…» вечно, если игру закрыли в этот момент; вещи, которых больше нет в игре, ломали список. При запуске всё это чинится само,
+// а стоимость пропавших вещей возвращается деньгами.
+function svClean(s){let back=0;const have=(L,val)=>L.filter(x=>{if(x&&typeof x==='object'&&IT[x.it])return true;const v=x?Math.round(val(x)):0;if(v>0)back+=v;return false}),n0=v=>okN(v)?Math.max(0,v):0;
+ for(const k in s.sc||{}){const c=s.sc[k];if(!c||!Array.isArray(c.m)){delete s.sc[k];continue}if(c.typ){c.typ=0;c.m.push({cn:'不好意思，刚才在忙，您继续说',t:'Извините, отвлёкся на другого клиента. На чём мы остановились?'})}}
+ s.inv=have(s.inv,x=>n0(x.q)*n0(x.cost)).filter(x=>{x.q=n0(x.q);return x.q>0});
+ s.lst=have(s.lst,x=>(n0(x.q)+n0(x.res))*n0(x.cost));
+ s.orders=have(s.orders,x=>oAct(x)?n0(x.q)*n0(x.unit):0);
+ for(const l of s.lst){l.q=n0(l.q);l.res=n0(l.res);l.sold=n0(l.sold);if(!okN(l.pr)||l.pr<1)l.pr=Math.max(10,Math.round(IT[l.it].r));if(!okN(l.boost))l.boost=0}
+ const by={};for(const l of s.lst)by[l.id]=l;
+ s.ac=s.ac.filter(c=>c&&typeof c==='object'&&c.id);
+ for(const c of s.ac){if(!Array.isArray(c.m))c.m=[];if(!okN(c.w))c.w=0;if(!okN(c.n)||c.n<1)c.n=1;const l=by[c.lid];
+  if(c.typ){c.typ=0;if(['ask','hag','q','agr','ret','trd','dsp'].includes(c.st)){c.m.push({f:'b',t:'Простите, отвлёкся(ась). Я тут, так что скажете?'});c.un=1;c.w=0;c.rem=0}}
+  if(!l){if(c.st==='shp'){back+=Math.round(n0(c.x)*c.n);c.st='done'}else if(['ask','hag','q','scam','agr','ret','trd','dsp'].includes(c.st)){c.st='gone';c.m.push({f:'sys',t:'Объявление удалено'})}}
+  else if(['ask','hag','q','scam'].includes(c.st)&&(l.st!=='on'||l.q<1)){c.st='gone';c.m.push({f:'sys',t:'Вещь уже продана, покупатель ушёл'})}}
+ for(const l of s.lst)if(l.st==='on'&&l.q<1&&!s.ac.some(c=>c.lid===l.id&&['agr','shp'].includes(c.st))){l.res=0;l.st=l.sold>0?'sold':'off'}
+ if(back>0)s.bk=(+s.bk||0)+back;return s}
+{const old=fixState;fixState=function(o){const s=old(o);try{return svClean(s)}catch(e){errLog('сохранение',e);return s}}}
+// реклама не закрылась как надо — игра не должна стоять вечно
+setInterval(()=>{if(!ui.adOn){ui.adT0=0;return}if(sheetOn()||document.hidden){ui.adT0=Date.now();return}if(!ui.adT0)ui.adT0=Date.now();else if(Date.now()-ui.adT0>9e4){ui.adT0=0;ui.adAfter=null;adPause(0)}},5000);
+/*@@30END*/
 
 netInit();
 })();
