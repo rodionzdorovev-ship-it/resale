@@ -1784,6 +1784,13 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 /* персонаж: моргает, дышит, голова чуть покачивается */
 .hlid{opacity:0;animation:hlid 4.8s infinite}@keyframes hlid{0%,95.4%,98.6%,100%{opacity:0}96%,98%{opacity:1}}
 .hero4 .hall{filter:none}.hbk{animation-name:hhd4}
+/* объёмный просмотр */
+.v3c{position:absolute;z-index:2;opacity:0;transition:opacity .25s;touch-action:pan-y;cursor:grab;pointer-events:none}.v3c.on{opacity:1;pointer-events:auto}.v3c canvas{width:100%;height:100%;display:block}#hst4,#hst4 .v3c{touch-action:pan-y}.v3c:active{cursor:grabbing}
+.v3on{opacity:0!important}.v3h{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:5px 11px;border-radius:99px;background:#0009;color:#fff;font-size:12px;font-weight:700;pointer-events:none;transition:opacity .5s}.v3h.off{opacity:0}
+.v3big{position:relative;width:min(300px,84%);aspect-ratio:1;margin:4px auto 0;display:grid;place-items:center;border-radius:28px;isolation:isolate;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--tc,#8b9098) 24%,#fff) 0,#fff0 66%)}.v3big>svg.isv{width:74%;height:auto}.v3big::after{content:'';position:absolute;left:20%;right:20%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(#0004,#0000 70%);z-index:-1}
+.v3s{text-align:center}.v3sb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px}
+.v3t{cursor:pointer;position:relative}.v3t::after{content:'3D';position:absolute;right:-3px;bottom:-3px;padding:1px 5px;border-radius:7px;background:#17151f;color:#fff;font:800 9px/1.4 var(--disp,inherit)}
+.sec.stat b{white-space:nowrap;letter-spacing:-.02em}
 /*@@30cssEND*/
 </style>
 </head>
@@ -4008,6 +4015,53 @@ function gxHero(o,K){const[bx,by,bw,bh]=o.b,W=Math.max(2,Math.round(bw*K)),Hh=Ma
   if(sh){x.save();x.globalCompositeOperation='source-atop';x.shadowColor=`rgba(8,6,18,${Math.abs(sh)})`;x.shadowBlur=3.4*K;x.shadowOffsetX=W+400+.9*K;x.shadowOffsetY=1.9*K;put(-W-400,0);x.restore()}
   if(sh>=0)put(0,0);x.restore()}
  return cv}
+// ================= ОБЪЁМНЫЕ ИГРУШКИ =================
+// Плоский рисунок превращается в вылепленную вещь: по линиям рисунка считается высота, дальше свет, блики и своя фактура материала.
+// raw: {c: цвет RGBA, h: разметка RGBA (сиреневый — шов)}; mt: [материал, блеск]
+const toyN=(()=>{let T=null;return(x,y)=>{if(!T){T=new Float32Array(65536);const r=rng(4711);for(let i=0;i<65536;i++)T[i]=r()}const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,a=((yi&255)<<8)|(xi&255),b=((yi&255)<<8)|((xi+1)&255),c=(((yi+1)&255)<<8)|(xi&255),d=(((yi+1)&255)<<8)|((xi+1)&255),u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return(T[a]*(1-u)+T[b]*u)*(1-v)+(T[c]*(1-u)+T[d]*u)*v}})();
+function toyBlur(a,W,H,r){if(r<1)return a;const t=new Float32Array(a.length),k=1/(2*r+1);for(let p=0;p<2;p++){for(let y=0;y<H;y++){let s=0,o=y*W;for(let i=-r;i<=r;i++)s+=a[o+clamp(i,0,W-1)];for(let x=0;x<W;x++){t[o+x]=s*k;s+=a[o+Math.min(W-1,x+r+1)]-a[o+Math.max(0,x-r)]}}for(let x=0;x<W;x++){let s=0;for(let i=-r;i<=r;i++)s+=t[clamp(i,0,H-1)*W+x];for(let y=0;y<H;y++){a[y*W+x]=s*k;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}}return a}
+// высота: чем дальше от линии рисунка, тем выше
+function toyH(raw,S,U){const h=raw.h,n=S*S,D=new Float32Array(n),A=new Float32Array(n);
+ for(let i=0;i<n;i++){const j=i*4,a=h[j+3];A[i]=a/255;let e=a<90||h[j]>200&&h[j+1]<70&&h[j+2]>200;
+  if(!e){const x=i%S;if(x<S-1){const k=j+4;if(Math.abs(h[j]-h[k])+Math.abs(h[j+1]-h[k+1])+Math.abs(h[j+2]-h[k+2])>70)e=true}if(!e&&i+S<n){const k=j+S*4;if(Math.abs(h[j]-h[k])+Math.abs(h[j+1]-h[k+1])+Math.abs(h[j+2]-h[k+2])>70)e=true}}
+  D[i]=e?0:1e4}
+ const q=1.3507;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;let d=D[i];if(!d)continue;if(x)d=Math.min(d,D[i-1]+.9619);if(y){d=Math.min(d,D[i-S]+.9619);if(x)d=Math.min(d,D[i-S-1]+q);if(x<S-1)d=Math.min(d,D[i-S+1]+q)}D[i]=d}
+ for(let y=S-1;y>=0;y--)for(let x=S-1;x>=0;x--){const i=y*S+x;let d=D[i];if(!d)continue;if(x<S-1)d=Math.min(d,D[i+1]+.9619);if(y<S-1){d=Math.min(d,D[i+S]+.9619);if(x<S-1)d=Math.min(d,D[i+S+1]+q);if(x)d=Math.min(d,D[i+S-1]+q)}D[i]=d}
+ const R1=3.4*U,R2=12*U,R3=26*U,H=new Float32Array(n),f=(d,R)=>{const t=1-Math.min(1,d/R);return R*Math.sqrt(1-t*t)};for(let i=0;i<n;i++){const d=D[i];if(d)H[i]=f(d,R1)*.55+f(d,R2)*.42+f(d,R3)*.16}
+ toyBlur(H,S,S,Math.max(1,Math.round(U*.42)));return{H,A,D}}
+function gxToy(raw,S,o,mt){const cv=mkCv(S,S),x=cv.getContext('2d'),B=o.b||[0,0,100],U=S/B[2]*.847,{H,D}=toyH(raw,S,U),C=raw.c,[m,gl]=mt||['clay',.3],I=x.createImageData(S,S),P=I.data,iu=1/U;
+ // фактура материала добавляется к высоте
+ const tx={plush:(a,b)=>(toyN(a*2.6+b*.9,b*1.3)-.5)*.95+(toyN(a*6.5,b*5)-.5)*.5,velvet:(a,b)=>(toyN(a*4.5,b*4.5)-.5)*.34+(toyN(a*.5,b*.5)-.5)*.5,knit:(a,b)=>{const r=Math.floor(b/2.1),u=((a+(r%2)*0)/2.3)%1,v=(b/2.1)%1;return Math.sin(((u<0?u+1:u)+(v<.5?v:1-v)*.6)*Math.PI*2)*.42+Math.sin(v*Math.PI*2)*.22},paper:(a,b)=>(toyN(a*1.4,b*7)-.5)*.32,clay:(a,b)=>(toyN(a*1.1,b*1.1)-.5)*.46+(toyN(a*4.2,b*4.2)-.5)*.14,gloss:(a,b)=>(toyN(a*.5,b*.5)-.5)*.3,bread:(a,b)=>(toyN(a*.8,b*.8)-.5)*.8+(toyN(a*3.4,b*3.4)-.5)*.5-Math.max(0,toyN(a*1.9+40,b*1.9)-.76)*3.2,brick:(a,b)=>(toyN(a*2.4,b*2.4)-.5)*.85+(toyN(a*7,b*7)-.5)*.55,straw:(a,b)=>(toyN(a*3.6,b*.5)-.5)*1.15,metal:(a,b)=>(toyN(a*.4,b*6)-.5)*.07}[m]||(()=>0);
+ const tm={plush:.32,velvet:.2,knit:.22,paper:.12,clay:.1,gloss:.05,bread:.34,brick:.5,straw:.42,metal:.05}[m]||.1,ex={gloss:46,metal:60,clay:20,bread:16}[m]||12;
+ const T=new Float32Array(S*S);for(let y=0;y<S;y++)for(let X=0;X<S;X++){const i=y*S+X;if(D[i]>0||C[i*4+3]>20)T[i]=tx(X*iu,y*iu)*Math.min(1,D[i]*iu*.7+.15)}
+ for(let y=0;y<S;y++)for(let X=0;X<S;X++){const i=y*S+X,j=i*4,al=C[j+3];if(!al)continue;
+  const l=X?i-1:i,r=X<S-1?i+1:i,u=y?i-S:i,d=y<S-1?i+S:i;let nx=(H[l]-H[r])*.62+(T[l]-T[r])*U*.62,ny=(H[u]-H[d])*.62+(T[u]-T[d])*U*.62;const k=1/Math.sqrt(nx*nx+ny*ny+1);nx*=k;ny*=k;const nz=k;
+  const df=Math.max(0,nx*-.44+ny*-.62+nz*.65),hx=nx*-.24+ny*-.34+nz*.909,rim=Math.pow(1-nz,2.4),dp=Math.min(1,D[i]*iu/2.2),ao=.66+.34*dp;
+  let R=C[j]/255,G=C[j+1]/255,Bl=C[j+2]/255;R*=R;G*=G;Bl*=Bl;const t=1+T[i]*tm;let li=(.4+.86*df)*ao*t,sp=gl*Math.pow(Math.max(0,hx),ex)*.95;
+  if(m==='metal'){const e=.5+.5*Math.sin(ny*5.2+nx*1.7+1.1);li=(.34+.5*df+.55*e*e)*ao;sp+=gl*.4*Math.pow(Math.max(0,Math.sin(ny*3.1+nx*2.2+2.2)),14)}
+  if(m==='plush'||m==='velvet'){R+=rim*.1;G+=rim*.1;Bl+=rim*.12}else{sp+=rim*.1*gl}
+  // тень тёплая, а не чёрная
+  const sh=1-Math.min(1,li);R=R*li+sh*R*.1;G=G*li+sh*G*.035;Bl=Bl*li+sh*Bl*.09;
+  P[j]=255*Math.sqrt(Math.min(1,R+sp));P[j+1]=255*Math.sqrt(Math.min(1,G+sp));P[j+2]=255*Math.sqrt(Math.min(1,Bl+sp));P[j+3]=al}
+ x.putImageData(I,0,0);if(o.n)return cv;
+ // мягкая тень под вещью
+ const c2=mkCv(S,S),y2=c2.getContext('2d'),K=S/100;y2.save();y2.translate(50*K,95.500*K);y2.scale(31*K,3.600*K);const g=y2.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,6,22,.34)');g.addColorStop(.6,'rgba(10,6,22,.16)');g.addColorStop(1,'rgba(10,6,22,0)');y2.fillStyle=g;y2.fillRect(-1,-1,2,2);y2.restore();y2.drawImage(cv,0,0);return c2}
+// ================= РЕЛЬЕФ ДЛЯ ОБЪЁМНОГО ПРОСМОТРА =================
+// Возвращает картинку, карту нормалей и сетку высот: из них страница собирает настоящую объёмную вещь.
+function relDT(D,W,H){const q=1.3507,a=.9619;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;let d=D[i];if(!d)continue;if(x)d=Math.min(d,D[i-1]+a);if(y){d=Math.min(d,D[i-W]+a);if(x)d=Math.min(d,D[i-W-1]+q);if(x<W-1)d=Math.min(d,D[i-W+1]+q)}D[i]=d}
+ for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;let d=D[i];if(!d)continue;if(x<W-1)d=Math.min(d,D[i+1]+a);if(y<H-1){d=Math.min(d,D[i+W]+a);if(x<W-1)d=Math.min(d,D[i+W+1]+q);if(x)d=Math.min(d,D[i+W-1]+q)}D[i]=d}return D}
+function gxRel(j){let cv,bx,hs=null,hk=1,R=11,pk=.62;
+ if(j.t==='hero'){cv=gxHero(j.q,j.S);bx=j.q.b;R=13;pk=.78}
+ else if(j.raw){const o={n:1,b:[-6,-6,112]},{H}=toyH(j.raw,j.S,j.S/112*.847),S=j.S,U=S/112;cv=gxToy(j.raw,S,o,j.mt);bx=[-6,-6,112,112];hs=(x,y)=>{const X=Math.round((x+6)*U),Y=Math.round((y+6)*U);return X<0||Y<0||X>=S||Y>=S?0:H[Y*S+X]/U};hk=.8;pk=.5}
+ else{cv=gxPic(j.q,j.c,j.S,{...j.o,n:1,b:[-6,-6,112]});bx=[-6,-6,112,112];const r=gxHgt(j.q,j.c);if(r){const{N,K,H,AL,ox,oy}=r;hs=(x,y)=>{const X=Math.round((x+ox)*K),Y=Math.round((y+oy)*K);if(X<0||Y<0||X>=N||Y>=N)return 0;const i=Y*N+X;return AL[i]?H[i]/K:0};hk=.72}}
+ const k=j.t==='hero'?1.5:2,W=Math.round(bx[2]*k),Hh=Math.round(bx[3]*k),t=mkCv(W,Hh),g=t.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(cv,0,0,W,Hh);const D=g.getImageData(0,0,W,Hh).data,n=W*Hh,E=new Float32Array(n),Z=new Float32Array(n);
+ const O=new Float32Array(n);for(let i=0;i<n;i++){const e=D[i*4+3]<110;E[i]=e?0:1e4;O[i]=e?1e4:0}relDT(E,W,Hh);relDT(O,W,Hh);const Rk=R*k;
+ for(let i=0;i<n;i++){const d=E[i];if(!d)continue;const u=1-Math.min(1,d/Rk);let h=R*Math.sqrt(1-u*u)*pk;if(hs)h+=hs((i%W+.5)/k+bx[0],(Math.floor(i/W)+.5)/k+bx[1])*hk*Math.min(1,d/(2.5*k));Z[i]=h}
+ // края не сглаживаем внутрь прозрачного
+ const Z2=Z.slice();for(let y=1;y<Hh-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(E[i])Z2[i]=(Z[i]*4+Z[i-1]+Z[i+1]+Z[i-W]+Z[i+W])/8}
+ const nm=new Uint8Array(n*4);for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const i=y*W+x,l=x?Z2[i-1]:Z2[i],r=x<W-1?Z2[i+1]:Z2[i],u=y?Z2[i-W]:Z2[i],d=y<Hh-1?Z2[i+W]:Z2[i];let nx=(l-r)*k*.5,ny=(u-d)*k*.5;const q=1/Math.sqrt(nx*nx+ny*ny+1);nm[i*4]=clamp(nx*q*.5+.5,0,1)*255;nm[i*4+1]=clamp(ny*q*.5+.5,0,1)*255;nm[i*4+2]=q*255;nm[i*4+3]=255}
+ const gx=j.t==='hero'?72:100,gy=Math.round(gx*bx[3]/bx[2]),G=new Float32Array((gx+1)*(gy+1));for(let y=0;y<=gy;y++)for(let x=0;x<=gx;x++){const X=Math.min(W-1,Math.round(x/gx*(W-1))),Y=Math.min(Hh-1,Math.round(y/gy*(Hh-1)));const q=Y*W+X;G[y*(gx+1)+x]=E[q]?Z2[q]-1.15:-1.15-Math.min(5,O[q]/k*2.4)}
+ return{cv,h:{W,H:Hh,nm,gx,gy,G,b:bx}}}
 // ---------- вход: isvg('форма|надпись|код', цвет) ----------
 const gxHex=c=>{c=String(c||'');if(/^#[0-9a-f]{6}$/i.test(c))return c.toLowerCase();if(/^#[0-9a-f]{3}$/i.test(c))return'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return'#8b9098'};
 const gxMem=new Map();
@@ -4016,7 +4070,7 @@ const gxSpec=(s,id)=>id&&SP[id]||GEN[s]||SP[s]||SP[GAL[s]]||SP.tee;
 function gxArt(q,c0){const c=gxHex(c0),k=q+c;let g=gxMem.get(k);if(g!==undefined){gxMem.delete(k);gxMem.set(k,g);return g}
  const[s,T,id,pt]=q.split('|');GX.part=pt||'';try{g=gxSpec(s,id)(c,T)}catch(e){errLog('рисунок '+q,e);try{g=(GEN[s]||SP[s]||SP[GAL[s]]||SP.tee)(c)}catch(x){g=''}}
  gxMem.set(k,g);if(gxMem.size>160)gxMem.delete(gxMem.keys().next().value);return g}
-return{pic:gxPic,hgt:gxHgt,hero:gxHero,art:gxArt,SP,GEN,GX}}
+return{pic:gxPic,hgt:gxHgt,hero:gxHero,toy:gxToy,rel:gxRel,art:gxArt,SP,GEN,GX}}
 // ================= КАРТИНКИ ВЕЩЕЙ: отдельные потоки, память и дорисовка на экране =================
 // isvg() сразу отдаёт лёгкую рамку, а сама картинка рисуется в стороне и плавно появляется. Готовые картинки хранятся в телефоне.
 const GXE=(()=>{
@@ -4025,18 +4079,18 @@ const GXE=(()=>{
  const page=()=>eng||(eng=gxEngine()),hx=c=>{c=String(c||'');return/^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():/^#[0-9a-f]{3}$/i.test(c)?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:'#8b9098'};
  // ---------- потоки ----------
  const src=()=>`'use strict';const COL=${JSON.stringify(COL)},esc=${esc},rng=${rng},hash=${hash},clamp=${clamp},lum=${lum},shade=${shade};let ER=[];const errLog=(w,e)=>{ER.push(w+': '+(e&&e.message||e))};const E=(${gxEngine})();
-onmessage=async m=>{const j=m.data;let b=null,h=null,bm=null;try{if(j.k==='h'){const r=E.hgt(j.q,j.c);if(r)h={N:r.N,K:r.K,H:r.H,AL:r.AL,box:r.box,ox:r.ox,oy:r.oy};bm=E.pic(j.q,j.c,j.S,j.o).transferToImageBitmap()}else if(j.k==='c')b=await E.hero(j.q,j.S).convertToBlob({type:'image/webp',quality:.94});else b=await E.pic(j.q,j.c,j.S,j.o).convertToBlob({type:'image/webp',quality:.93})}catch(x){ER.push(j.q+': '+(x&&x.message||x))}
+onmessage=async m=>{const j=m.data;let b=null,h=null,bm=null;try{if(j.k==='h'){const r=E.rel(j);h=r.h;bm=r.cv.transferToImageBitmap()}else if(j.k==='c')b=await E.hero(j.q,j.S).convertToBlob({type:'image/webp',quality:.94});else if(j.k==='x')b=await E.toy(j.raw,j.S,j.o,j.mt).convertToBlob({type:'image/webp',quality:.93});else b=await E.pic(j.q,j.c,j.S,j.o).convertToBlob({type:'image/webp',quality:.93})}catch(x){ER.push(j.q+': '+(x&&x.message||x))}
 postMessage({n:j.n,b,h,bm,er:ER.length?ER.splice(0):0},bm?[bm]:[])};postMessage({n:0})`;
  function wrk(){if(W!==null)return W;W=false;try{if(typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'||!OffscreenCanvas.prototype.convertToBlob||typeof Path2D==='undefined'||typeof DOMMatrix==='undefined')return W;
    const n=clamp((navigator.hardwareConcurrency||2)-1,1,3),u=URL.createObjectURL(new Blob([src()],{type:'text/javascript'})),P={l:[],ok:0},J=new Map();
-   const die=()=>{if(W!==P)return;W=false;for(const x of P.l)try{x.w.terminate()}catch(e){}for(const j of J.values())Q.push(j);J.clear();pump()};
+   const die=()=>{if(W!==P)return;W=false;for(const x of P.l)try{x.w.terminate()}catch(e){}for(const j of J.values()){if(j.cb&&j.raw===0){j.cb({})}else if(j.k==='x'){const s=WT.get(j.id);WT.delete(j.id);if(s)for(const e of s.s)if(e.isConnected)want(e,j.z,1)}else Q.push(j)}J.clear();pump()};
    for(let i=0;i<n;i++){const o={i,j:null,w:new Worker(u)};o.w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();die()};
     o.w.onmessage=e=>{const m=e.data;if(!m.n){P.ok=1;o.rd=1;pump();return}const j=J.get(m.n);J.delete(m.n);o.j=null;if(m.er)for(const x of m.er)errLog('рисунок',new Error(x));if(j){if(j.cb)j.cb(m);else if(m.b)done(j,m.b,1);else fail(j)}pump()};P.l.push(o)}
    P.J=J;setTimeout(()=>{if(!P.ok)die()},6000);W=P}catch(e){W=false}return W}
  const live=j=>{if(j.cb)return true;const s=WT.get(j.id);if(!s)return false;for(const e of s.s)if(e.isConnected)return true;WT.delete(j.id);return false};
  function take(i){let b=-1,bs=1e9;for(let k=Q.length-1;k>=0;k--){const j=Q[k];if(!live(j)){Q.splice(k,1);if(b>k)b--;continue}const s=j.pri*1e6+(i>=0&&j.af%W.l.length!==i?4e5:0)+j.sq%4e5;if(s<bs){bs=s;b=k}}return b<0?null:Q.splice(b,1)[0]}
- function pump(){const P=wrk();if(P){for(const o of P.l){if(o.j||!o.rd)continue;const j=take(o.i);if(!j)break;o.j=j;j.n=++seq;P.J.set(j.n,j);o.w.postMessage({n:j.n,k:j.k,q:j.q,c:j.c,S:j.S,o:j.o})}return}
-  if(busy||!Q.length)return;busy=1;setTimeout(()=>{const j=take(-1);if(!j){busy=0;return}const nx=()=>{busy=0;pump()};try{const E=page();if(j.cb){const r=E.hgt(j.q,j.c);j.cb({h:r,bm:E.pic(j.q,j.c,j.S,j.o)});nx()}else(j.k==='c'?E.hero(j.q,j.S):E.pic(j.q,j.c,j.S,j.o)).toBlob(b=>{if(b)done(j,b,1);else fail(j);nx()})}catch(e){errLog('рисунок',e);fail(j);nx()}},16)}
+ function pump(){const P=wrk();if(P){for(const o of P.l){if(o.j||!o.rd)continue;const j=take(o.i);if(!j)break;o.j=j;j.n=++seq;P.J.set(j.n,j);o.w.postMessage({n:j.n,k:j.k,q:j.q,c:j.c,S:j.S,o:j.o,raw:j.raw,mt:j.mt,t:j.t},j.raw?[j.raw.c.buffer,j.raw.h.buffer]:[]);j.raw=0}return}
+  if(busy||!Q.length)return;busy=1;setTimeout(()=>{const j=take(-1);if(!j){busy=0;return}const nx=()=>{busy=0;pump()};try{const E=page();if(j.cb){const r=E.rel(j);j.cb({h:r.h,bm:r.cv});nx()}else(j.k==='c'?E.hero(j.q,j.S):j.k==='x'?E.toy(j.raw,j.S,j.o,j.mt):E.pic(j.q,j.c,j.S,j.o)).toBlob(b=>{if(b)done(j,b,1);else fail(j);nx()})}catch(e){errLog('рисунок',e);fail(j);nx()}},16)}
  // ---------- память в телефоне ----------
  const idb=()=>dbR||(dbR=new Promise(r=>{try{if(!ver)ver=VERN+'.'+(hash(gxEngine.toString())>>>0).toString(36);const q=indexedDB.open('resale-art',1);q.onupgradeneeded=()=>{const s=q.result.createObjectStore('p',{keyPath:'k'});s.createIndex('t','t')};q.onsuccess=()=>{db=q.result;db.onversionchange=()=>{db.close();db=null};r(db);setTimeout(trim,9000)};q.onerror=()=>r(null);q.onblocked=()=>r(null);setTimeout(()=>r(db),1500)}catch(e){r(null)}}));
  function trim(){try{const s=db.transaction('p','readwrite').objectStore('p'),q=s.count();q.onsuccess=()=>{let n=q.result-700;const c=s.index('t').openCursor();c.onsuccess=()=>{const r=c.result;if(!r)return;if(n>0||!r.value.k.startsWith(ver)){n--;r.delete();r.continue()}else r.continue()}}}catch(e){}}
@@ -4057,7 +4111,10 @@ postMessage({n:j.n,b,h,bm,er:ER.length?ER.splice(0):0},bm?[bm]:[])};postMessage(
   const id=key+'~'+z;if(UR.has(id))return;const s=WT.get(id);if(s){s.s.add(e);if(pri<s.j.pri)s.j.pri=pri;return}
   if(key[0]==='H'&&key[1]===':'){const h=HM.get(key);if(!h)return;const j={id,key,z,q:h,c:'',S:SZH[z],o:{},pri,sq:++seq,k:'c',af:7};WT.set(id,{s:new Set([e]),j});get(id).then(b=>{if(b)done(j,b);else{Q.push(j);pump()}});return}
   const[q,c,...X]=key.split('~'),o={};for(const x of X)if(x==='n'){o.n=1;o.b=[-6,-6,112]}else if(CU.has(x))o.cu=CU.get(x);const j={id,key,z,q,c,S:SZ[z],o,pri,sq:++seq,k:'p',af:hash(q)};WT.set(id,{s:new Set([e]),j});
-  if(o.cu){Q.push(j);pump();return}get(id).then(b=>{if(b)done(j,b);else{Q.push(j);pump()}})}
+  if(o.cu){Q.push(j);pump();return}
+  // шуточные вещи: плоский рисунок сначала снимается в точки, потом лепится объём
+  if(q[0]==='x'&&q[1]===':'){j.k='x';j.mt=TOYM[q.slice(2)];get(id).then(b=>{if(b)done(j,b);else toyRaw(q.slice(2),c,j.S,o).then(r=>{j.raw=r;Q.push(j);pump()}).catch(e=>{errLog('рисунок '+q,e);fail(j)})});return}
+  get(id).then(b=>{if(b)done(j,b);else{Q.push(j);pump()}})}
  const pick=w=>{w*=Math.min(3,window.devicePixelRatio||1);return w<=215?'s':w<=560?'m':'l'};
  // ---------- следим, что появилось на экране ----------
  function look(e){if(e.dataset.l){want(e,e.dataset.l,0);return}if(io)io.observe(e);else want(e,'m',0)}
@@ -4069,14 +4126,16 @@ postMessage({n:j.n,b,h,bm,er:ER.length?ER.splice(0):0},bm?[bm]:[])};postMessage(
  // cu — узор и наклейки кастома: {k: код, p: узор, st: наклейки}
  const key=(q,c,cu)=>{if(cu&&!CU.has(cu.k)){CU.set(cu.k,{p:cu.p,st:cu.st});if(CU.size>400)CU.delete(CU.keys().next().value)}return q+'~'+hx(c)+(cu?'~'+cu.k:'')};
  function html(k,c,z,at=''){const b=best(k,z);return`<svg viewBox="0 0 100 100" class="isv${b?'':' gxw'}" data-gx="${esc(k)}"${b?` data-z="${b[1]}"`:''}${at} aria-hidden="true">${b?`<image width="100" height="100" href="${b[0]}"/>`:ph(c)}</svg>`}
- setTimeout(start,0);
+ setTimeout(start,0);setTimeout(()=>{try{pump()}catch(e){}},900);
  return{svg:(q,c,cu,keep)=>html(key(q,c,cu),hx(c),'m',keep?' data-keep="1"':''),big:(q,c,cu)=>html(key(q,c,cu),hx(c),'l',' data-l="l"'),
   // вставка в другой рисунок (персонаж, комната): без тени и с запасом по краям
   g:(q,c,z='l',cu)=>{const k=key(q,c,cu)+'~n',b=best(k,z);return`<g data-gx="${esc(k)}" data-l="${z}" data-b="-6 -6 112 112"${b?` data-z="${b[1]}"`:''}>${b?`<image x="-6" y="-6" width="112" height="112" href="${b[0]}"/>`:''}</g>`},
   // персонаж: слои складываются в одну картинку; o.b — рамка, o.L — слои
   hero:(o,z='l')=>{const key='H:'+(hash(JSON.stringify([o.b,o.L.map(l=>l[9]&&l[9].k?[...l.slice(0,9),l[9].k,l[10]]:l)]))>>>0).toString(36)+(hash(JSON.stringify(o.L.map(l=>l[0]+l[1]+l[2])))>>>0).toString(36);HM.delete(key);HM.set(key,{b:o.b,L:o.L.map(l=>l[9]&&l[9].k?[...l.slice(0,9),{p:l[9].p,st:l[9].st},l[10]]:l)});if(HM.size>300)HM.delete(HM.keys().next().value);const b=best(key,z),B=o.b.join(' ');return`<g data-gx="${key}" data-l="${z}" data-b="${B}" data-keep="1"${b?` data-z="${b[1]}"`:''}>${b?`<image x="${o.b[0]}" y="${o.b[1]}" width="${o.b[2]}" height="${o.b[3]}" href="${b[0]}"/>`:''}</g>`},
-  // высота поверхности и большая картинка — для объёмного просмотра
-  hgt:(q,c,S,cb,cu)=>{Q.push({id:'h'+(++seq),k:'h',q,c:hx(c),S,o:{n:1,...(cu?{cu:{p:cu.p,st:cu.st}}:{})},pri:-1,sq:seq,af:hash(q),cb});pump()},
+  // рельеф и большая картинка — для объёмного просмотра: вещь по коду или персонаж целиком
+  rel:(q,c,S,cb,cu)=>{const j={id:'h'+(++seq),k:'h',q,c:hx(c),S,o:cu?{cu:{p:cu.p,st:cu.st}}:{},pri:-1,sq:seq,af:7,cb};if(q[0]==='x'&&q[1]===':'){j.mt=TOYM[q.slice(2)];toyRaw(q.slice(2),j.c,S,{b:[-6,-6,112]}).then(r=>{j.raw=r;Q.push(j);pump()}).catch(()=>cb({}));return}Q.push(j);pump()},
+  relH:(o,S,cb)=>{Q.push({id:'h'+(++seq),k:'h',t:'hero',q:{b:o.b,L:o.L.map(l=>l[9]&&l[9].k?[...l.slice(0,9),{p:l[9].p,st:l[9].st},l[10]]:l)},c:'',S,o:{},pri:-1,sq:seq,af:7,cb});pump()},
+  key,cu:k=>{const x=CU.get(k);return x?{k,p:x.p,st:x.st}:0},
   st:()=>({ur:UR.size,q:Q.length,w:W&&W.l?W.l.length:0,ok:W&&W.ok})}
 })();
 /*@@GXEND*/
@@ -9429,9 +9488,9 @@ stockRender=function(){const L=stSort(S.inv.filter(e=>e.q>0)),units=L.reduce((a,
  ${L.length>1&&!tut?`<div class="chips srt4">${STS.map(([k,n])=>`<button class="chip ${(S.set.sts||'new')===k?'on':''}" data-a="stsort" data-v="${k}">${n}</button>`).join('')}</div>`:''}
  ${L.length?L.map(e=>{const it=IT[e.it],v=mval(e),pr=(v-e.cost)*e.q,on=sel&&sel.has(e.id);
   if(sel)return`<button class="sec inv inv4 pick ${on?'on':''}" data-a="stpick" data-id="${e.id}" id="iv_${e.id}"><div class="row"><span class="ck4">${on?'✓':''}</span><span class="th">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}${e.def?' <em class="st gone">брак</em>':''}</b><span class="mut">${esc(e.br)} · ${e.col} · ${e.q} шт.</span><span class="mut">рынок ${rub(v)}</span></span></div></button>`;
-  return`<div class="sec inv inv4 ${top===e?'best':''}" id="iv_${e.id}">${top===e?'<em class="bst4">💎 самая дорогая</em>':''}<div class="row"><span class="th">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}${e.def?' <em class="st gone">брак</em>':''}</b><span class="mut">${esc(e.br)} · ${e.col} · ${srcN(e)}</span><span class="mut">${e.q} шт. · себест. ${rub(e.cost)} · рынок ${rub(v)}</span></span></div>${lcBtn(e)}
+  return`<div class="sec inv inv4 ${top===e?'best':''}" id="iv_${e.id}">${top===e?'<em class="bst4">💎 самая дорогая</em>':''}<div class="row"><span class="th v3t" data-a="v3see" data-id="${e.id}" role="button" aria-label="Рассмотреть вещь">${isvg(it.s,e.ch)}</span><span class="sp"><b>${esc(it.n)}${e.def?' <em class="st gone">брак</em>':''}</b><span class="mut">${esc(e.br)} · ${e.col} · ${srcN(e)}</span><span class="mut">${e.q} шт. · себест. ${rub(e.cost)} · рынок ${rub(v)}</span></span></div>${lcBtn(e)}
   ${tut?'':`<div class="act4">${wearSlot(e.it)?`<button data-a="wear" data-id="${e.id}" aria-label="Надеть на персонажа">👕<small>Надеть</small></button>`:''}<button data-a="pawn" data-id="${e.id}" aria-label="Продать скупщику">💰<small>${rub(pawnP(e))}</small></button><button class="del4" data-a="stdel" data-id="${e.id}" aria-label="Удалить со склада">🗑<small>Удалить</small></button></div>`}
-  <button class="btn w" data-a="open" data-app="avito" data-v="new2" data-id="${e.id}">Выставить на Авито · прибыль ≈ ${rub(pr)}</button></div>`}).join(''):empty('Склад пуст. Посылки из Китая появятся здесь после доставки.')}${adSlot('stock')}`,
+  <button class="btn w" data-a="open" data-app="avito" data-v="new2" data-id="${e.id}">Выставить на Авито · ${pr<0?'−':'+'}${rub(Math.abs(pr))}</button></div>`}).join(''):empty('Склад пуст. Посылки из Китая появятся здесь после доставки.')}${adSlot('stock')}`,
  foot:sel?`<div class="buyb selb4"><button class="btn g" data-a="stall">${sel.size===L.length?'Снять всё':'Выбрать всё'}</button><button class="btn" style="--a:#d22a1f" data-a="stdelm" ${sel.size?'':'disabled'}>🗑 Удалить${sel.size?' · '+sel.size:''}</button></div>`:''}};
 APPS.stock.render=()=>stockRender();
 ACT.stsort=d=>{S.set.sts=d.v;snd('tick');renderApp(true)};
@@ -10147,7 +10206,7 @@ const FCE=[['Улыбка',0],['Хитрая',1],['Спокойная',2],['Во
 const MEst=[['cha','🗣','Харизма','+1,5% покупателей на Авито'],['tor','🤝','Торг','Покупатели готовы платить на 0,8% больше'],['luk','🍀','Удача','+1% шанс, что покупатель подарит подарок в Телеграме']];
 const ME=()=>{let m=S.me;if(!m||typeof m!=='object'){const h=hash(S.nick||'я');m=S.me={sk:h%4,hr:1+h%9,hc:h%5,fc:0,w:{},st:{cha:0,tor:0,luk:0}}}if(!m.w)m.w={};if(!m.st)m.st={cha:0,tor:0,luk:0};return m};
 // вставка рисунка вещи без тени и рамки
-const isIn=(s,c,z='l')=>s.startsWith('x:')?isvg(s,c).replace(/^<svg[^>]*>\s*<ellipse[^>]*\/>/,'').replace(/<\/svg>$/,''):s.startsWith('cu:')?cuIn(s.slice(3),z):GXE.g(s,c,z);
+const isIn=(s,c,z='l')=>s.startsWith('cu:')?cuIn(s.slice(3),z):GXE.g(s,c,z);
 gdefs.insertAdjacentHTML('beforeend','<radialGradient id="gSpot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>');
 // сам персонаж собирается ниже, в разделе «Вещи сидят по фигуре»
 let heroSvg=()=>'';
@@ -10695,7 +10754,8 @@ function dmEl(a,b){if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b
  // картинки вещей дорисовываются сами: готовую не трогаем
  const A=a.dataset,B=b.dataset;if(A&&A.gx&&B.gx){if(A.gx===B.gx){if(A.z||!B.z)return}else if(B.keep&&!B.z){A.gx=B.gx;delete A.z;return}}
  if(a.isEqualNode(b))return;dmSync(a,b);dmKids(a,b)}
-function dmKids(a,b){const want=[...b.childNodes],keys=new Set(),old=new Map();for(const w of want){const k=dmKey(w);if(k)keys.add(k)}
+function dmKids(a,b){const lv=a.__lv;if(lv&&lv.parentNode===a){lv.remove();try{dmKid1(a,b)}finally{a.appendChild(lv)}}else dmKid1(a,b)}
+function dmKid1(a,b){const want=[...b.childNodes],keys=new Set(),old=new Map();for(const w of want){const k=dmKey(w);if(k)keys.add(k)}
  for(let c=a.firstChild;c;c=c.nextSibling){const k=dmKey(c);if(k&&keys.has(k)){const L=old.get(k);if(L)L.push(c);else old.set(k,[c])}}
  let cur=a.firstChild;const nx=()=>{const x=cur;cur=cur.nextSibling;return x};
  for(const w of want){const k=dmKey(w);let m=null;
@@ -11261,7 +11321,7 @@ const cuX=id=>{const x=((cuReg.S||S||{}).cu||{})[id];return x&&IT[x.b]?x:null};
 function cuIn(id,z){const x=cuX(id);return x?GXE.g(IT[x.b].s,x.ch,z,cuPar(x.p,x.c2,x.st,id)):''}
 function cuSvg(base,ch,p,c2,st,id,keep){return GXE.svg(base,ch,cuPar(p,c2,st,id),keep)}
 gdefs.insertAdjacentHTML('beforeend','<filter id="cuW"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>');
-{const old=isvg;isvg=function(s,c){if(s&&s[0]==='c'&&s.startsWith('cu:')){const id=s.slice(3),x=((cuReg.S||S||{}).cu||{})[id];if(!x||!IT[x.b])return old('tee',c);return cuSvg(IT[x.b].s,x.ch,x.p,x.c2,x.st,id)}if(s&&s[0]==='x'&&s[1]===':'){const k=s.slice(2),I=GI[k];return`<svg viewBox="-4 -6 108 110" class="isv" aria-hidden="true"><ellipse cx="50" cy="95" rx="34" ry="3.5" fill="rgba(0,0,0,.12)"/>${GART[k]?GART[k](...(I?[c||I.pal[0],I.pal[1],I.pal[2]]:[c,'#ffd34d','#ff5d84'])):''}</svg>`}return old(s,c)}}
+{const old=isvg;isvg=function(s,c){if(s&&s[0]==='c'&&s.startsWith('cu:')){const id=s.slice(3),x=((cuReg.S||S||{}).cu||{})[id];if(!x||!IT[x.b])return old('tee',c);return cuSvg(IT[x.b].s,x.ch,x.p,x.c2,x.st,id)}return old(s,c)}}
 const CUC=['#25252b','#f1f0ec','#e2412f','#ff8a3d','#ffd34d','#35c98f','#1fb6ff','#2a4ea6','#7a5cff','#ff4fd8','#5c3a28','#d8c29e'],CUE=['⚡','🔥','⭐','❤️','💀','👑','🐯','🐼','🍒','🍭','🌴','🚀','👽','👾','🦄','❄️','💎','🌙','🎤','🍕','🥔','🐸','🌈','🪐'];
 function cusHome(){const s=twSty(),L=Object.keys(cuS()).reverse();return`<div class="cuh"><small>Стиль недели</small><h3>${s.n}</h3><div class="twst">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}${s.st.map(e=>`<span>${e}</span>`).join('')}</div><p>Возьми вещь со склада, раскрась её и отдай на оценку. Выйдет единственный экземпляр в игре.</p><button class="btn w gold" data-a="cupick">🎨 Создать кастом</button></div>${L.length?`<h4 class="hl">Твои работы</h4><div class="cug">${L.slice(0,30).map(id=>{const c=cuS()[id];return`<div><span>${isvg('cu:'+id)}</span><b>${esc(c.n)}</b><small>${'★'.repeat(c.sc)}${'☆'.repeat(5-c.sc)} · ${rub(c.r)}</small></div>`}).join('')}</div>`:''}`}
 ACT.cupick=()=>{const L=S.inv.filter(e=>e.q>0&&!e.def&&!IT[e.it].cu&&IT[e.it].c!=='Бредовое').sort((a,b)=>mval(b)-mval(a));if(!L.length)return toast('На складе нет подходящих вещей');sheet(`<h3>Что будем раскрашивать?</h3><p class="mut">Нужна одна вещь без брака.</p><div class="o5pk"><div class="attg">${L.slice(0,60).map(e=>`<button data-a="cuedit" data-id="${e.id}"><span>${isvg(IT[e.it].s,e.ch)}</span><small>${esc(IT[e.it].n)}</small></button>`).join('')}</div></div>`)};
@@ -11464,8 +11524,6 @@ CATS.push('Бредовое');
 for(const[c,n,y,r,w,a,b,t,nn,np,sup]of ZIT){const i={id:c,n,cn:'神奇物',c:'Бредовое',k:n.toLowerCase()+' бред странное смешное',y:Math.max(6,Math.round(r/(r<4000?40:r<15000?34:28))),r,w,s:'x:'+c,ni:''};ITEMS.push(i);IT[c]=i;GNFT.push([c,nn,np,sup,a,b,t]);GI[c]={k:c,n:nn,f:np,sup,pal:[a,b,t],i:GNFT.length-1}}
 CRW.push([GNFT.length,250000]);
 CS.push(...[['brk','Бредонабор',777,'crate','#ff4fd8','#ffe27a','zpt zsk ztp zeg zhn zbn zbt zcc zct zpl kak shr sok','b'],['brl','Бредолюкс',15000,'chest','#7a2ce0','#35f2d0','zsl zch zts zkt zpg zgs zdk zvn zbr zkr zkp','b'],['brx','Вершина абсурда',75000,'ball','#1b1145','#7affc0','zhd zgn zsf zsr zkf zsh zwc zkp','c']].map(x=>{x.k=x[6].split(' ');return x}));
-// в магазине у вещи родные цвета тела, а выбранный цвет идёт на деталь
-{const old=isvg;isvg=function(s,c){if(s&&s[1]===':'&&s[0]==='x'){const k=s.slice(2),I=GI[k];if(I&&GART[k])return`<svg viewBox="-4 -14 108 118" class="isv" aria-hidden="true"><ellipse cx="50" cy="96" rx="34" ry="3.500" fill="rgba(0,0,0,.12)"/>${GART[k](I.pal[0],c&&c!=='#8b9098'?c:I.pal[1],I.pal[2])}</svg>`}return old(s,c)}}
 {const old=wearSlot;wearSlot=function(id){const i=IT[id];if(!i||i.c==='Бредовое')return'';return i.cu?old(cuS()[id.slice(3)]?cuS()[id.slice(3)].b:id):old(id)}}
 // ================= 2.0: НОВЫЕ ПРИЛОЖЕНИЯ НА ГЛАВНОМ ЭКРАНЕ =================
 Object.assign(APPS,{
@@ -11646,6 +11704,17 @@ function svClean(s){let back=0;const have=(L,val)=>L.filter(x=>{if(x&&typeof x==
 {const old=fixState;fixState=function(o){const s=old(o);try{return svClean(s)}catch(e){errLog('сохранение',e);return s}}}
 // реклама не закрылась как надо — игра не должна стоять вечно
 setInterval(()=>{if(!ui.adOn){ui.adT0=0;return}if(sheetOn()||document.hidden){ui.adT0=Date.now();return}if(!ui.adT0)ui.adT0=Date.now();else if(Date.now()-ui.adT0>9e4){ui.adT0=0;ui.adAfter=null;adPause(0)}},5000);
+// ================= 3.0: ШУТОЧНЫЕ ВЕЩИ ВЫЛЕПЛЕНЫ ОБЪЁМОМ =================
+// материал и блеск каждой вещи
+const TOYM={zpt:['clay',.28],zsk:['knit',.08],ztp:['paper',.06],zeg:['gloss',.55],zhn:['gloss',.62],zbn:['gloss',.55],zbt:['bread',.2],zcc:['gloss',.42],zct:['plush',.08],zpl:['clay',.34],zsl:['clay',.34],zch:['bread',.34],zts:['metal',.8],zkt:['metal',.8],zpg:['plush',.1],zgs:['plush',.1],zdk:['gloss',.7],zkp:['plush',.12],zvn:['straw',.16],zkr:['gloss',.6],zbr:['brick',.1],zhd:['gloss',.55],zgn:['clay',.34],zsf:['velvet',.18],zsr:['bread',.3],zkf:['metal',.5],zsh:['bread',.22],zwc:['metal',1]};
+// рисунок подарка: g — цветной, h — разметка швов
+function toySvg(k,m,s,t,S,o,h){let a=GART[k](m,s,t).replace(/url\(#gf([0-9a-f]{6})\)/gi,'#$1');
+ // нарисованные блики убираем: свет настоящий
+ a=a.replace(/<ellipse[^>]*fill="#fff" opacity="[^"]*" transform="rotate\([^>]*\/>/g,'').replace(/<(path|circle|ellipse|rect)\b[^>]*>/g,g=>{const f=/ fill="(#[0-9a-f]{6}|#[0-9a-f]{3})"/i.exec(g),none=/fill="none"/.test(g);
+  if(h){if(/ opacity="/.test(g))return'';if(/fill-opacity="/.test(g))return g.replace(/ fill="[^"]*"/,' fill="none"').replace(/ fill-opacity="[^"]*"/,'');return none?g:g.replace(/ stroke="[^"]*"/,' stroke="#ff00fe"')}
+  return f&&f[1].length===7&&!/fill-opacity/.test(g)?g.replace(/ stroke="[^"]*"/,` stroke="${shade(f[1],-.3)}"`):g});
+ if(h)a=a.replace(/<text[\s\S]*?<\/text>/g,'');const b=o.b||[0,0,100];return`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="${b[0]} ${b[1]} ${b[2]} ${b[2]}"><g transform="translate(7.650 11.860) scale(.847)">${a}</g></svg>`}
+function toyRaw(k,c,S,o){const I=GI[k],pal=I?I.pal:['#cccccc','#888888','#ffffff'],s=c&&c!=='#8b9098'?c:pal[1],one=h=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{try{const v=document.createElement('canvas');v.width=v.height=S;const x=v.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,S,S);ok(x.getImageData(0,0,S,S).data)}catch(e){no(e)}};i.onerror=()=>no(new Error('svg'));i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(toySvg(k,pal[0],s,pal[2],S,o,h))});return Promise.all([one(0),one(1)]).then(([a,b])=>({c:a,h:b}))}
 // ================= ПОСАДКА ВЕЩЕЙ =================
 // где у вещи кончается рукав и где её низ (верх: рукав, x, y, капюшон, платье, у курток ещё выкройка); за что держат сумку (x, верх, низ, лево, право). Считается по самим рисункам.
 const WRP=s=>Object.fromEntries(s.split(' ').map(x=>{const[k,v]=x.split(':');return[k,v.split(',').map(Number)]}));
@@ -11705,6 +11774,61 @@ heroSvg=function(o={}){const m=o.m||ME(),W=o.w||m.w,A=heroLay(m,W,o),vb=o.vb||HB
  const g=(L,z,c,bx)=>L.length?`<g${c?` class="${c}"`:''}>${GXE.hero({b:bx||b,L},z)}</g>`:'';
  const body=fl?g(A.B,'l','hhd hbk',[10,-66,80,108])+g(A.L,'l','',[-2,58,104,122])+g(A.T,'l','hbd',[-14,-14,128,166])+`<g class="hhd">${g(A.H,'l','',[4,-72,92,106])}${A.lid?heroLid(A.sk):''}</g>`:g([...A.B,...(b[1]+b[3]>60?A.L:[]),...A.T,...A.H],o.z||'m','');
  return`<svg class="hero4 ${o.cls||''}" viewBox="${vb}" ${o.id?`id="${o.id}"`:''} aria-hidden="true">${fl?'<ellipse cx="50" cy="177" rx="43" ry="5" fill="#000" opacity=".28"/>':''}<g class="hall">${body}</g></svg>`};
+// ================= 3.0: ОБЪЁМНЫЙ ПРОСМОТР =================
+// Вещь на странице товара, в окнах и при распаковке превращается в настоящий объёмный предмет: её можно крутить пальцем, блик бежит по складкам.
+// Если телефон не умеет объёмную графику, остаётся обычная картинка.
+const V3=(()=>{let gl=null,cv=null,wr=null,hn=null,pr=null,U={},bad=false,cur=null,raf=0,seq=0,last=0,bufs=null;
+ const SEL_S='.thb>svg.isv,.flqi>svg.isv,.bxw>svg.isv,.ubi>svg.isv,.srei>svg.isv,.v3d>svg.isv',SEL_A='.hero>svg.isv,.v3d>svg.isv,.aui>svg.isv';
+ const VS='attribute vec2 p;attribute float h;uniform mat4 m;uniform mat3 r;uniform vec4 b;uniform float s,k;varying vec2 uv;varying float bk;void main(){uv=p;bk=s;vec3 v=vec3((p.x-.5)*b.x,(.5-p.y)*b.y,h*s*k);gl_Position=m*vec4(v,1.);}',
+  FS='precision mediump float;varying vec2 uv;varying float bk;uniform sampler2D t,n;uniform mat3 r;uniform float sp,al;void main(){vec4 c=texture2D(t,uv);if(c.a<.04)discard;vec3 N=texture2D(n,uv).xyz;N.xy=N.xy*2.-1.;N.y=-N.y;N=normalize(vec3(N.xy,max(N.z,.05)));vec3 L=normalize(vec3(-.42,.6,.68));float b0=max(dot(N,L),0.);vec3 M=vec3(N.xy,N.z*bk);M=normalize(r*M);float b1=max(dot(M,L),0.);vec3 H=normalize(L+vec3(0.,0.,1.));float q=pow(max(dot(M,H),0.),26.),q0=pow(max(dot(N,H),0.),26.);float rim=pow(1.-abs(M.z),3.);vec3 o=c.rgb/c.a;if(bk<0.)o*=.74;o*=1.+(b1-b0)*.85;o+=(q*.34*sp)*vec3(1.,.98,.94)-q0*.1*sp*o;o+=rim*.1*vec3(.75,.8,1.);float a=c.a*al;gl_FragColor=vec4(clamp(o,0.,1.)*a,a);}';
+ function init(){if(gl||bad)return gl;try{cv=document.createElement('canvas');wr=document.createElement('div');wr.className='v3c';wr.setAttribute('aria-hidden','true');wr.appendChild(cv);hn=document.createElement('span');hn.className='v3h';hn.textContent='↻ крути пальцем';wr.appendChild(hn);gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});if(!gl)throw 0;
+   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');gl.useProgram(pr);
+   for(const k of['m','r','b','s','k','t','n','sp','al'])U[k]=gl.getUniformLocation(pr,k);gl.uniform1i(U.t,0);gl.uniform1i(U.n,1);gl.enable(gl.DEPTH_TEST);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.clearColor(0,0,0,0);bufs={p:gl.createBuffer(),h:gl.createBuffer(),i:gl.createBuffer(),t:gl.createTexture(),n:gl.createTexture()};
+   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();gl=null;wr.remove();cv=wr=null;setTimeout(()=>{bad=false},4000)});drag(wr)}catch(e){bad=true;gl=null;if(e)errLog('объём',e)}return gl}
+ function tex(u,t,src,w,h){gl.activeTexture(u);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!w);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);for(const p of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)}
+ function mesh(h){const{gx,gy,G}=h,n=(gx+1)*(gy+1),P=new Float32Array(n*2),I=new Uint16Array(gx*gy*6);let k=0;for(let y=0;y<=gy;y++)for(let x=0;x<=gx;x++){P[k++]=x/gx;P[k++]=y/gy}k=0;for(let y=0;y<gy;y++)for(let x=0;x<gx;x++){const a=y*(gx+1)+x,b=a+1,c=a+gx+1,d=c+1;I[k++]=a;I[k++]=c;I[k++]=b;I[k++]=b;I[k++]=c;I[k++]=d}
+  gl.bindBuffer(gl.ARRAY_BUFFER,bufs.p);gl.bufferData(gl.ARRAY_BUFFER,P,gl.STATIC_DRAW);let l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,bufs.h);gl.bufferData(gl.ARRAY_BUFFER,G,gl.STATIC_DRAW);l=gl.getAttribLocation(pr,'h');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,1,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bufs.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);cur.n=I.length;gl.uniform4f(U.b,h.b[2],h.b[3],0,0)}
+ // поворот и перспектива
+ function draw(t){const c=cur;if(!c||!gl)return;const cx=Math.cos(c.rx),sx=Math.sin(c.rx),cy=Math.cos(c.ry),sy=Math.sin(c.ry),w=cv.width,h=cv.height,D=c.D,f=c.f,as=w/h,z=c.z||1;
+  // R = Rx·Ry, по столбцам
+  const R=[cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy],n=D*.3,F=D*2,p10=(F+n)/(n-F),p14=2*F*n/(n-F),fx=f/as*z,fy=f*z;
+  const M=[R[0]*fx,R[1]*fy,R[2]*p10,-R[2],R[3]*fx,R[4]*fy,R[5]*p10,-R[5],R[6]*fx,R[7]*fy,R[8]*p10,-R[8],0,(c.dy||0)*fy,-D*p10+p14,D];
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.m,false,M);gl.uniformMatrix3fv(U.r,false,R);gl.uniform1f(U.k,c.k||1);gl.uniform1f(U.sp,c.sp);gl.uniform1f(U.al,1);for(const s of[-1,1]){gl.uniform1f(U.s,s);gl.drawElements(gl.TRIANGLES,c.n,gl.UNSIGNED_SHORT,0)}}
+ const live=c=>c&&c.svg.isConnected&&wr&&wr.isConnected&&!document.hidden&&!ui.adOn&&(c.sheet||!sheetOn());
+ function tick(t){raf=0;const c=cur;if(!c)return;if(!c.svg.isConnected||!wr.isConnected){stop();return}if(!live(c)){raf=requestAnimationFrame(tick);last=t;return}const dt=Math.min(.05,(t-last)/1000||.016);last=t;c.t+=dt;
+  if(c.hold){}else{const calm=RM()?0:1,gy=c.spin?c.ry0:Math.sin(c.t*.9)*.5*calm,gx=(c.hero?0:.06)+Math.sin(c.t*.62)*.07*calm;if(Math.abs(c.vy)>.05){c.ry+=c.vy*dt;c.vy*=Math.pow(.12,dt);if(c.hero&&Math.abs(c.ry)>1.15){c.ry=clamp(c.ry,-1.15,1.15);c.vy*=-.25}}else{// плавно возвращаемся в спокойное покачивание по кратчайшей дуге
+     let d=gy-c.ry%(Math.PI*2);d=((d+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;c.ry+=d*Math.min(1,dt*2.4)}c.rx+=(gx-c.rx)*Math.min(1,dt*3)}
+  if(c.hero&&!c.hold&&Math.abs(c.vy)<.06&&Math.abs(((c.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI)<.05&&c.t>c.end){stop(1);return}
+  draw(t);raf=requestAnimationFrame(tick)}
+ function drag(el){let x=0,y=0,lt=0;el.addEventListener('pointerdown',e=>{if(!cur)return;x=e.clientX;y=e.clientY;lt=e.timeStamp;cur.hold=1;cur.vy=0;cur.mv=0;try{el.setPointerCapture(e.pointerId)}catch(z){}});
+  el.addEventListener('pointermove',e=>{if(!cur||!cur.hold)return;const dx=e.clientX-x,dy=e.clientY-y,dt=Math.max(8,e.timeStamp-lt)/1000;x=e.clientX;y=e.clientY;lt=e.timeStamp;cur.mv+=Math.abs(dx)+Math.abs(dy);cur.ry+=dx*.0135;cur.rx=clamp(cur.rx+dy*.006,-.7,.7);cur.vy=cur.vy*.5+dx*.0135/dt*.5});
+  const up=()=>{if(!cur||!cur.hold)return;cur.hold=0;cur.vy=clamp(cur.vy,-9,9);cur.end=cur.t+.7;if(cur.mv>60&&!cur.hero&&S&&!(S.v3n>4)){S.v3n=(S.v3n|0)+1;hn.classList.add('off')}};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+ function place(c){const s=c.svg.getBoundingClientRect(),h=c.host.getBoundingClientRect(),sc=c.host.offsetWidth?h.width/c.host.offsetWidth:1,w=s.width/sc,k=c.hero?1.3:1.36,W=w*k,H=c.hero?s.height/sc*1.04:W,l=(s.left-h.left)/sc-c.host.clientLeft+c.host.scrollLeft-(W-w)/2,t=(s.top-h.top)/sc-c.host.clientTop+c.host.scrollTop-(H-s.height/sc)/2;wr.style.cssText=`left:${l.toFixed(1)}px;top:${t.toFixed(1)}px;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px`;const d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(2,Math.round(W*d));cv.height=Math.max(2,Math.round(H*d));
+  // угол обзора такой, чтобы вещь совпала с картинкой
+  c.D=520;c.f=c.hero?2*c.D/(248*1.04):2*c.D/(100*k);c.dy=0}
+ function stop(soft){if(raf)cancelAnimationFrame(raf);raf=0;const c=cur;cur=null;if(c){c.svg.classList.remove('v3on');if(c.host.__lv===wr)c.host.__lv=null}if(wr){wr.classList.remove('on');wr.remove()}}
+ function start(c,m){if(cur!==c||!m||!m.h||!m.bm||!c.svg.isConnected){if(cur===c)stop();return}if(!init()){stop();return}try{tex(gl.TEXTURE0,bufs.t,m.bm);tex(gl.TEXTURE1,bufs.n,m.h.nm,m.h.W,m.h.H);if(m.bm.close)m.bm.close();mesh(m.h);c.host.__lv=wr;c.host.appendChild(wr);hn.className='v3h'+(c.hero||S&&S.v3n>2||c.host.offsetWidth<150?' off':'');place(c);last=performance.now();draw(last);wr.classList.add('on');c.svg.classList.add('v3on');if(!raf)raf=requestAnimationFrame(tick)}catch(e){errLog('объём',e);bad=true;stop()}}
+ // что сейчас главное на экране: окно важнее страницы
+ function scan(){if(bad||!S||ui.scr!=='phone')return;const sh=sheetOn(),e=sh?document.querySelector('#sheetL')&&$('#sheetL').querySelector(SEL_S):$('#appL')&&$('#appL').querySelector(SEL_A);
+  if(!e||!e.dataset.gx||!e.getBoundingClientRect().width){if(cur&&!cur.hero&&(!cur.svg.isConnected||sh!==cur.sheet&&!sh))stop();return}
+  if(cur&&cur.hero&&cur.svg.isConnected)return;if(cur&&cur.svg===e&&cur.key===e.dataset.gx){if(wr&&!wr.isConnected&&cur.host.__lv===wr)cur.host.appendChild(wr);return}
+  stop();const[q,c,...x]=e.dataset.gx.split('~'),id=++seq,o={svg:e,host:e.parentElement,key:e.dataset.gx,sheet:sh,t:0,rx:.06,ry:0,vy:0,sp:/^x:/.test(q)?1.1:1,k:1,end:0};cur=o;if(getComputedStyle(o.host).position==='static')o.host.style.position='relative';
+  const cu=x.length?GXE.cu(x[0]):0;setTimeout(()=>{if(cur!==o)return;GXE.rel(q,c,Math.round(clamp(o.host.offsetWidth*1.2,300,720)),m=>start(o,m),cu)},sh?260:180)}
+ // персонаж: по касанию и движению вбок поворачивается целиком
+ function hero(svg,lay,box,v){if(bad||!init())return false;if(cur&&cur.hero)return true;stop();const o={hero:1,svg,host:svg.parentElement,key:'hero',sheet:sheetOn(),t:0,rx:0,ry:0,vy:v||0,sp:.55,k:1,end:1.2,hold:0};cur=o;GXE.relH({b:box,L:lay},2.6,m=>start(o,m));return true}
+ return{scan,stop,hero,on:()=>!!cur,cur:()=>cur,turn:dx=>{if(cur){cur.ry=cur.hero?clamp(cur.ry+dx*.013,-1.2,1.2):cur.ry+dx*.013;cur.vy=cur.vy*.6+dx*.32}},draw:()=>draw()}})();
+// после каждой перерисовки смотрим, есть ли что показать объёмом
+const v3Soon=()=>{clearTimeout(ui.v3T);ui.v3T=setTimeout(()=>{try{V3.scan()}catch(e){errLog('объём',e)}},60)};
+{const a=renderApp;renderApp=function(...x){const r=a(...x);v3Soon();return r};const b=sheet;sheet=function(...x){const r=b(...x);v3Soon();return r};const c=shclose;shclose=function(...x){const r=c(...x);v3Soon();return r};const d=goHome;goHome=function(...x){const r=d(...x);v3Soon();return r}}
+
+// персонаж дома: проведи по нему пальцем вбок — повернётся целиком
+{let d=null;document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#hst4');d=h?{h,x:e.clientX,y:e.clientY,px:e.clientX,id:e.pointerId}:null},true);
+ document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x;if(d.on){V3.turn(e.clientX-d.px);d.px=e.clientX;return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(e.clientY-d.y)*1.2)return;const s=d.h.querySelector('svg.hero4');if(!s)return;const m=ME(),A=heroLay(m,m.w);if(V3.hero(s,[...A.B,...A.L,...A.T,...A.H],HBOX,dx>0?3.4:-3.4)){d.on=1;d.px=e.clientX;ui.hNo=Date.now()}},true);
+ const up=()=>{if(d&&d.on)ui.hNo=Date.now();d=null};document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+ const old=ACT.hpoke;ACT.hpoke=(x,el)=>{if(ui.hNo&&Date.now()-ui.hNo<400)return;return old(x,el)}}
+
+// склад: коснись картинки — вещь откроется крупно и объёмом
+ACT.v3see=d=>{const e=S.inv.find(x=>x.id===d.id);if(!e)return;const it=IT[e.it];snd('pop');sheet(`<div class="v3s"><div class="v3d v3big" style="--tc:${e.ch}">${isvg(it.s,e.ch)}</div><h3>${esc(it.n)}${e.def?' · брак':''}</h3><p class="mut">${esc(e.br)} · ${e.col} · ${e.q} шт. · рынок ≈ ${rub(mval(e))}</p><div class="v3sb"><button class="btn w" data-a="open" data-app="avito" data-v="new2" data-id="${e.id}">Выставить</button>${wearSlot(e.it)&&appOn('room')?`<button class="btn w g" data-a="wear" data-id="${e.id}">Примерить</button>`:''}</div></div>`)};
 /*@@30END*/
 
 netInit();
