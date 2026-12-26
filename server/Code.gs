@@ -14,6 +14,9 @@
 // Пусто — автором считается тот, кому принадлежит этот скрипт.
 const ADMIN_EMAIL = '';
 
+// Номер этого кода. Если в игре нужен номер больше, панель «Разработчик» покажет автору, как обновить сервер.
+const VER = 3;
+
 const LIM = {
   codeWait: 60,        // секунд между письмами на одну почту
   codeHour: 5,         // писем в час на одну почту
@@ -270,7 +273,7 @@ function link(a, b, st) { a.fr = a.fr || {}; b.fr = b.fr || {}; if (st) { a.fr[b
 
 // ================================================================ команды игры
 const API = {
-  ping: () => ({ v: 1 }),
+  ping: () => ({ v: VER }),
 
   // свободен ли ник
   nick(q) { const n = nickOf(q.n); if (!n) return err('nick_form'); const b = nickBusy(n, mailOf(q.e)); return b ? err(b) : {}; },
@@ -329,6 +332,7 @@ const API = {
       const p = auth(q, true); if (p.p !== passHash(p.s, pw)) fail('login_bad');
       for (const id in p.fr || {}) { const x = plById(id, true); if (x) { delete x.fr[p.id]; plSave(x); } }
       for (const [t, k] of [['players', 'p_'], ['saves', 's_'], ['inbox', 'i_']]) { const r = rowOf(t, k + p.id); if (r) freeRow(t, r); }
+      for (const m of supAll()) if (m.u === p.id) { const id = m.id; delete m.id; m.u = ''; m.n = 'удалённый игрок'; writeRow('support', id, [JSON.stringify(m)]); }
       cache().removeAll(['pl|' + p.id, 'in|' + p.id, 'on|' + p.id]); return {};
     });
   },
@@ -337,9 +341,11 @@ const API = {
   save(q) {
     const d = String(q.d || ''); if (d.length > CH * 10 || !/^RS[ZJ]1:[A-Za-z0-9+\/=]+$/.test(d)) fail('bad');
     return locked(() => {
-      const p = pub(auth(q, true), q), m = saveMeta(p.id), rev = m ? m.rev : 0; if (!q.f && rev !== (+q.r || 0)) return { cf: m };
+      const p = pub(auth(q, true), q), m = saveMeta(p.id), rev = m ? m.rev : 0, dv = String(q.dv || '').slice(0, 40);
+      // если в прошлый раз сохраняло это же устройство, его игра самая новая, даже когда прошлый ответ до него не дошёл
+      if (!q.f && rev !== (+q.r || 0) && !(m && dv && m.dv === dv)) return { cf: m };
       const parts = []; for (let i = 0; i < d.length; i += CH) parts.push('.' + d.slice(i, i + CH));
-      const M = { rev: rev + 1, at: Date.now(), l: p.l, c: p.c }; writeRow('saves', 's_' + p.id, [JSON.stringify(M)].concat(parts)); p.seen = Date.now(); plSave(p); return { rev: M.rev, at: M.at };
+      const M = { rev: rev + 1, at: Date.now(), l: p.l, c: p.c, dv: dv }; writeRow('saves', 's_' + p.id, [JSON.stringify(M)].concat(parts)); p.seen = Date.now(); plSave(p); return { rev: M.rev, at: M.at };
     });
   },
   load(q) { const p = auth(q); return { sv: saveRead(p.id) }; },
@@ -350,7 +356,7 @@ const API = {
     if (ack.length && inbox(p.id).some(x => ack.includes(x.i))) locked(() => inSave(p.id, inbox(p.id, true).filter(x => !ack.includes(x.i))));
     if (out.length) locked(() => { p = pub(auth(q, true), q); for (const m of out) { const i = String(m && m.i || ''); if (!/^[\w-]{4,40}$/.test(i)) continue; try { send(p, m, i); res[i] = 'ok'; } catch (x) { if (!x || !x.api) throw x; res[i] = x.api; } } });
     pub(p, q); cache().put('on|' + p.id, JSON.stringify({ l: p.l, c: p.c }), 100);
-    return Object.assign({ inb: inbox(p.id), res: res, own: isOwn(p) ? 1 : 0, n: p.n, tx: p.tx || 0, ref: p.fa || 0 }, friendsOf(p), docsFor(p, q.lv));
+    return Object.assign({ inb: inbox(p.id), res: res, own: isOwn(p) ? 1 : 0, n: p.n, tx: p.tx || 0, ref: p.fa || 0 }, isOwn(p) ? { su: supNew() } : {}, friendsOf(p), docsFor(p, q.lv));
   },
   live(q) { return docsFor(null, q.lv); },
 
@@ -430,31 +436,45 @@ const API = {
     });
   },
 
-  // поддержка: сообщение о баге или идея. Приходит в панель «Разработчик» и письмом на почту автора
+  // поддержка: любое письмо игрока, и с аккаунтом, и без. Приходит в панель «Разработчик» и на почту автора
   sup(q) {
-    const x = String(q.x || '').trim().slice(0, 600); if (x.length < 5) fail('bad');
-    const p = q.u ? auth(q) : null; if (!hit('sp|' + (p ? p.id : 'g'), p ? 6 : 40, 3600)) fail('many');
-    const id = 'm_' + Date.now().toString(36) + rnd().slice(0, 6), m = { k: q.k === 'idea' ? 'idea' : 'bug', x: x, u: p ? p.id : '', n: p ? p.n : 'гость', at: Date.now(), st: '', ver: String(q.ver || '').slice(0, 8) };
-    locked(() => writeRow('support', id, [JSON.stringify(m)]));
-    try {
-      // писем с кодами не больше 100 в сутки, поэтому письма о сообщениях — не чаще 15 за 6 часов и только если запас есть
-      if (MailApp.getRemainingDailyQuota() > 30 && hit('sp|mail', 15, 21600))
-        MailApp.sendEmail({ to: admin(), name: 'Рессейлинг', subject: (m.k === 'idea' ? '💡 Идея' : '🐞 Баг') + ' от «' + m.n + '»', body: m.x + '\n\nОтветить и отметить можно в игре: «Разработчик» → «Письма».' });
-    } catch (e) { console.error(e); }
+    const x = String(q.x || '').trim().slice(0, 1000); if (x.length < 2) fail('bad');
+    let p = null; if (q.u) try { p = auth(q); } catch (e) { if (!e || !e.api) throw e; }      // вход устарел: письмо всё равно берём
+    const tag = v => /^[\w-]{4,40}$/.test(String(v || '')) ? String(v) : '', one = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+    const i = tag(q.i), who = p ? p.id : 'g' + tag(q.g), was = i && cache().get('spi|' + who + i);
+    if (was) return { id: was };                                                               // ответ потерялся по дороге, телефон прислал то же письмо ещё раз
+    if (!hit('sp|' + who, 10, 3600) || (!p && !hit('sp|guests', 150, 3600))) fail('many');
+    const id = 'm_' + Date.now().toString(36) + rnd().slice(0, 12), m = {
+      k: ['bug', 'idea', 'ask', 'abuse'].includes(q.k) ? q.k : 'bug', x: x, u: p ? p.id : '', n: p ? p.n : ('гость ' + one(q.n, 16)).trim(), at: Date.now(), st: '',
+      ver: one(q.ver, 8), l: num(q.l, 60), dv: one(q.dv, 120), er: one(q.er, 600)
+    };
+    locked(() => writeRow('support', id, [JSON.stringify(m)])); if (i) cache().put('spi|' + who + i, id, 21600);
+    cache().remove('sp|new'); try { supMail(m); } catch (e) { console.error(e); }
     return { id: id };
   },
+  // игрок спрашивает, ответил ли автор: у гостей нет входящих, поэтому ответ ищем по номеру письма
+  supa(q) {
+    if (!hit('sa|' + String(q.g || q.u || '-').slice(0, 40), 40, 3600)) fail('many'); const A = {};
+    for (const id of (Array.isArray(q.L) ? q.L : []).slice(0, 12).map(String)) {
+      const r = /^m_[0-9a-z]{6,24}$/.test(id) ? rowOf('support', id) : 0; if (!r) continue;
+      const m = JSON.parse(readRow('support', r)[1]); A[id] = { st: m.st || '', R: supR(m) };
+    }
+    return { A: A };
+  },
   sups(q) {
-    const p = auth(q); if (!isOwn(p)) fail('auth'); const s = tab('support'), last = s.getLastRow(), L = [];
-    if (last > 1) for (const r of s.getRange(2, 1, last - 1, 2).getValues()) { const id = String(r[0]); if (id.indexOf('m_') !== 0) continue; const m = JSON.parse(r[1]); m.id = id; L.push(m); }
-    L.sort((a, b) => b.at - a.at); return { L: L.slice(0, 100) };
+    const p = auth(q); if (!isOwn(p)) fail('auth'); const L = supAll(), old = L.filter(m => m.st === 'done' && m.at < Date.now() - 60 * DAY).slice(0, 20);
+    if (old.length) locked(() => { for (const m of old) { const r = rowOf('support', m.id); if (r) freeRow('support', r); } });
+    return { L: L.filter(m => !old.includes(m)).slice(0, 200), nw: L.filter(m => !m.st).length, mail: MailApp.getRemainingDailyQuota() };
   },
   supdo(q) {
     const p = auth(q); if (!isOwn(p)) fail('auth'); const id = String(q.id || ''); if (!/^m_[0-9a-z]{6,24}$/.test(id)) fail('bad');
     return locked(() => {
-      const r = rowOf('support', id); if (!r) fail('bad'); if (q.y === 'del') { freeRow('support', r); return {}; }
+      const r = rowOf('support', id); if (!r) fail('bad'); cache().remove('sp|new'); if (q.y === 'del') { freeRow('support', r); return {}; }
       const m = JSON.parse(readRow('support', r)[1]);
-      if (q.y === 'ans') { const t = String(q.x || '').trim().slice(0, 400); if (!t) fail('bad'); m.a = t; if (m.u) inPush(m.u, { i: 's' + rnd().slice(0, 12), k: 's', m: id, t: t, at: Date.now() }); }
-      else if (q.y === 'todo' || q.y === 'done') m.st = q.y; else fail('bad');
+      if (q.y === 'ans') {
+        const t = String(q.x || '').trim().slice(0, 400); if (!t) fail('bad'); m.R = supR(m).concat({ t: t, at: Date.now() }).slice(-10); m.a = t; if (!m.st) m.st = 'todo';
+        if (m.u) inPush(m.u, { i: 's' + rnd().slice(0, 12), k: 's', m: id, t: t, at: Date.now() });
+      } else if (q.y === 'todo' || q.y === 'done') m.st = q.y; else fail('bad');
       writeRow('support', id, [JSON.stringify(m)]); return {};
     });
   }
@@ -472,4 +492,31 @@ function send(p, m, i) {
     const x = String(m.t || '').trim().slice(0, 150); if (!x) return; if (!hit('ms|' + p.id, 40, 60)) fail('many');
     inPush(t.id, { i: i, k: 'm', f: p.id, n: p.n, t: x, at: Date.now() });
   }
+}
+
+// ---------------------------------------------------------------- поддержка
+const supR = m => m.R || (m.a ? [{ t: m.a, at: m.at }] : []);
+function supAll() {
+  const s = tab('support'), last = s.getLastRow(), L = [];
+  if (last > 1) for (const r of s.getRange(2, 1, last - 1, 2).getValues()) { const id = String(r[0]); if (id.indexOf('m_') !== 0) continue; const m = JSON.parse(r[1]); m.id = id; L.push(m); }
+  return L.sort((a, b) => b.at - a.at);
+}
+// сколько писем автор ещё не разобрал и какое пришло последним
+function supNew() {
+  const c = cache().get('sp|new'); if (c) return JSON.parse(c); const N = supAll().filter(m => !m.st), r = N.length ? { n: N.length, id: N[0].id, w: N[0].n, x: N[0].x.slice(0, 120) } : { n: 0 };
+  cache().put('sp|new', JSON.stringify(r), 21600); return r;
+}
+// Почта Google даёт около 100 писем в сутки, и последние 25 всегда берегутся для кодов входа.
+// Если писем от игроков слишком много, они копятся в панели, а в следующем письме написано, сколько их ждёт.
+function supMail(m) {
+  const C = cache(), wait = +C.get('sp|wait') || 0;
+  if (MailApp.getRemainingDailyQuota() <= 25 || !hit('sp|mail', 25, 21600)) { C.put('sp|wait', String(wait + 1), 21600); return; }
+  const K = { bug: '🐞 Баг', idea: '💡 Идея', ask: '❓ Вопрос', abuse: '🚫 Жалоба' }, h = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const inf = [m.l ? 'уровень ' + m.l : '', m.ver ? 'версия ' + m.ver : '', m.dv].filter(Boolean).join(' · '), more = wait ? 'Ещё писем ждёт в панели: ' + wait : '', how = 'Ответить можно в игре: «Разработчик» → «Письма».';
+  MailApp.sendEmail({
+    to: admin(), name: 'Рессейлинг', subject: K[m.k] + ' от «' + m.n + '»: ' + m.x.replace(/\s+/g, ' ').slice(0, 60),
+    body: [m.x, inf, m.er ? 'Ошибки: ' + m.er : '', more, how].filter(Boolean).join('\n\n'),
+    htmlBody: '<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:22px;background:#f6f6fa;border-radius:16px"><p style="margin:0 0 6px;color:#d6331f;font-weight:bold">' + K[m.k] + ' · ' + h(m.n) + '</p><p style="margin:0 0 14px;padding:14px;background:#fff;border-radius:12px;font-size:17px;white-space:pre-wrap">' + h(m.x) + '</p><p style="margin:0 0 6px;font-size:13px;color:#666">' + h(inf) + '</p>' + (m.er ? '<p style="margin:0 0 6px;font-size:13px;color:#a33">Ошибки: ' + h(m.er) + '</p>' : '') + (more ? '<p style="margin:0 0 6px;font-size:14px"><b>' + more + '</b></p>' : '') + '<p style="margin:10px 0 0;font-size:13px;color:#666">' + how + '</p></div>'
+  });
+  C.remove('sp|wait');
 }
