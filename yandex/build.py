@@ -46,6 +46,7 @@ rep("}${promoSec()}${saveSec()}","}${saveSec()}")
 rep('<button class="big" data-a="newacc">Зарегистрироваться</button><button class="big alt" data-a="logacc">Войти</button><button class="lnk" data-a="play">Играть без аккаунта</button>','<button class="big" data-a="play">Играть</button>')
 rep("""${ACC?'':'<div class="lb2"><button class="big alt" data-a="logacc">Войти</button><button class="big alt" data-a="newacc">Регистрация</button></div>'}""","")
 rep("'играешь без аккаунта'","'начинающий перекуп'")
+rx(r'<div class="sec"><h3>Друзья и поддержка</h3>.*?</button></div>','<div class="sec"><h3>Дуэли</h3><button class="btn w gold" data-a="open" data-app="duel">⚔️ Сыграть с другом по коду</button></div>')
 
 # --- друзей здесь нет (нужен сервер), вместо них — дуэли с Валерой и по коду
 rep("'crypto','friends','top'","'crypto','duel','top'")
@@ -67,6 +68,10 @@ rep("const BRAND_SAFE=false;","const BRAND_SAFE=true;")
 rx(r"const BRANDS=\[.*?\]\];","const BRANDS=[];")
 rx(r"(?<=const BIT=`).*?(?=`)","")
 rx(r"\n  B:\[\['Nike'.*?\]\],\n","\n  B:[['','']],\n")
+rx(r"const TMX=\{.*?\]\};","const TMX={y2k:[],arc:[],str:[]};")
+rx(r"const BRC=\{.*?\};","const BRC={};")
+rep("Из одежды ищи Miu Miu, Jacquemus, Acne и укороченные куртки ✨","Из одежды ищи укороченные куртки и широкие джинсы ✨")
+rep("Поздравляем! Вам подарок — iPhone 17 Pro","Поздравляем! Вам подарок — новый смартфон")
 rep('placeholder="Nike, худи, стоник, 卫衣…"','placeholder="Худи, кроссы, пуховик…"')
 rep("tI('1688',17)","tI('ОПТ',17)");rep(">得物<",">P<");rep("tI('淘')","tI('T')");rep("tI('拼')","tI('PP',22)")
 for a,b in[('淘宝','包裹'),('拼多多','快递'),('得物','货物'),('阿里巴巴','批发'),('京东','商店'),('微店','小店')]:s=s.replace(a,b)
@@ -82,7 +87,9 @@ rx(r"Без аккаунта сохранение хранится только 
 end="""
 // ================= ЯНДЕКС ИГРЫ =================
 AG.tg='<svg viewBox="0 0 48 48"><path d="M8 10h32a4 4 0 014 4v17a4 4 0 01-4 4H23l-10 8v-8H8a4 4 0 01-4-4V14a4 4 0 014-4z" fill="#fff"/><path d="M13 19h22M13 26h14" stroke="#2aa0dc" stroke-width="3" stroke-linecap="round"/></svg>';APPS.tg.ig=AG.tg;APPS.tg.ib='#6a4be0';
-delete APPS.friends;delete ARG.fake;"""+("" if ORBITA else "delete TGV.mu;")+"""
+delete APPS.friends;delete ARG.fake;
+// писем автору без сервера не бывает: раздел убираем, отзывы приходят на страницу игры
+delete APPS.sup;for(const g of HG){const i=g[1].indexOf('sup');if(i>=0)g[1].splice(i,1)}"""+("" if ORBITA else "delete TGV.mu;")+"""
 APPS.duel={n:'Дуэли',d:'Кто заработает больше за три дня',ib:'linear-gradient(135deg,#e2452e,#5a1fb0)',ig:'<svg viewBox="0 0 48 48"><path d="M9 7l19 19-4 4L7 13V7zM39 7l-19 19 4 4 17-17V7z" fill="#fff"/><path d="M12 27l9 9-3 3-3-3-5 5-3-3 5-5-3-3zM36 27l-9 9 3 3 3-3 5 5 3-3-5-5 3-3z" fill="#ffd34d"/></svg>',c:'#c8321a',render:(v,p)=>v==='dueld'?duPage(p.id):v==='duelg'?duPlay():duList()};
 HELP.duel={t:'Дуэли',b:['Три дня торговли: у обоих 10 000 ₽ и одинаковый рынок. Кто заработает больше, тот и победил.','Тренируйся с Валерой или сыграй и отправь свой код другу. Когда он сыграет, введи его код здесь.']};
 {const old=openApp;openApp=function(a,v,p){if(a==='friends')a='duel';if(v==='mu'&&!TGV.mu)v='main';old(a,v,p)}}
