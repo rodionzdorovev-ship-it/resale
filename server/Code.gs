@@ -280,7 +280,7 @@ const API = {
 
   // регистрация: 1) письмо с кодом
   reg1(q) {
-    const e = mailOf(q.e), n = nickOf(q.n), p = passOf(q.p); if (!e) fail('mail_form'); if (!n) fail('nick_form');
+    const e = mailOf(q.e), n = nickOf(q.n), p = passOf(q.p); if (!e) fail('mail_form'); if (!/@(gmail|googlemail)\.com$/.test(e)) fail('mail_gm'); if (!n) fail('nick_form');
     if (plByMail(e)) fail('mail_used'); const b = nickBusy(n, e); if (b) fail(b);
     const salt = rnd().slice(0, 32);
     sendCode(e, 'reg', { nick: n, s: salt, p: passHash(salt, p), ref: String(q.ref || '').toUpperCase().slice(0, 6) }, nickKey(n)); return { s: LIM.codeWait };
