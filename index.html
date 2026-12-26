@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-scr="load">
 <head><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Рессейлинг"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,7 +21,7 @@ input{font:inherit;font-size:16px;color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
 .ic{width:22px;height:22px;flex:none}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}[data-scr=load] #scene{display:none}@media (max-width:520px),(max-height:560px){[data-scr=phone] #scene{display:none}}
 .snow{animation:fall 10s linear infinite}
 @keyframes fall{from{transform:translateY(0)}to{transform:translateY(420px)}}
 .gl circle:nth-child(4n+1){animation:tw 1.6s ease-in-out infinite alternate}
@@ -108,7 +108,7 @@ input{font:inherit;font-size:16px;color:inherit}
 .phone .sb1,.phone .sb2,.phone .sb3{position:absolute;width:4px;border-radius:2px;background:#2c2c33}
 .sb1{left:-7px;top:20%;height:56px}.sb2{left:-7px;top:29%;height:56px}.sb3{right:-7px;top:24%;height:88px}
 .screen{position:relative;height:100%;border-radius:46px;overflow:hidden;background:#000;isolation:isolate}
-@media (max-width:520px),(max-height:560px){#phoneWrap{padding:0}.phone{width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;animation:none}.phone .sb1,.phone .sb2,.phone .sb3,.island{display:none}.screen{border-radius:0}}
+@media (max-width:520px),(max-height:560px){#phoneWrap{padding:0}.phone{width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;animation:none}.phone .sb1,.phone .sb2,.phone .sb3,.island{display:none}.screen{border-radius:0}.phone[data-body]{animation:none}}
 .sbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 28px 0 32px;font-weight:700;font-size:15px;z-index:30;pointer-events:none;color:#fff}
 .screen[data-sb=dark] .sbar{color:#111}
 .island{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:100px;height:28px;border-radius:16px;background:#000}
@@ -432,7 +432,7 @@ input{font:inherit;font-size:16px;color:inherit}
 .big2{font:900 24px/1.2 var(--disp);color:#16161a}
 /* ---- статус-бар и центр уведомлений ---- */
 .sbar{pointer-events:auto;cursor:pointer;touch-action:none}
-.sbn{min-width:18px;height:18px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/18px var(--ui);text-align:center;padding:0 5px;margin-left:4px}
+.sbn{display:inline-block;vertical-align:middle;min-width:18px;height:18px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/18px var(--ui);text-align:center;padding:0 5px;margin-left:4px}
 .sbn:empty{display:none}
 .sbp{font-size:12px;font-weight:800;margin-left:6px;opacity:.85}
 .ncL{position:absolute;inset:0;z-index:56;display:none}
@@ -878,7 +878,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .ap:active .ti{transform:scale(.88)}
 .w1:active,.w2:active,.w3:active{transform:scale(.97)}
 .btn:not(.g):not(.s)::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
-@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+@keyframes sheen{0%,70%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(475%) skewX(-18deg)}}
 /* приложение: при открытии содержимое въезжает волной */
 .app.fresh .ah .at{animation:hin .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes hin{from{opacity:0;transform:translateX(14px)}}
@@ -931,7 +931,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 .w1,.w2,.w3{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 24px -12px rgba(0,0,0,.5)}
 .w1::after,.w2::after,.w3::after{content:'';position:absolute;top:-50%;left:-80%;width:50%;height:200%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(12deg);animation:wsh 7s ease-in-out infinite;pointer-events:none}
 .w2::after{animation-delay:2.3s}.w3::after{animation-delay:4.6s}
-@keyframes wsh{0%,75%{left:-80%}100%{left:160%}}
+@keyframes wsh{0%,75%{transform:rotate(12deg) translateX(0)}100%{transform:rotate(12deg) translateX(480%)}}
 #hBal{display:inline-block;transition:color .3s}
 #hBal.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{40%{transform:scale(1.12)}}
@@ -1088,13 +1088,13 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 @keyframes camb{0%,90%,100%{transform:none}93%{transform:scale(1.15) rotate(-8deg)}96%{transform:scale(1)}}
 .nt .pola{background:#f4f1ea}
 /* ===== часть 2: обои и корпуса новых уровней ===== */
-[data-wp="aurora"]{background:radial-gradient(ellipse 80% 30% at 30% 28%,rgba(64,255,170,.55),transparent 70%),radial-gradient(ellipse 70% 26% at 72% 40%,rgba(150,80,255,.5),transparent 70%),radial-gradient(circle at 20% 15%,#fff 0 1px,transparent 1.6px) 0 0/41px 37px,linear-gradient(#02101a,#0a2a3a 55%,#0b1f2a);background-size:200% 100%,200% 100%,auto,auto;animation:wpAur 14s ease-in-out infinite alternate}
-@keyframes wpAur{to{background-position:100% 0,0 0,0 0,0 0}}
+[data-wp="aurora"]{background:radial-gradient(ellipse 80% 30% at 30% 28%,rgba(64,255,170,.55),transparent 70%),radial-gradient(ellipse 70% 26% at 72% 40%,rgba(150,80,255,.5),transparent 70%),radial-gradient(circle at 20% 15%,#fff 0 1px,transparent 1.6px) 0 0/41px 37px,linear-gradient(#02101a,#0a2a3a 55%,#0b1f2a);background-size:200% 100%,200% 100%,auto,auto}
+
 [data-wp="gz"]{background:radial-gradient(circle at 50% 104%,rgba(255,80,60,.55),transparent 45%),linear-gradient(90deg,transparent 47%,#ff5a3c 47.5% 48.5%,transparent 49%) 0 100%/100% 62% no-repeat,repeating-linear-gradient(90deg,#0d0a1c 0 22px,#160f2a 22px 30px,#0d0a1c 30px 46px) 0 100%/100% 26% no-repeat,radial-gradient(circle at 18% 30%,rgba(255,190,60,.8) 0 3px,transparent 5px) 0 0/60px 70px,linear-gradient(#1a0b26,#4a1430 60%,#7a2a2a)}
 [data-wp="city"]{background:linear-gradient(#0b1020,#0b1020) 0 100%/15% 30% no-repeat,linear-gradient(#141c38,#141c38) 13% 100%/12% 46% no-repeat,linear-gradient(#0b1020,#0b1020) 27% 100%/11% 26% no-repeat,linear-gradient(#18224a,#18224a) 39% 100%/13% 56% no-repeat,linear-gradient(#0b1020,#0b1020) 53% 100%/11% 36% no-repeat,linear-gradient(#141c38,#141c38) 68% 100%/14% 48% no-repeat,linear-gradient(#0b1020,#0b1020) 84% 100%/11% 30% no-repeat,linear-gradient(#18224a,#18224a) 100% 100%/12% 42% no-repeat,radial-gradient(circle at 78% 20%,#ffe9b0 0 4%,rgba(255,200,120,.3) 9%,transparent 22%),linear-gradient(#0b1430,#3a2f6a 48%,#e07a5f 82%,#f4a261)}
 [data-wp="empire"]{background:radial-gradient(circle at 50% 30%,rgba(255,206,90,.45),transparent 40%),repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,215,120,.09) 0 6deg,transparent 6deg 18deg),linear-gradient(160deg,#1a0a2e,#3a1458 50%,#5a1a3a)}
-[data-wp="legend"]{background:radial-gradient(circle at 50% 34%,#fff3c0 0 3%,rgba(255,200,60,.6) 8%,transparent 32%),repeating-conic-gradient(from 0deg at 50% 34%,rgba(255,200,60,.16) 0 4deg,transparent 4deg 12deg),linear-gradient(#000,#1a1305 60%,#3a2a08);animation:wpLeg 30s linear infinite}
-@keyframes wpLeg{to{background-position:0 0,0 0,0 0}}
+[data-wp="legend"]{background:radial-gradient(circle at 50% 34%,#fff3c0 0 3%,rgba(255,200,60,.6) 8%,transparent 32%),repeating-conic-gradient(from 0deg at 50% 34%,rgba(255,200,60,.16) 0 4deg,transparent 4deg 12deg),linear-gradient(#000,#1a1305 60%,#3a2a08)}
+
 [data-body="cham"]{background:linear-gradient(120deg,#ff5fa2,#ffb347,#5fd38d,#4aa8ff,#a46bff,#ff5fa2);background-size:400% 400%;animation:bdCham 9s ease infinite}
 @keyframes bdCham{50%{background-position:100% 50%}}
 [data-body="carbon"]{background:repeating-linear-gradient(45deg,#1c1d21 0 4px,#2a2c31 4px 8px),#1c1d21;background-blend-mode:normal}
@@ -1782,6 +1782,8 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 /* персонаж: моргает, дышит, голова чуть покачивается */
 .hlid{opacity:0;animation:hlid 4.8s infinite}@keyframes hlid{0%,95.4%,98.6%,100%{opacity:0}96%,98%{opacity:1}}
 .hero4 .hall{filter:none}.hbk{animation-name:hhd4}
+/* пока рисуются слои, виден мягкий силуэт, потом персонаж проявляется целиком */
+.hsil{opacity:0;fill:#7d84a3;pointer-events:none}.hero4 .hall{transition:opacity .35s}.hero4:has(g[data-gx]:empty:not([data-f])) .hall{opacity:0;animation:hwsh .4s 12s forwards}.hero4:has(g[data-gx]:empty:not([data-f])) .hsil{animation:hspu .9s ease-in-out infinite alternate}@keyframes hwsh{to{opacity:1}}@keyframes hspu{from{opacity:.14}to{opacity:.32}}
 /* объёмный просмотр */
 .v3c{position:absolute;z-index:2;opacity:0;transition:opacity .25s;touch-action:pan-y;cursor:grab;pointer-events:none}.v3c.on{opacity:1;pointer-events:auto}.v3c canvas{width:100%;height:100%;display:block}#hst4,#hst4 .v3c{touch-action:pan-y}.v3c:active{cursor:grabbing}
 .v3on{opacity:0!important}.v3h{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:5px 11px;border-radius:99px;background:#0009;color:#fff;font-size:12px;font-weight:700;pointer-events:none;transition:opacity .5s}.v3h.off{opacity:0}
@@ -1898,7 +1900,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.app:not(.fresh) .cards>.card2,.app:not(.fresh) .ab .rvl{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}}
 @keyframes rvl{from{opacity:.35;translate:0 26px;scale:.94}}
 /* персонаж появляется целиком, а не по частям */
-.hero4 .hall{transition:opacity .22s}.hero4 .hall:has([data-gx]:not([data-z])){animation:hallw 3s steps(1) both}@keyframes hallw{from{opacity:0}}
+
 /* распаковка: вещь крупнее */
 .ubi svg.isv{width:168px;height:168px}.ubi .v3h{display:none}
 .v3t::after{right:2px!important;bottom:2px!important}
@@ -1956,7 +1958,7 @@ textarea.fi{padding:10px 12px;resize:vertical;font:inherit;margin-bottom:8px}
    <div class="fld"><label for="rPass">Пароль</label><div class="inp"><input id="rPass" type="password" autocomplete="new-password" placeholder="Минимум 6 символов"><button type="button" data-a="peye">Показать</button></div></div>
    <label class="chk"><input id="rAgree" type="checkbox"><span>Обещаю не продавать брак без пометки</span></label>
    <div class="fld"><label for="rRef">Код друга — если позвали</label><div class="inp"><input id="rRef" autocomplete="off" maxlength="6" autocapitalize="characters" placeholder="Необязательно"></div></div>
-   <p class="rmail">✉️ Код придёт <b>только на почту</b> — не в SMS и не в Telegram. Укажи настоящий адрес.</p>
+   <p class="rmail">✉️ Код придёт <b>только на почту</b> — не в SMS и не в мессенджер. Укажи настоящий адрес.</p>
    <div class="err" id="rErr" role="alert"></div>
    <button class="big" type="submit" id="rBtn1">Получить код на почту</button>
    <div class="rlk"><button type="button" class="lnk" data-a="rgsw" data-v="L">Уже есть аккаунт? Войти</button></div>
@@ -4262,7 +4264,7 @@ postMessage({n:j.n,b,h,bm,er:ER.length?ER.splice(0):0},bm?[bm]:[])};postMessage(
  const put=(id,b)=>idb().then(d=>{if(d)try{const t=d.transaction('p','readwrite');t.onerror=t.onabort=e=>{if(e&&e.preventDefault)e.preventDefault()};t.objectStore('p').put({k:ver+id,t:Date.now(),b})}catch(e){}});
  // ---------- картинка готова ----------
  function done(j,b,sv){if(UR.has(j.id))return;const u=URL.createObjectURL(b);UR.set(j.id,u);if(sv&&(!j.o.cu||j.o.cu.w))put(j.id,b);const s=WT.get(j.id);WT.delete(j.id);if(s)for(const e of s.s)if(e.isConnected&&e.dataset.gx===j.key&&!(zUp[e.dataset.z]>zUp[j.z]))fill(e,u,j.z);if(UR.size>900&&UR.size%50===0)sweep()}
- const fail=j=>{WT.delete(j.id);UR.set(j.id,'')};
+ const fail=j=>{const s=WT.get(j.id);WT.delete(j.id);UR.set(j.id,'');if(s)for(const e of s.s)e.dataset.f=1};
  function sweep(){const on=new Set();document.querySelectorAll('image[href^="blob:"]').forEach(e=>on.add(e.getAttribute('href')));let n=UR.size-600;for(const[k,u]of UR){if(n<=0)break;if(!on.has(u)){UR.delete(k);if(u)URL.revokeObjectURL(u);n--}}}
  function fill(e,u,z){if(!u)return;let i=e.querySelector('image');const nw=!i;if(i&&i.getAttribute('href')===u){e.dataset.z=z;return}
   const n=document.createElementNS(KEY,'image');const bx=(e.dataset.b||'0 0 100 100').split(' ');['x','y','width','height'].forEach((k,i)=>n.setAttribute(k,bx[i]));n.setAttribute('href',u);
@@ -4272,7 +4274,7 @@ postMessage({n:j.n,b,h,bm,er:ER.length?ER.splice(0):0},bm?[bm]:[])};postMessage(
  function best(key,z){const L=z==='l'?['l','m','s']:z==='m'?['m','l','s']:['s','m','l'];for(const k of L){const u=has(key,k);if(u)return[u,k]}return null}
  // ---------- просьба нарисовать ----------
  function want(e,z,pri){const key=e.dataset.gx;if(!key)return;const b=best(key,z);if(b){if(!e.dataset.z||e.dataset.z!==b[1]&&zUp[b[1]]>zUp[e.dataset.z||'s']||!e.querySelector('image'))fill(e,b[0],b[1]);if(zUp[b[1]]>=zUp[z])return}
-  const id=key+'~'+z;if(UR.has(id))return;const s=WT.get(id);if(s){s.s.add(e);if(pri<s.j.pri)s.j.pri=pri;return}
+  const id=key+'~'+z;if(UR.has(id)){if(!UR.get(id)&&!b)e.dataset.f=1;return}const s=WT.get(id);if(s){s.s.add(e);if(pri<s.j.pri)s.j.pri=pri;return}
   if(key[0]==='H'&&key[1]===':'){const h=HM.get(key);if(!h)return;const j={id,key,z,q:h,c:'',S:SZH[z],o:{},pri,sq:++seq,k:'c',af:7};WT.set(id,{s:new Set([e]),j});get(id).then(b=>{if(b)return done(j,b);if(z==='l'&&e.isConnected&&!e.dataset.z)want(e,'m',-1);Q.push(j);pump()});return}
   const[q,c,...X]=key.split('~'),o={};for(const x of X)if(x==='n'){o.n=1;o.b=[-6,-6,112]}else if(CU.has(x))o.cu=CU.get(x);const j={id,key,z,q,c,S:SZ[z],o,pri,sq:++seq,k:'p',af:hash(q)};WT.set(id,{s:new Set([e]),j});
   if(o.cu&&!o.cu.w){Q.push(j);pump();return}
@@ -5525,8 +5527,8 @@ const dstr=d=>{const x=dOf(d);return x.getDate()+' '+MON[x.getMonth()]};
 const hhmm=t=>String(Math.floor(t%DAY/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const KEY='resseling_save_v1';
 // ВЕРСИЯ ИГРЫ. Чтобы игроки увидели кнопку «Обновить»: увеличь VER на 1, поменяй VERN и NEWS — и то же самое впиши в version.json
-const VER=7,VERN='2.1';
-const NEWS=['👕 Одежда теперь сидит по фигуре, игра стала объёмнее','👖 Новинки: багги-джинсы «Артур» и рубашка-топ','🎁 Открывай все сундуки разом','⭐ Мини-игры в Телеграме дают звёзды','🧸 12+: подарки и вещи теперь выбираешь сам, без игры на удачу','💬 Поддержка: пиши автору о багах и идеях','🔕 Уведомления можно выключить','🛠 Исправлено: фотосессия, торг с продавцом, «открыто в другом окне» и другое'];
+const VER=8,VERN='3.0';
+const NEWS=['🧵 Новая графика: ткань, швы, молнии. Каждая вещь нарисована заново','🧊 3D: крути вещи, персонажа и комнату пальцем','👖 162 новые вещи: If Six Was Nine, Tornado Mart, Hyoma, HBA, Rick Owens и другие','📣 Маркеты в Телеграме: пиши продавцам и лови вещи ниже рынка','💬 Покупатели на Авито пишут чаще','🎯 Прогресс заданий видно на главном экране','🧽 Мастерская заново: щётка с пеной, пресс и игла. В кастоме свои шнурки и подошва','🆘 Поддержка: письма доходят до автора, ответ приходит в игру','🛠 Исправлено: «кто-то ещё играет», молчащие покупатели и другое'];
 
 function newState(email,nick){
  const s={v:1,ver:VER,seed:(R()*1e9)|0,email,nick,t:9*60,money:15000,dep:0,xp:0,lvl:1,inv:[],orders:[],lst:[],ac:[],sc:{},loans:[],tx:[],adv:{},advN:0,advAt:0,advNt:0,nc:[],adT:{},ch:0,chS:{sold:0,profit:0,hype:0},apps:{},apV:1,newA:{},evq:[],ev:{},req:[],tax:{on:false,due:0,since:0,paidN:0,paid:0,late:0},taxDl:0,dump:0,brand:'',brandM:1.1,sv:2,tut:0,lvS:1,chW:0,hs:{},pack:0,ph:{cam:0,mem:0,cpu:0,body:'def',own:{def:1}},pvz:[],camp:null,niche:[],nicheCh:0,fav:{},mail:[],rev:[],cpn:[],boostC:0,bought:{},gf:{},born:Date.now(),fr:null,dq:null,lr:{last:'',n:0},au:null,hist:[],prof:{},mkc:{},s2:null,newsAt:0,evAt:0,promo:{},s1f:0,slN:0,slD:0,tours:{},ct:null,room:{own:{},cs:'none',sp:0},box:{n:0,h:[]},cny:{},annAt:0,dealAt:0,lotAt:0,chest:{b:1,s:0,g:0,l:0},giftAt:0,giftN:0,cmb:{n:0,at:0,best:0},arc:{d:'',n:0,ex:0,best:{}},ps:null,ub:[],ubF:0,seen:0,rush:0,
@@ -5717,10 +5719,12 @@ function renderHome(){if(!S)return;const b=badges();
  if(ui.hG!==g||!$('#grid').innerHTML){ui.hG=g;dmHTML($('#grid'),g)}if(ui.hD!==d||!$('#dock').innerHTML){ui.hD=d;dmHTML($('#dock'),d)}// перерисовываем, только если что-то изменилось: анимации иконок не сбиваются
  hPills();hAd();urgDraw();updClock();coachDraw(1)}
 function updBadges(){if(!S||ui.app)return;renderHome()}
-function updClock(){if(!S)return;$('#sbTime').textContent=hhmm(S.t);$('#sbP').textContent=S.set.spd?'':'пауза';if(ui.app)return;const x=dOf(day());
- tickNum($('#hBal'),S.money);$('#hNet').textContent='Капитал '+rub(worth());$('#hLvl').textContent='⭐ Уровень '+S.lvl;$('#hXp').style.width=Math.round(S.xp/need(S.lvl)*100)+'%';$('#hNx').textContent=lvNextTxt();
+// пишем на экран только то, что изменилось: телефону не надо каждый раз перерисовывать всё
+function tset(q,v){const e=$(q);v=String(v);if(e&&e.textContent!==v)e.textContent=v}
+function updClock(){if(!S)return;tset('#sbTime',hhmm(S.t));tset('#sbP',S.set.spd?'':'пауза');if(ui.app)return;const x=dOf(day());
+ tickNum($('#hBal'),S.money);tset('#hNet','Капитал '+rub(worth()));tset('#hLvl','⭐ Уровень '+S.lvl);$('#hXp').style.width=Math.round(S.xp/need(S.lvl)*100)+'%';tset('#hNx',lvNextTxt());
  storyWidget();
- $('#hWd').textContent=WDL[x.getDay()];$('#hD').textContent=x.getDate();$('#hM').textContent=MON[x.getMonth()]+(x.getFullYear()>2026?' 2027':'');$('#hT').textContent=hhmm(S.t)}
+ tset('#hWd',WDL[x.getDay()]);tset('#hD',x.getDate());tset('#hM',MON[x.getMonth()]+(x.getFullYear()>2026?' 2027':''));tset('#hT',hhmm(S.t))}
 
 // ---------- действия ----------
 const ACT={};
@@ -5735,7 +5739,7 @@ ACT.bdis=()=>bHide();
 
 // ---------- центр уведомлений (тап по статус-бару или свайп вниз) ----------
 let ncOn=false;
-function ncSync(){if(!S)return;const n=S.nc.length;$('#sbN').textContent=n?(n>99?'99+':n):'';if(ncOn)ncRender()}
+function ncSync(){if(!S)return;const n=S.nc.length;tset('#sbN',n?(n>99?'99+':n):'');if(ncOn)ncRender()}
 function ncSeen(app,top){if(!S||!S.nc.length)return;const id=top&&top.p&&top.p.id;const k=S.nc.length;
  S.nc=S.nc.filter(n=>!(n.app===app&&(!n.go||(n.go.id&&n.go.id===id))));if(S.nc.length!==k)ncSync()}
 function ncItem(n){const A=APPS[n.app]||APPS.settings;const ago=S.t-n.t;const when=ago<2?'сейчас':ago<60?ago+' мин назад':ago<DAY?Math.floor(ago/60)+' ч назад':dstr(Math.floor(n.t/DAY)+1);
@@ -6861,15 +6865,14 @@ function storyHour(){
  for(const r of S.req)if(!r.done&&!r.fail&&S.t>r.until){r.fail=1;tgMsg(r.who,r.no)}
  if(S.dump&&S.t>S.dump){S.dump=0;tgMsg('resale','Цены на Авито вернулись к норме — демпинг закончился 📈',null,1)}}
 const dumpOn=()=>!!(S&&S.dump&&S.t<S.dump);
-function storyWidget(){const w=$('#hStory');if(!w||!S)return;const set=(a,b,c,p)=>{$('#hSt1').textContent=a;$('#hSt2').textContent=b;$('#hSt3').textContent=c;$('#hSt4').style.width=p+'%'};
+function storyWidget(){const w=$('#hStory');if(!w||!S)return;const set=(a,b,c,p)=>{tset('#hSt1',a);tset('#hSt2',b);tset('#hSt3',c);$('#hSt4').style.width=p+'%'};
  w.classList.toggle('tut',S.tut<TUT.length);
  if(S.tut<TUT.length){const T=TUT[S.tut];return set(`Обучение · шаг ${S.tut+1} из ${TUT.length} · +200 ₽`,T.t,T.d,Math.round(S.tut/TUT.length*100))}
  const C=CH[S.ch];
  if(!C)return set('Сюжет пройден · '+CH.length+' глав','Легенда ресейла','Испытание недели: новые цели каждый понедельник',100);
  if(S.chW&&chGate()&&S.lvl>=C.lv)return set(`Глава ${S.ch+1} из ${CH.length} · откроется через ${hmLeft(chGate())}`,C.n,'Пока ждёшь — торгуй, развивай точки и команду',Math.round((1-chGate()/P2GATE)*100));
  if(S.chW)return set(`Глава ${S.ch+1} из ${CH.length} · откроется на ${C.lv} уровне`,C.n,`Продавай и получай опыт: уровень ${S.lvl} → ${S.lvl+1}`,Math.round(S.xp/need(S.lvl)*100));
- const ok=C.g.filter(g=>g[1]()).length,next=C.g.find(g=>!g[1]());
- const nh=nextHint();set(`Глава ${S.ch+1} из ${CH.length} · ${ok}/${C.g.length}`,C.n,nh?'👉 '+nh:next?'Цель: '+next[0]:'',Math.round(ok/C.g.length*100))}
+ const ok=C.g.filter(g=>g[1]()).length,nh=nextHint();set(`Глава ${S.ch+1} из ${CH.length}`,C.n,nh?'👉 '+nh:'',Math.round(ok/C.g.length*100))}
 
 // ---------- обучение: коротко, по делу и с наградами ----------
 const TUT=[
@@ -7171,7 +7174,7 @@ function advTick(){if(!S||ui.scr!=='phone')return;const r=advReady(),n=S.advN+1;
  if(r&&appOn('advent')&&S.advNt!==n&&S.ev.intro&&!sheetOn()){S.advNt=n;notify('advent','Адвент-календарь','Окошко №'+n+' открылось — забирай подарок!');save()}
  if(ui.advR!==r){ui.advR=r;if(viewing('advent','main'))renderApp(true);updBadges()}
  const t=hms(advLeft());document.querySelectorAll('[data-cd]').forEach(e=>{e.textContent=t});
- const w=$('#hAdv');if(w)w.textContent=!appOn('advent')?'Адвент — со '+appLv('advent')+' уровня':S.advN>=ADV.length?'Адвент пройден':r?'Адвент: окошко готово!':'Адвент через '+t.slice(0,5)}
+ tset('#hAdv',!appOn('advent')?'Адвент — со '+appLv('advent')+' уровня':S.advN>=ADV.length?'Адвент пройден':r?'Адвент: окошко готово!':'Адвент через '+t.slice(0,5))}
 setInterval(advTick,1000);
 function openAdv(n){const a=ADV[n-1];S.adv[n]=a.t;S.advN=n;S.advAt=Date.now()+ADV_MS;S.advNt=n;ui.advR=false;
  if(a.k==='money')addMoney(a.v,'Адвент-календарь');
@@ -8204,7 +8207,7 @@ function drawScene(){
  <g transform="translate(1420 230)"><path d="M0 -120 V0" stroke="#3b1c16" stroke-width="3"/><ellipse cx="0" cy="40" rx="46" ry="40" fill="#d62a1f"/><path d="M-20 4 Q-30 40 -20 76 M0 0 V80 M20 4 Q30 40 20 76" stroke="#a51d15" stroke-width="3" fill="none"/><rect x="-22" y="-2" width="44" height="10" rx="3" fill="#e7b416"/><rect x="-22" y="72" width="44" height="10" rx="3" fill="#e7b416"/><text x="0" y="52" text-anchor="middle" font-size="34" font-weight="800" fill="#ffd34d" style="font-family:'Noto Sans SC','PingFang SC',sans-serif">福</text><path d="M0 82 v34" stroke="#e7b416" stroke-width="4"/></g>`}
 
 // ================= ЭКРАНЫ: ЗАГРУЗКА И РЕГИСТРАЦИЯ =================
-function showScr(id){for(const s of['load','reg','phoneWrap'])$('#'+s).hidden=s!==id;ui.scr=id==='phoneWrap'?'phone':id}
+function showScr(id){for(const s of['load','reg','phoneWrap'])$('#'+s).hidden=s!==id;ui.scr=id==='phoneWrap'?'phone':id;document.documentElement.dataset.scr=ui.scr}
 function runLoad(){showScr('load');ui.ldR=0;updCheck(1);$('#ldAd').innerHTML=adSlot('load');const msgs=['Распаковываем коробки…','Будим продавцов в Гуанчжоу…','Считаем юани…','Прогреваем Авито…','Заряжаем телефон…','Проверяем, не скам ли…','Готово!'];
  const bar=$('#lbar'),m=$('#lmsg'),pc=$('#lpc');let p=0,i=0;
  const tick=()=>{p=Math.min(100,p+rint(9,17));bar.style.width=p+'%';pc.textContent=p+'%';if(p>=(i+1)*15&&i<msgs.length-1){i++}m.textContent=msgs[p>=100?msgs.length-1:i];
@@ -9321,7 +9324,7 @@ function hAd(){const e=$('#hAd');if(!e||!S)return;const h=adSlot('home');if(ui.h
 
 // срочный покупатель: готов забрать вещь со склада прямо сейчас и дороже рынка
 function urgNew(){const L=S.inv.filter(e=>e.q>0&&!e.def);if(!L.length)return false;const e=pick(L),v=r10(mval(e)*(1.03+R()*.15));if(v<e.cost)return false;ui.urg={id:e.id,v,b:pickNR(BNAMES),t:30};urgDraw();snd('msg');return true}
-function urgDraw(){const w=$('#hUrg');if(!w)return;const U=ui.urg,e=U&&S.inv.find(x=>x.id===U.id&&x.q>0);if(!e){ui.urg=null;w.innerHTML='';w.className='';return}
+function urgDraw(){const w=$('#hUrg');if(!w)return;const U=ui.urg,e=U&&S.inv.find(x=>x.id===U.id&&x.q>0);if(!e){ui.urg=null;if(w.innerHTML)w.innerHTML='';if(w.className)w.className='';return}
  w.className='on';w.innerHTML=`<div class="urg"><span class="th">${isvg(IT[e.it].s,e.ch)}</span><span class="sp"><small>⚡ Срочный покупатель · ${esc(U.b)}</small><b>${esc(IT[e.it].n)} за ${rub(U.v)}</b><em>прибыль ${rub(U.v-e.cost)}</em></span><button data-a="urgy">Продать</button><i style="animation-duration:${U.t}s"></i></div>`}
 ACT.urgy=()=>{const U=ui.urg,e=U&&S.inv.find(x=>x.id===U.id&&x.q>0);ui.urg=null;urgDraw();if(!e)return toast('Вещи уже нет на складе');e.q--;const pr=U.v-e.cost;
  addMoney(U.v,'Срочная продажа: '+IT[e.it].n);S.st.sold++;S.st.rev+=U.v;S.st.profit+=pr;if(isHy(e))S.st.hype++;if(e.own)S.st.own++;addXP(Math.min(150,10+Math.max(0,Math.round(pr/40))));saleStat({n:1},{it:e.it,ch:e.ch,br:e.br},U.v,pr,0);snd('coin');updClock();save()};
@@ -11935,7 +11938,7 @@ heroSvg=function(o={}){const m=o.m||ME(),W=o.w||m.w,A=heroLay(m,W,o),vb=o.vb||HB
  // маленькие лица — одной картинкой, большой персонаж — слоями, чтобы двигались голова и грудь
  const g=(L,z,c,bx)=>L.length?`<g${c?` class="${c}"`:''}>${GXE.hero({b:bx||b,L},z)}</g>`:'';
  const body=fl?g(A.B,'l','hhd hbk',[10,-66,80,108])+g(A.L,'l','',[-2,58,104,122])+g(A.T,'l','hbd',[-14,-14,128,166])+`<g class="hhd">${g(A.H,'l','',[4,-72,92,106])}${A.lid?heroLid(A.sk):''}</g>`:g([...A.B,...(b[1]+b[3]>60?A.L:[]),...A.T,...A.H],o.z||'m','');
- return`<svg class="hero4 ${o.cls||''}" viewBox="${vb}" ${o.id?`id="${o.id}"`:''} aria-hidden="true">${fl?'<ellipse cx="50" cy="177" rx="43" ry="5" fill="#000" opacity=".28"/>':''}<g class="hall">${body}</g></svg>`};
+ return`<svg class="hero4 ${o.cls||''}" viewBox="${vb}" ${o.id?`id="${o.id}"`:''} aria-hidden="true">${fl?'<ellipse cx="50" cy="177" rx="43" ry="5" fill="#000" opacity=".28"/>':''}<g class="hsil"><ellipse cx="50" cy="-19" rx="25" ry="28"/><path d="M42 4h16v12c10 1 20 5 24 14l9 44c1 6-7 8-9 2l-9-30 1 40 3 82H55l-4-70h-2l-4 70H23l3-82 1-40-9 30c-2 6-10 4-9-2l9-44c4-9 14-13 24-14z"/></g><g class="hall">${body}</g></svg>`};
 // ================= 3.0: ОБЪЁМНЫЙ ПРОСМОТР =================
 // Вещь на странице товара, в окнах и при распаковке превращается в настоящий объёмный предмет: её можно крутить пальцем, блик бежит по складкам.
 // Если телефон не умеет объёмную графику, остаётся обычная картинка.
@@ -12259,8 +12262,8 @@ roadH=function(){const W=136,pr=S.xp/need(S.lvl),mx=50,at=S.lvl>=mx?mx-2:Math.ma
 {const old=storyWidget;storyWidget=function(){old();const w=$('#hStory');if(!w||!S)return;let e=$('#hSt5');if(!e){e=document.createElement('span');e.id='hSt5';w.appendChild(e)}
  const C=CH[S.ch],on=!tutOn()&&C&&!S.chW;w.classList.toggle('pgx',!!on);if(!on){if(e._h){e._h='';e.innerHTML=''}return}
  const G=C.g.map(g=>({t:g[0].replace(/ за (эту )?главу$/,'').replace(/ \(.*\)$/,''),x:pgV(g)})),dn=G.filter(g=>g.x.ok).length,p=G.reduce((a,g)=>a+g.x.p,0)/G.length;
- $('#hSt1').textContent=`Глава ${S.ch+1} из ${CH.length}`;const h=pgRing(p)+`<span class="hsl">${G.filter(g=>!g.x.ok).slice(0,2).map((g,i)=>`<span class="hsg" data-mk="h${i}"><u style="width:${(g.x.p*100).toFixed(1)}%"></u><b>${esc(g.t)}</b><em>${g.x.t==='b'?'':esc(g.x.s)}</em></span>`).join('')}${dn?`<small class="hsd">✓ Выполнено ${dn} из ${G.length}</small>`:''}</span>`;
- const nh=nextHint();$('#hSt3').textContent=nh?'👉 '+nh:'';$('#hSt3').hidden=!nh;if(e._h!==h){e._h=h;dmHTML(e,h)}}}
+ const h=pgRing(p)+`<span class="hsl">${G.filter(g=>!g.x.ok).slice(0,2).map((g,i)=>`<span class="hsg" data-mk="h${i}"><u style="width:${(g.x.p*100).toFixed(1)}%"></u><b>${esc(g.t)}</b><em>${g.x.t==='b'?'':esc(g.x.s)}</em></span>`).join('')}${dn?`<small class="hsd">✓ Выполнено ${dn} из ${G.length}</small>`:''}</span>`;
+ $('#hSt3').hidden=!$('#hSt3').textContent;if(e._h!==h){e._h=h;dmHTML(e,h)}}}
 ACT.dqopen=()=>{openApp('quests');const go=()=>{const b=$('#appL .ab'),q=$('#appL .dq');if(b&&q)b.scrollTo({top:Math.max(0,q.offsetTop-70),behavior:RM()?'auto':'smooth'})};setTimeout(go,420)};
 // ---------- плашка: задание продвинулось ----------
 // Вырастает из верхнего края экрана, показывает, на сколько сдвинулась цель, и сама уходит
@@ -12690,9 +12693,11 @@ const WLP=(()=>{const W=440,H=960;
  const KP={mint:'leaf',ocean:'bub',sunset:'fly',neon:'spark',sakura:'petal',space:'star',gold:'dust',aurora:'star',gz:'lamp',city:'spark',empire:'dust',legend:'dust',drop:'conf'},SPR={},spr=(k,c)=>SPR[k+c]||(SPR[k+c]=(()=>{const q=document.createElement('canvas');q.width=q.height=64;const x=q.getContext('2d');x.translate(32,32);PS[k](x,c);return q})());
  let sT='';const seas=()=>{if(sT)return sT;const m=mon();return m>=10||m<3?'w':m<5?'v':m<8?'s':'o'},tod=()=>{const h=hour();return h<5||h>=21?'night':h<8?'dawn':h<17?'day':'dusk'},wpk=()=>SC[S.set.wp]?S.set.wp:'night';
  let cur=null;const live=()=>S&&ui.scr==='phone'&&!ui.app&&!ui.arc&&!document.hidden;
- {const A=[];let cx=null,w=0,h=0,last=0,kind='',sh=null,wind=0;
+ {const A=[];let cx=null,w=0,h=0,last=0,kind='',sh=null,wind=0,lag=34,slow=0,easy=0,back=0;
   const mk=(k,top)=>{const K=PK[k],z=R()<.14?1.5+R()*.8:.35+R()*.65,c=pick(K[1]);return{z,c,x:R()*w,y:top?(K[4]?h+24:-24):R()*h,a:R()*6,b:R()*6,v:(K[4]?-1:1)*K[2]*(.5+z*.6),s:K[3]*z*(.8+R()*.4)}};
-  const f=n=>{requestAnimationFrame(f);if(n-last<30)return;const dt=Math.min(.1,(n-last)/1000);last=n;if(!live()||RM())return;const c=$('#pfx');if(!c)return;const w0=c.clientWidth,h0=c.clientHeight,q=Math.min(1.500,devicePixelRatio||1);if(!w0)return;if(!cx||w0!==w||h0!==h||cx.canvas!==c){w=w0;h=h0;c.width=w*q;c.height=h*q;cx=c.getContext('2d');A.length=0}
+  const nx=t=>setTimeout(()=>requestAnimationFrame(f),t),f=n=>{const on=live()&&!RM(),c=on&&$('#pfx');nx(c?sheetOn()?90:slow?36:22:260);if(!c)return;const gap=n-last,dt=Math.min(.1,gap/1000);last=n;
+   // телефон не успевает — снежинки рисуются реже, чтобы остальное шло плавно; полегчало — возвращаем
+   if(gap<900&&!sheetOn()){lag+=(gap-lag)*.05;if(!slow){if(lag>58)slow=1,easy=0}else if(lag<62&&back<3){if(++easy>160)slow=0,back++,lag=40}else easy=0}const w0=c.clientWidth,h0=c.clientHeight,q=Math.min(1.500,devicePixelRatio||1);if(!w0)return;if(!cx||w0!==w||h0!==h||cx.canvas!==c){w=w0;h=h0;c.width=w*q;c.height=h*q;cx=c.getContext('2d');A.length=0}
    const wk=wpk();let k=KP[wk];if(!k){const s=seas(),t=tod();k=s==='w'?'snow':t==='night'?'fly':s==='v'?'petal':s==='o'?'maple':'fly'}if(k!==kind){kind=k;A.length=0}const K=PK[k],N=k==='snow'?46:k==='lamp'?12:K[5]?18:26;while(A.length<N)A.push(mk(k));
    const gg=cur&&cur.G._g;if(gg){const x=gg.getContext('2d'),z=gg.width/W;x.setTransform(z,0,0,z,0,0);x.clearRect(0,0,W,H);nline(x,n/900%1,W,1)}
    cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,w,h);wind=Math.sin(n/5200)*10+Math.sin(n/1900)*4;
