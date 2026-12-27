@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
 """Собирает версию «Рессейлинга» для Яндекс Игр из ../index.html → yandex/resale-yandex.zip
-Отличия от сайта: SDK Яндекса, нет чужих брендов, сервера, аккаунтов, промокодов и секретных кодов."""
-import re,os,zipfile,base64,urllib.request
+Отличия от сайта: SDK Яндекса, нет чужих брендов, сервера, аккаунтов, промокодов и секретных кодов.
+С ключом --play собирает ту же игру для приложения Google Play → android/app/src/main/assets/index.html:
+вместо SDK Яндекс Игр — мост к рекламе внутри приложения (MainActivity.java)."""
+import re,os,sys,zipfile,base64,urllib.request
 D=os.path.dirname(os.path.abspath(__file__))
+PLAY='--play' in sys.argv
+# игра видит мост как обычный SDK Яндекс Игр, поэтому остальной код один и тот же
+BRIDGE='''<script>
+(()=>{const N=window.AndroidAds;if(!N)return;let cb=null;
+window.__adEvent=(k,e)=>{const c=cb;if(!c)return;if(e==='rewarded'){if(c.onRewarded)c.onRewarded();return}
+ cb=null;if(e==='closed'){if(c.onClose)c.onClose(true)}else if(c.onError)c.onError(e)};
+const show=(k,o)=>{const c=(o&&o.callbacks)||{};if(cb){if(c.onError)c.onError('busy');return}cb=c;N.show(k)};
+window.YaGames={init:async()=>({environment:{i18n:{lang:'ru'}},features:{},adv:{showRewardedVideo:o=>show('reward',o),showFullscreenAdv:o=>show('full',o)}})}})();
+</script>'''
 s=open(D+'/../index.html',encoding='utf-8').read()
 def rep(a,b,n=1):
     global s
@@ -15,7 +26,7 @@ def rx(p,b,n=1):
     if c<1 or (n and c!=n): raise SystemExit(f'Шаблон сработал {c} раз: {p[:90]}')
 
 # --- страница: SDK, шрифты внутри файла, без ссылок наружу
-rx(r'<head>.*?<meta charset="utf-8">','<head><meta charset="utf-8">\n<script src="/sdk.js"></script>')
+rx(r'<head>.*?<meta charset="utf-8">','<head><meta charset="utf-8">\n'+(BRIDGE if PLAY else '<script src="/sdk.js"></script>'))
 rx(r'<meta name="claude:search"[^>]*>\n','')
 def get(u):
     r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'})
@@ -97,6 +108,20 @@ document.addEventListener('contextmenu',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.targ
 """
 j=s.rindex('\nnetInit();\n})();')
 s=s[:j]+end+s[j:]
+if PLAY:
+    # подарки в игре — просто картинки, к блокчейну отношения не имеют: у Google Play для NFT отдельные правила
+    s=re.sub(r'(?<![\w$])NFT(?![\w$])','VIP',s)
+    # монеты на игровой бирже — вымышленные
+    for a,b in[("id:'BTC',n:'Bitcoin'","id:'KIR',n:'Кирпкоин'"),("id:'ETH',n:'Ethereum'","id:'SNK',n:'Сникеркоин'"),("id:'TON',n:'Toncoin'","id:'TAP',n:'Тапкоин'"),("id:'DOGE',n:'Dogecoin'","id:'GAV',n:'Гавкоин'"),("t:'5 TON',k:'coin',c:'TON'","t:'5 TAP',k:'coin',c:'TAP'"),("t:'0,001 BTC',k:'coin',c:'BTC'","t:'0,001 KIR',k:'coin',c:'KIR'")]:rep(a,b)
+    s=s.replace('₿','К')
+    # значок «Блогеров» — рупор: прежний слишком похож на Instagram
+    rep('\nnetInit();\n})();','''\nAPPS.blog.ig='<svg viewBox="0 0 48 48"><path d="M8 19v10h7l16 9V10L15 19z" fill="#fff"/><path d="M36 18q5 6 0 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M14 31l3 9h5l-3-8z" fill="#fff"/></svg>';
+netInit();\n})();''')
+    left=re.findall(r"'(?:BTC|ETH|TON|DOGE)'|Bitcoin|Ethereum|Toncoin|Dogecoin",s)
+    if left:raise SystemExit('Остались настоящие монеты: '+str(left))
+    A=D+'/../android/app/src/main/assets';os.makedirs(A,exist_ok=True)
+    open(A+'/index.html','w',encoding='utf-8').write(s)
+    print('Готово: android/app/src/main/assets/index.html',len(s.encode())//1024,'КБ');sys.exit()
 os.makedirs(D+'/out',exist_ok=True)
 open(D+'/out/index.html','w',encoding='utf-8').write(s)
 with zipfile.ZipFile(D+'/resale-yandex.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:z.write(D+'/out/index.html','index.html')
