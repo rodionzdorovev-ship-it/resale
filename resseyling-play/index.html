@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Рессейлинг — скачать игру</title>
+<meta name="description" content="Игра про перекуп одежды: закупай в Китае, продавай дороже. Для Android и iPhone.">
+<meta name="theme-color" content="#c4975a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Рессейлинг — скачать игру">
+<meta property="og:description" content="Закупай в Китае, продавай дороже. Для Android и iPhone.">
+<meta property="og:url" content="https://rodionzdorovev-ship-it.github.io/resale/resseyling-play/">
+<meta property="og:image" content="https://rodionzdorovev-ship-it.github.io/resale/resseyling-play/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(unbounded-cyrillic-wght-normal.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(unbounded-latin-wght-normal.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Onest;src:url(onest-cyrillic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(onest-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2192}
+:root{--kraft:#c4975a;--kraft-d:#a97c44;--tape:#e6cf96;--paper:#fcf7ee;--ink:#24160e;--mute:#6b5340;--red:#cf2a1f;--red-d:#9c1a12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.5 Onest,system-ui,sans-serif;background:var(--kraft) repeating-linear-gradient(0deg,#0000 0 5px,#7a4f1f12 5px 7px);overflow-x:hidden}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h2,h3,.btn,.num{font-family:Unbounded,system-ui,sans-serif}
+h2{font-weight:800;font-size:clamp(25px,5.4vw,40px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,.shots:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.wrap{width:min(1080px,100% - 40px);margin:auto}
+
+/* первый экран */
+.hero{position:relative;padding:max(36px,env(safe-area-inset-top)) 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-5%;right:-5%;top:58%;height:110px;background:var(--tape);opacity:.75;transform:rotate(-2deg);box-shadow:0 2px 5px #5a380f40}
+.hero .wrap{position:relative;display:grid;gap:30px;justify-items:center}
+.stamp{width:min(100%,520px);transform:rotate(-4deg);color:var(--red);display:block}
+.lead{font-size:20px;line-height:1.4;text-align:center;max-width:24em;font-weight:500;text-wrap:balance}
+.phones{position:relative;width:min(74vw,290px);margin:0 auto}
+.phones img{display:block;width:100%;height:auto;border:8px solid #1a100a;border-radius:36px;background:#1a100a}
+.phones img:first-child{position:absolute;inset:0;transform:rotate(9deg) translate(15%,2%);filter:brightness(.9)}
+.phones img:last-child{position:relative;transform:rotate(-4deg);box-shadow:0 22px 40px #3d220766}
+.get{display:grid;gap:14px;width:min(100%,420px)}
+.btn{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 20px;border-radius:20px;text-decoration:none;font-weight:700;font-size:17px;line-height:1.2;color:#fff;background:var(--red);box-shadow:0 6px 0 var(--red-d),0 14px 22px #4a2a0a40;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--red-d)}
+.btn svg{width:32px;height:32px;flex:none}
+.btn small{display:block;font:500 14px/1.3 Onest,sans-serif;margin-top:3px}
+.btn.ios{background:var(--ink);box-shadow:0 6px 0 #0b0502,0 14px 22px #4a2a0a40}
+.btn.ios:active{box-shadow:0 1px 0 #0b0502}
+.ios-first .btn.ios,.ios-first .i-ios{order:-1}
+.play{justify-self:center;padding:10px;font-weight:600;text-underline-offset:4px}
+
+/* накладная с установкой */
+.sheet{background:var(--paper);padding:60px 0}
+.cols{display:grid;gap:40px;margin-top:32px}
+.cols h3{font-size:20px;font-weight:700;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;padding:14px 0;border-bottom:1px dashed #b89c78}
+ol li::before{content:counter(s);font:800 20px/1.3 Unbounded,sans-serif;color:var(--red)}
+.hint{margin-top:14px;color:var(--mute);font-size:16px}
+.hint b{color:var(--ink)}
+
+/* картинки */
+.look{background:#2b1750;color:#fff;padding:60px 0}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:30px max(20px,calc((100vw - 1080px)/2)) 12px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+figure{margin:0;flex:0 0 min(62vw,236px);scroll-snap-align:center}
+figure img{display:block;width:100%;height:auto;border-radius:24px}
+figcaption{margin-top:12px;font-weight:600}
+
+/* обновление */
+.news{padding:60px 0}
+.news ul{list-style:none;display:grid;gap:12px 40px;margin-top:26px}
+.keep{margin-top:32px;background:var(--paper);border-radius:18px;padding:20px 22px;max-width:640px}
+.end{padding:0 0 calc(40px + env(safe-area-inset-bottom));font-size:15px}
+.end p+p{margin-top:6px}
+
+@media(max-width:859px){.phones{order:1;margin-top:14px}}
+@media(min-width:860px){
+ .hero{padding:64px 0 90px}
+ .hero .wrap{grid-template-columns:1.15fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:60px;justify-items:start}
+ .stamp{align-self:end}.lead{text-align:left;font-size:23px}
+ .phones{grid-column:2;grid-row:1/5;align-self:center}
+ .cols{grid-template-columns:1fr 1fr;gap:64px}
+ .news ul{grid-template-columns:1fr 1fr}
+ .sheet,.look,.news{padding:84px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stamp{animation:thump .45s .15s cubic-bezier(.2,1.5,.5,1) both}
+ @keyframes thump{from{opacity:0;transform:rotate(-12deg) scale(1.9)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.className='ios-first'</script>
+<header class="hero"><div class="wrap">
+ <h1 class="stamp" aria-label="Рессейлинг">
+  <svg viewBox="0 0 520 150" width="100%" aria-hidden="true" style="display:block;overflow:visible">
+   <filter id="r" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+   <g filter="url(#r)"><rect x="5" y="5" width="510" height="140" rx="16" fill="#dfb87e" stroke="currentColor" stroke-width="7"/><rect x="15" y="15" width="490" height="120" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+   <text x="260" y="88" text-anchor="middle" textLength="450" lengthAdjust="spacingAndGlyphs" font-family="Unbounded,sans-serif" font-weight="900" font-size="58" fill="currentColor">РЕССЕЙЛИНГ</text></g>
+   <text x="260" y="121" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="19" fill="currentColor">из Китая на Авито</text>
+  </svg>
+ </h1>
+ <p class="lead">Закупай вещи в Гуанчжоу, продавай дороже и прокачивай своего перекупа.</p>
+ <div class="phones"><img src="4.webp" width="600" height="1067" alt=""><img src="1.webp" width="600" height="1067" alt="Экран игры: объявления с худи, пуховиком и кроссовками"></div>
+ <div class="get">
+  <a class="btn" href="../Resale.apk" download="Resseyling.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Скачать для Android<small>Файл APK, меньше 1 МБ</small></span></a>
+  <a class="btn ios" href="../Resale-iPhone.mobileconfig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg><span>Установить на iPhone<small>Открывай в Safari</small></span></a>
+  <a class="play" href="../">Играть в браузере</a>
+ </div>
+</div></header>
+
+<main>
+<section class="sheet"><div class="wrap">
+ <h2>Как установить</h2>
+ <div class="cols">
+  <div><h3>Android</h3><ol><li>Нажми «Скачать для Android».</li><li>Открой скачанный файл.</li><li>Если телефон спросит про неизвестный источник, разреши установку.</li><li>Нажми «Установить».</li></ol>
+  <p class="hint"><b>Файл не скачивается?</b> Если открыл ссылку в Телеграме, нажми три точки вверху и выбери «Открыть в браузере».</p></div>
+  <div class="i-ios"><h3>iPhone</h3><ol><li>Открой эту страницу в Safari и нажми «Установить на iPhone».</li><li>Нажми «Разрешить».</li><li>Зайди в «Настройки» и выбери «Профиль загружен».</li><li>Нажми «Установить». Значок появится на главном экране.</li></ol>
+  <p class="hint"><b>Не получилось?</b> Открой игру в Safari, нажми «Поделиться», потом «На экран „Домой“».</p></div>
+ </div>
+</div></section>
+
+<section class="look"><div class="wrap"><h2>Что внутри</h2></div>
+ <div class="shots" tabindex="0" role="region" aria-label="Картинки из игры, листай вбок">
+  <figure><img src="1.webp" width="600" height="1067" loading="lazy" alt="Список объявлений"><figcaption>Продавай вещи</figcaption></figure>
+  <figure><img src="2.webp" width="600" height="1067" loading="lazy" alt="Персонаж в своей комнате"><figcaption>Одевай персонажа</figcaption></figure>
+  <figure><img src="3.webp" width="600" height="1067" loading="lazy" alt="Список мини-игр"><figcaption>Играй в мини-игры</figcaption></figure>
+  <figure><img src="4.webp" width="600" height="1067" loading="lazy" alt="Мини-игра Небоскрёб"><figcaption>Строй небоскрёб</figcaption></figure>
+  <figure><img src="5.webp" width="600" height="1067" loading="lazy" alt="Мини-игра Три в ряд"><figcaption>Собирай три в ряд</figcaption></figure>
+  <figure><img src="6.webp" width="600" height="1067" loading="lazy" alt="Мини-игра Курьер"><figcaption>Развози посылки</figcaption></figure>
+ </div>
+</section>
+
+<section class="news"><div class="wrap">
+ <div id="news" hidden><h2>Новое в версии <span id="vn"></span></h2><ul id="vt"></ul></div>
+ <p class="keep"><b>Игра уже установлена?</b> Скачивать заново не нужно: открой её и нажми «Обновить». Деньги и вещи сохранятся.</p>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><p>Игра-пародия. Все магазины, продавцы и деньги вымышлены. Для игры нужен интернет.</p><p>© 2026 rodion. <a href="../privacy.html">Политика конфиденциальности</a></p></div></footer>
+<script>
+// новинки берутся из общего version.json, здесь ничего менять не надо
+fetch('../version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+ if(!j.n||!Array.isArray(j.t)||!j.t.length)return;
+ vn.textContent=j.n;for(const x of j.t){const l=document.createElement('li');l.textContent=x;vt.append(l)}
+ news.hidden=false}).catch(()=>{});
+</script>
+</body></html>
